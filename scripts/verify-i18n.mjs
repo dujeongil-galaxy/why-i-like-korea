@@ -1033,7 +1033,7 @@ function verify(state) {
   /* 2026-12-04 站长：独岛卡四语齐全 + 友情链接全量翻译（含链接文字与描述）。 */
   const DOKDO_KEYS = ['label','imageCredit','imageAlt','aiBadgeText','title','desc','actions','note',
     'lyricsTitle','lyricsHint','lyricsSource','stanzaChorus','stanzaBridge','stanzaHook','stanzaRant','rant'];
-  const FRIEND_SLUGS = ['sxg','putian','etc','dating','metro','crab','incidents','tunnel','camps','formulas'];
+  const FRIEND_SLUGS = ['sxg','putian','etc','dating','metro','crab','incidents','tunnel','camps','sim','formulas'];
   for (const lang of LANGS) {
     const tag = lang + ': ';
     const page = pages[lang] || '';
@@ -1071,7 +1071,7 @@ function verify(state) {
         else if (!page.includes(desc)) errors.push(tag + '友链描述未渲染 -> ' + slug);
       }
     }
-    for (const cn of ['友情链接','各行业双休公司名录','公开数据整理的莆田系','各车企 ETC','婚恋数据核查与防骗','成都地铁 16 年线网','投资理财五个公式笔记','双休购 ShuangxiuGo','莆田系医院名单查询','车企 ETC 费用对比','婚恋数据溯源核查','成都地铁16年','螃蟹有痛觉吗？','甲壳类疼痛观察笔记','日本恶性事件记录','东京推人、深圳刺童','隧道火灾怎么逃生','隧道起火自救指南','戒网瘾学校之后','肇东弑母案']) {
+    for (const cn of ['友情链接','各行业双休公司名录','公开数据整理的莆田系','各车企 ETC','婚恋数据核查与防骗','成都地铁 16 年线网','投资理财五个公式笔记','双休购 ShuangxiuGo','莆田系医院名单查询','车企 ETC 费用对比','婚恋数据溯源核查','成都地铁16年','螃蟹有痛觉吗？','甲壳类疼痛观察笔记','日本恶性事件记录','东京推人、深圳刺童','隧道火灾怎么逃生','隧道起火自救指南','戒网瘾学校之后','肇东弑母案','90 秒硬死线','突发事件会改写主线']) {
       if (page.includes(cn)) errors.push(tag + '友链中文文案残留 -> ' + cn);
     }
   }
@@ -6181,6 +6181,11 @@ const faults = [
     s.pages.ja = s.pages.ja.replace('N.Flying（エンフライング）— Rooftop（옥탑방／屋上）', zh);
   } },
 
+  { name: 'sim friend link desc left untranslated in English', mutate: s => {
+    s.dict.en.html['friendLinks.sim.desc'] = '—— 隧道大巴起火逃生决策模拟：90 秒硬死线，突发事件会改写主线，四国语言';
+    s.pages.en = s.pages.en.replace('— A 90-second escape sim: events branch the main line, four languages',
+      '—— 隧道大巴起火逃生决策模拟：90 秒硬死线，突发事件会改写主线，四国语言');
+  } },
   /* 2026-12-06 站长截图反馈 */
   { name: 'Rooftop why label colon re-added', mutate: s => {
     s.source = s.source.replace('<strong>为什么推荐</strong>这首歌', '<strong>为什么推荐</strong>：这首歌');
