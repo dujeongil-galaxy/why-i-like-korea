@@ -52,7 +52,7 @@
 - 本站是个人观点页：不引未经核实的数据，不写「某国人都如何」的全称判断，也不代表任何机构；「延伸阅读」只列公开链接、仅作线索，不核查不背书。
 - 四语导航「站长推荐」挂「看韩剧 / 听K-pop / 玩游戏」三项；推荐按年份倒序，每条必须有本地预览图与来源说明，正版渠道按区实查后再挂（中文港区 aff、美区 Prime、日 / 韩 YouTube，订阅制只挂查得到的非 Netflix 平台），不挂盗版链接。
 - 音乐区按区挂链接：中文优先 QQ 音乐、失效则退网易云；没有可挂的 MV 就挂大陆单曲页（听歌），不直挂 YouTube；外文挂 YouTube；游戏区含端游 / 手游 / 链游 / 加速器 / 韩综，链游附风险提示。
-- 2026-12-06 新增 N.Flying《Rooftop（옥탑방，屋塔房）》推荐卡：中文页引网易云单曲页，外文页引 1theK 官方 MV；卡片必须带独立的「为什么推荐」段落和本地缩略图，四语同步生成。
+- 2026-12-06 新增 N.Flying《Rooftop（옥탑방，屋塔房）》卡：中文页引网易云单曲页，外文页引 1theK 官方 MV；2026-12-07 新增 ZICO《아무노래（Any song）》卡：中文页挂展开后的 QQ 音乐官方 MV 落地页，外文页挂 1theK 官方 YouTube。两张卡都必须带独立的「为什么推荐」段落和本地缩略图，四语同步生成。
 - 第 03 条四语一致写明「喜欢不是免检」；附页剪报是记忆存档、不是论据；专题报道是独立中文单页。抖音国际名统一写 TikTok，不回退 Douyin。
 
 细则全文（含按区购买按钮逐条口径、校验脚本完整说明、记账明细原文）见 **[README-细则.md](./README-细则.md)**。
@@ -87,7 +87,7 @@ CHANGELOG.md / PITFALLS.md    改动记账与踩坑记录
 
 ```bash
 node scripts/build-i18n.mjs     # 重新生成三张语言页
-node scripts/verify-i18n.mjs    # 校验；内含故意造错的自检，必须 567/567 判红
+node scripts/verify-i18n.mjs    # 校验；内含故意造错的自检，必须 583/583 判红
 ```
 
 校验会检查四语 key 是否齐全（98 个节点 / 12 个属性）、中文是否被删、生成页是否与字典逐字一致、资源路径 / 语言切换链接 / canonical 是否正确，附页章节、边界声明、剪报图片归属措辞、三条存档链接及其状态标记在四语里是否都在，以及 SEO 关键词、四语 JSON-LD 的语言/地址、sitemap 四语入口与 robots 指向。
@@ -124,4 +124,4 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：去掉 Rooftop「为什么推荐」后的冒号，AI 视频卡 YouTube 链接换为 `Xs4nzxrSVgA`；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔：新增 ZICO《아무노래（Any song）》推荐卡，中文页挂 QQ 音乐官方 MV，外文页挂 1theK 官方 YouTube；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。

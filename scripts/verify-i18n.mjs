@@ -220,13 +220,13 @@ const AI_NOTE = {
   ko: '제작 과정에 AI를 활용'
 };
 
-const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minnie', 'minty', 'seoeve', 'ussoboy', 'sospecial', 'milksong', 'waxsubway', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'crayonpop', 'jeonwondiary', 'fourminute', 'psy', 'daybyday', 'ugogirl', 'nobody', 'bulkot',
+const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minnie', 'minty', 'seoeve', 'zicoanysong', 'ussoboy', 'sospecial', 'milksong', 'waxsubway', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'crayonpop', 'jeonwondiary', 'fourminute', 'psy', 'daybyday', 'ugogirl', 'nobody', 'bulkot',
   'aileenono', 'apinknono', 'losingmymind', 'twopmtiktok', 'notasingleday', 'imcoming'];
 const KPOP_IMAGE = {
   jisoo: 'assets/mv-jisoo-addicted.jpg',
   youngtak: 'assets/mv-youngtak-gogo.jpg',
   jangminho: 'assets/mv-jangminho.jpg', hangroove: 'assets/mv-hangroove.jpg',
-  minty: 'assets/mv-minty.jpg', seoeve: 'assets/mv-seoeve.jpg', ussoboy: 'assets/mv-ussoboy.jpg',
+  minty: 'assets/mv-minty.jpg', seoeve: 'assets/mv-seoeve.jpg', zicoanysong: 'assets/mv-zico-any-song.jpg', ussoboy: 'assets/mv-ussoboy.jpg',
   sospecial: 'assets/mv-soSpecial.jpg', milksong: 'assets/mv-milksong.jpg', waxsubway: 'assets/mv-wax-subway.jpg', jjarappappa: 'assets/mv-jjarappappa.jpg',
   misskorea: 'assets/mv-misskorea.jpg', study: 'assets/mv-study.jpg',
   jeonwondiary: 'assets/mv-jeonwondiary.jpg', daybyday: 'assets/mv-daybyday.jpg',
@@ -245,6 +245,7 @@ const KPOP_ZH_LINK = {
   hangroove: 'music.163.com/song?id=3367203039',
   minty: 'music.163.com/#/mv?id=10894437',
   seoeve: 'y.qq.com/n/m/detail/mv/index.html?vid=004AWNv33sYmI4',
+  zicoanysong: 'y.qq.com/n/ryqq_v2/mv/u00335a4u2j',
   ussoboy: 'music.163.com/#/mv?id=34726420',
   sospecial: 'y.qq.com/n/m/detail/mv/index.html?vid=s00256y3tzt',
   milksong: 'y.qq.com/n/m/detail/mv/index.html?vid=g0013sfftjs',
@@ -273,7 +274,7 @@ const KPOP_YT_ID = {
   youngtak: 'bKQ-3FzfEAg',
   jangminho: 'eSZiBdwbDH4',
   hangroove: 'VWzL61kyuF0',
-  minty: '6rzemizJoNQ', seoeve: 'dd9yeNZXWXg', ussoboy: 'CD7J5oCKH2Q',
+  minty: '6rzemizJoNQ', seoeve: 'dd9yeNZXWXg', zicoanysong: 'UuV2BmJ1p_I', ussoboy: 'CD7J5oCKH2Q',
   sospecial: 'pzP_w8rpxHA', milksong: 'bpGZSJPq3pk', waxsubway: '4WvJBIyG-zk', jjarappappa: 'clgGG_qWFww',
   misskorea: 'iB0FLshLbLk', study: 'rS_k1DhhDy4',
   jeonwondiary: 'CyOK2kjczo0', daybyday: 'brnCe8lL7l4',
@@ -288,13 +289,13 @@ const KPOP_YT_ID = {
 };
 
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
-const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', minty:'2019', sospecial:'2018',
+const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', zicoanysong:'2020-01-13', minty:'2019', sospecial:'2018',
   ussoboy:'2017-11-16', misskorea:'2017-09-20', catallena:'2014-03-12', fiestar:'2013-11-01', music1:'2013-10-30',
   study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', psy:'2012-07-15', daybyday:'2012-07-03', jjarappappa:'2012',
   ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004', waxsubway:'2002-07-04',
   aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
   notasingleday:'2006-10-13', imcoming:'2006-09-21' };
-const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', misskorea:'2017-09-20',
+const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', zicoanysong:'2020-01-13', misskorea:'2017-09-20',
   catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
   psy:'2012-07-15', daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', waxsubway:'2002-07-04',
   aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
@@ -351,8 +352,8 @@ const SORT_RULES = {
             parasite:2019, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015, drama3:2013,
             drama14:2013, drama4:2013, dakter:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
-    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','aileenono','study','apinknono','crayonpop','jeonwondiary','fourminute','psy','daybyday','jjarappappa','troublemaker','losingmymind','twopmtiktok','nobody','ugogirl','notasingleday','imcoming','bulkot','milksong','waxsubway'],
-    year: { jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, minnie:2023, seoeve:2024, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, universe:2016,
+    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie','zicoanysong','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','aileenono','study','apinknono','crayonpop','jeonwondiary','fourminute','psy','daybyday','jjarappappa','troublemaker','losingmymind','twopmtiktok','nobody','ugogirl','notasingleday','imcoming','bulkot','milksong','waxsubway'],
+    year: { jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, minnie:2023, seoeve:2024, zicoanysong:2020, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, universe:2016,
             catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, losingmymind:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2004, waxsubway:2002 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games',
@@ -4176,6 +4177,59 @@ function verify(state) {
     if (page.includes('为什么推荐') || page.includes('在网易云听歌（大陆通道）'))
       errors.push(tag + 'Rooftop Chinese copy leaked into translated page');
   }
+
+  /* 1f. 2026-12-07 ZICO《아무노래 (Any song)》推荐卡：QQ 分享短链只存展开后的干净落地页；
+       中文页挂 QQ 音乐官方 MV，外文页挂 1theK 频道同一个 MV；四语齐全 + 本地封面。 */
+  const ZC_SLUG = 'zicoanysong';
+  const ZC_KEYS = ['label', 'imageCredit', 'title', 'desc', 'why', 'actions', 'note'];
+  const ZC_IMG = 'assets/mv-zico-any-song.jpg';
+  const ZC_WEBP = 'assets/mv-zico-any-song.webp';
+  const ZC_MV = 'https://youtu.be/UuV2BmJ1p_I';
+  const ZC_QQ = 'https://y.qq.com/n/ryqq_v2/mv/u00335a4u2j';
+  const zcCard = (source.match(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.zicoanysong\.label">[\s\S]*?<\/article>/) || [])[0] || '';
+  if (!zcCard) errors.push('zh: ZICO Any song recommendation card missing');
+  for (const k of ZC_KEYS) {
+    if (!(zhNodes['picks.' + ZC_SLUG + '.' + k] || '').length)
+      errors.push('zh: ZICO node missing -> ' + k);
+  }
+  if (!(zhAttrs['picks.' + ZC_SLUG + '.imageAlt'] || '').length)
+    errors.push('zh: ZICO imageAlt missing');
+  if (!zcCard.includes('为什么推荐') || !zcCard.includes('pick-why'))
+    errors.push('zh: ZICO must carry a .pick-why recommendation paragraph');
+  if (!(zhNodes['picks.' + ZC_SLUG + '.actions'] || '').includes(ZC_QQ))
+    errors.push('zh: ZICO mainland channel must be the clean QQ Music MV landing page');
+  if ((zhNodes['picks.' + ZC_SLUG + '.actions'] || '').includes('youtu'))
+    errors.push('zh: ZICO must not link YouTube on the Chinese page');
+  if ((zhNodes['picks.' + ZC_SLUG + '.actions'] || '').includes('c6.y.qq.com'))
+    errors.push('zh: ZICO must store the resolved QQ link, not the share short link');
+  if (!assetRefs(source).includes(ZC_IMG) || !source.includes('srcset="' + ZC_WEBP + '"'))
+    errors.push('zh: ZICO thumbnail not referenced (jpg + webp)');
+  if (!state.zicoImageExists) errors.push('picks: ZICO thumbnail missing from assets/');
+  for (const lang of LANGS) {
+    const tag = lang + ': ';
+    const page = pages[lang] || '';
+    const nodes = extractNodes(page);
+    for (const k of ZC_KEYS) {
+      const val = dict[lang].html['picks.' + ZC_SLUG + '.' + k];
+      if (!val) { errors.push(tag + 'ZICO key missing -> ' + k); continue; }
+      if (!page.includes(val)) errors.push(tag + 'ZICO translation not rendered -> ' + k);
+      if (k === 'why' && !val.includes('<strong>'))
+        errors.push(tag + 'ZICO why-recommend label must be translated');
+    }
+    const alt = dict[lang].attr['picks.' + ZC_SLUG + '.imageAlt'];
+    if (!alt) errors.push(tag + 'ZICO imageAlt missing');
+    else if (!page.includes(alt)) errors.push(tag + 'ZICO imageAlt not rendered');
+    const actions = dict[lang].html['picks.' + ZC_SLUG + '.actions'] || '';
+    if (!actions.includes(ZC_MV)) errors.push(tag + 'ZICO must link the 1theK official MV on YouTube');
+    if (/y\.qq\.com|music\.163\.com|c6\.y\.qq\.com/.test(actions))
+      errors.push(tag + 'ZICO mainland link leaked into ' + lang);
+    if ((nodes['picks.' + ZC_SLUG + '.title'] || '') === (zhNodes['picks.' + ZC_SLUG + '.title'] || ''))
+      errors.push(tag + 'ZICO title left in Chinese');
+    if (!page.includes('../' + ZC_IMG) || !page.includes('../' + ZC_WEBP))
+      errors.push(tag + 'ZICO thumbnail path not rewritten for language page');
+    if (page.includes('为什么推荐') || page.includes('在 QQ 音乐看官方 MV（大陆通道）'))
+      errors.push(tag + 'ZICO Chinese copy leaked into translated page');
+  }
   return errors;
 }
 
@@ -4194,6 +4248,8 @@ const state = {
   musicImageExists: fs.existsSync(path.join(ROOT, MUSIC_IMAGE)),
   nflyingImageExists: fs.existsSync(path.join(ROOT, 'assets/mv-nflying-rooftop.jpg')) &&
     fs.existsSync(path.join(ROOT, 'assets/mv-nflying-rooftop.webp')),
+  zicoImageExists: fs.existsSync(path.join(ROOT, 'assets/mv-zico-any-song.jpg')) &&
+    fs.existsSync(path.join(ROOT, 'assets/mv-zico-any-song.webp')),
   kpopImages: Object.fromEntries([...KPOP_SLUGS, 'youngtak'].map(s => [s, fs.existsSync(path.join(ROOT, KPOP_IMAGE[s]))])),
   kpopImageMd5: Object.fromEntries(KPOP_SLUGS.map(s => [s,
     fs.existsSync(path.join(ROOT, KPOP_IMAGE[s]))
@@ -6179,6 +6235,34 @@ const faults = [
     const zh = 'N.Flying（엔플라잉）— Rooftop（옥탑방，屋塔房）';
     s.dict.ja.html['picks.nflyingrooftop.title'] = zh;
     s.pages.ja = s.pages.ja.replace('N.Flying（エンフライング）— Rooftop（옥탑방／屋上）', zh);
+  } },
+  /* 2026-12-07 ZICO《아무노래》推荐卡：删卡、短链回潮、中文页换 YouTube、删推荐理由、
+     删封面、断 WebP、中文标题回潮、外文页泄漏大陆链接。 */
+  { name: 'ZICO card removed from Chinese source', mutate: s => {
+    s.source = s.source.replace(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.zicoanysong\.label">[\s\S]*?<\/article>\r?\n/, '');
+  } },
+  { name: 'ZICO Chinese link reverted to QQ share short link', mutate: s => {
+    s.source = s.source.replace('https://y.qq.com/n/ryqq_v2/mv/u00335a4u2j', 'https://c6.y.qq.com/base/fcgi-bin/u?__=bmoXrnle0KRL');
+  } },
+  { name: 'ZICO Chinese page switched to YouTube', mutate: s => {
+    s.source = s.source.replace('https://y.qq.com/n/ryqq_v2/mv/u00335a4u2j', 'https://youtu.be/UuV2BmJ1p_I');
+  } },
+  { name: 'ZICO why-recommend paragraph removed from English', mutate: s => {
+    delete s.dict.en.html['picks.zicoanysong.why'];
+    s.pages.en = s.pages.en.replace(/<p class="pick-why" data-i18n="picks\.zicoanysong\.why">[\s\S]*?<\/p>/, '');
+  } },
+  { name: 'ZICO thumbnail deleted from assets', mutate: s => { s.zicoImageExists = false; } },
+  { name: 'ZICO Korean page lost WebP source', mutate: s => {
+    s.pages.ko = s.pages.ko.replace('../assets/mv-zico-any-song.webp', '../assets/mv-minty.webp');
+  } },
+  { name: 'ZICO Japanese title reverted to Chinese', mutate: s => {
+    const zh = 'ZICO（지코）— 아무노래（Any song）';
+    s.dict.ja.html['picks.zicoanysong.title'] = zh;
+    s.pages.ja = s.pages.ja.replace('ZICO（ジコ）— 아무노래（Any song）', zh);
+  } },
+  { name: 'ZICO English page leaked QQ Music link', mutate: s => {
+    s.dict.en.html['picks.zicoanysong.actions'] = s.dict.en.html['picks.zicoanysong.actions'].replace('https://youtu.be/UuV2BmJ1p_I', 'https://y.qq.com/n/ryqq_v2/mv/u00335a4u2j');
+    s.pages.en = s.pages.en.replace('https://youtu.be/UuV2BmJ1p_I', 'https://y.qq.com/n/ryqq_v2/mv/u00335a4u2j');
   } },
 
   { name: 'sim friend link desc left untranslated in English', mutate: s => {

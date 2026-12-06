@@ -52,7 +52,7 @@ This clipping was **sent to the AI by the site owner personally**; the image `as
 - This site is a personal-opinion page: it cites no unverified data, makes no blanket judgments such as "all people of a certain country are such-and-such," and represents no institution; "Further Reading" lists only public links, serves only as leads, and is neither checked nor endorsed.
 - The four-language navigation's "Site Owner's Picks" has three items: "Watch K-dramas / Listen to K-pop / Play games"; picks are listed in reverse chronological order, each must have a local preview image and a source note, and legitimate channels are linked only after being checked by region (Chinese-language Hong Kong region aff, US region Prime, Japan / Korea YouTube, and for subscriptions only verifiable non-Netflix platforms); no pirated links are posted.
 - The music section links by region: for Chinese, QQ Music first, falling back to NetEase Cloud Music if broken; if there is no linkable MV, link to a mainland single page (for listening), not directly to YouTube; for foreign languages, link to YouTube; the games section includes PC games / mobile games / blockchain games / accelerators / Korean variety shows, with a risk note attached to blockchain games.
-- On 2026-12-06 an N.Flying "Rooftop (옥탑방)" recommendation card was added: the Chinese page links to the NetEase single, foreign pages to the 1theK official MV; every card must carry a separate "why I recommend it" paragraph and a local thumbnail, generated in all four languages.
+- On 2026-12-06 an N.Flying "Rooftop (옥탑방)" card was added: the Chinese page links to the NetEase single, foreign pages to the 1theK official MV. On 2026-12-07 a ZICO "Any song (아무노래)" card was added: the Chinese page links to the resolved QQ Music official MV landing page, foreign pages to the 1theK official YouTube upload. Both cards need a separate "why I recommend it" paragraph and a local thumbnail, generated in all four languages.
 - Item 03 states "liking is not exempt from scrutiny" consistently in all four languages; the appendix clipping is a memory archive, not evidence; the feature report is a standalone Chinese page. Douyin's international name is uniformly written as TikTok, with no fallback to Douyin.
 
 The full detailed rules (including the per-region purchase-button wording, the complete verification-script description, and the original change-accounting details) are in **[README-细则.md](./README-细则.md)**.
@@ -87,7 +87,7 @@ For Chinese, edit only `index.html`; for other languages, edit only `assets/i18n
 
 ```bash
 node scripts/build-i18n.mjs     # regenerate the three language pages
-node scripts/verify-i18n.mjs    # verify; includes deliberately broken self-tests, must flag 567/567 red
+node scripts/verify-i18n.mjs    # verify; includes deliberately broken self-tests, must flag 583/583 red
 ```
 
 Verification checks whether all four-language keys are present (98 nodes / 12 attributes), whether Chinese has been deleted, whether generated pages match the dictionary word for word, whether asset paths / language-switch links / canonical are correct, whether the appendix section, boundary statement, clipping attribution wording, three archive links and their status labels are all present in all four languages, as well as SEO keywords, the languages and URLs of the four-language JSON-LD, the four-language entries in sitemap, and the robots pointer.
@@ -124,4 +124,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent: removed the colon after "Why I recommend it" on the Rooftop card and switched the AI video card's YouTube link to `Xs4nzxrSVgA`; see [CHANGELOG.md](./CHANGELOG.md) for the full description.
+Most recent: added a ZICO "Any song (아무노래)" card, with the Chinese page linking to the QQ Music official MV and foreign pages to the 1theK official YouTube upload; see [CHANGELOG.md](./CHANGELOG.md) for the full description.

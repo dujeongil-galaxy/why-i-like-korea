@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-07 · 待回填哈希 · 新增 ZICO《아무노래（Any song）》推荐卡
+
+- 站长给 QQ 音乐分享短链 `https://c6.y.qq.com/base/fcgi-bin/u?__=bmoXrnle0KRL` 与对应 YouTube `https://youtu.be/UuV2BmJ1p_I?si=KFrg9mUYdT7nwdKt`。按站点已有规则展开短链到 `https://y.qq.com/n/ryqq_v2/mv/u00335a4u2j`（剥掉 ADTAG / redirecttag / mnst），YouTube 去掉 `si=`，只存 `https://youtu.be/UuV2BmJ1p_I`。
+- 实查：QQ 落地页标题为 ZICO《아무노래》官方 MV、发行 2020-01-13；YouTube oEmbed 与 yt-dlp 显示 1theK (원더케이) 上传、同一天、时长 4 分 07 秒，确认两条是同一支 MV。
+- 新增 K-pop 推荐卡（四语）：中文页挂 QQ 音乐官方 MV，en / ja / ko 挂 1theK 官方 YouTube；按发行日插在 minnie（2023-01-26）之后、minty（2019）之前，没有按添加时间随手塞末尾。封面用 YouTube maxresdefault 本地化为 jpg + webp，标注 1theK 来源与四语 alt。每语带独立「为什么推荐」段落，只写可核实的制作与发行信息。
+- 校验：`verify-i18n.mjs` 白名单加入 `zicoanysong`，锁定分区链接、短链回潮、封面、四语键与译文渲染；新增 8 组故障注入（删卡 / 短链回潮 / 中文页换 YouTube / 删推荐理由 / 删封面 / 断 WebP / 标题回中文 / 外文页泄漏大陆链接）。自检 575→583 全判红，重建后 `VERIFY OK 789 nodes / 111 attrs`。README 四语同步，PITFALLS 新增第 152 条。
+
 ## 2026-12-06 · 友链卡片网格（d8418cb）
 
 - 友链从单列列表改为三列自适应卡片网格（圆角、边框、悬停反馈），链接与文案不变。
