@@ -124,4 +124,4 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：`51981a2`（2026-12-04）独岛卡转四语、友情链接标题与站名描述全量翻译；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔：两张 grid 外独立卡（GTA 국군 / 도깨비비트 AI 视频）封面缩到 360px，AI 视频卡从手游区移回听 K-pop；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。

@@ -1011,6 +1011,10 @@ function verify(state) {
   /* 站长 2026-12-03「1theK、MelOn 还是那么大」：两张平台卡横图也要缩到 360px。 */
   if (!/\.pick-image-poster\.platform-cover\s*\{[^}]*width:\s*min\(360px,\s*100%\)/.test(state.css))
     errors.push('css: 1theK / MelOn 平台卡封面须缩到 min(360px, 100%)');
+  /* 2026-12-06 站长截图：GTA 국군 横图铺满整卡「太大了」；도깨비비트 AI 视频卡
+     同属 grid 外独立卡，一起缩到 360px，避免换区后又嫌大。 */
+  if (!/\.gta-army-card\s+\.pick-image-poster,\s*\.ai-video-card\s+\.pick-image-poster\s*\{[^}]*width:\s*min\(360px,\s*100%\)/.test(state.css))
+    errors.push('css: GTA / AI 独立卡封面须缩到 min(360px, 100%)，不许铺满整卡');
   const platformCoverRe = /<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.(1thek|melon)\.label">[\s\S]*?<img class="pick-image pick-image-poster([^"]*)"/g;
   const platformCovers = [...source.matchAll(platformCoverRe)];
   if (platformCovers.length !== 2)
@@ -3535,6 +3539,17 @@ function verify(state) {
         const note = nodes['picks.aivideo.note'] || '';
         if (!/2026-11-28/.test(note)) errors.push(lang + ': aivideo note 缺发布日期');
       }
+    }
+    /* 2026-12-06 站长截图反馈「别放游戏区」：AI 视频卡是音乐内容，必须留在听 K-pop
+       音乐区（picks-kpop 之后、端游子标题之前），不许塞回手游区。 */
+    for (const lang of ['zh', ...LANGS]) {
+      const p = lang === 'zh' ? state.source : (state.pages[lang] || '');
+      const kAt = p.indexOf('id="picks-kpop"');
+      const aiAt = p.indexOf('class="pick-card ai-video-card"');
+      /* 导航菜单里也有 nav.picks.game.pc，必须锁定正文里的端游子标题 */
+      const gameAt = p.indexOf('picks-subhead-platform" data-i18n="nav.picks.game.pc"');
+      if (!(kAt >= 0 && aiAt > kAt && gameAt > aiAt))
+        errors.push(lang + ': AI 视频卡必须在听 K-pop 音乐区，不许放进游戏区');
     }
 
     /* 2026-12-02 站长要求：①《来自星星的你》站长备注改弹窗（同译名说明样式）；
@@ -6156,6 +6171,22 @@ const faults = [
     const zh = 'N.Flying（엔플라잉）— Rooftop（옥탑방，屋塔房）';
     s.dict.ja.html['picks.nflyingrooftop.title'] = zh;
     s.pages.ja = s.pages.ja.replace('N.Flying（エンフライング）— Rooftop（옥탑방／屋上）', zh);
+  } },
+
+  /* 2026-12-06 站长截图反馈 */
+  { name: 'GTA / AI card image shrink removed', mutate: s => {
+    s.css = s.css.replace('.gta-army-card .pick-image-poster,\n.ai-video-card .pick-image-poster { width: min(360px, 100%); }', '');
+  } },
+  { name: 'AI video card moved back into mobile games area', mutate: s => {
+    const move = (html) => {
+      const m = html.match(/<article class="pick-card ai-video-card">[\s\S]*?<\/article>/);
+      if (!m) return html;
+      const out = html.replace(m[0], '');
+      const at = out.indexOf('id="picks-mobile-games"');
+      return at < 0 ? out : out.slice(0, at) + m[0] + '\n      ' + out.slice(at);
+    };
+    s.source = move(s.source);
+    for (const l of LANGS) s.pages[l] = move(s.pages[l]);
   } },
 
 ];

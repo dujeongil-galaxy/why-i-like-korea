@@ -124,4 +124,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent: `51981a2` (2026-12-04) converted the Dokdo card to four languages and fully translated the friend-link titles and site-name descriptions; see [CHANGELOG.md](./CHANGELOG.md) for the full description.
+Most recent: the two grid-outside cards (GTA 국군 / 도깨비비트 AI video) now use 360px thumbnails, and the AI video card moved from mobile games back to K-pop; see [CHANGELOG.md](./CHANGELOG.md) for the full description.

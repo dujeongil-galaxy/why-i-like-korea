@@ -124,4 +124,4 @@ python -m http.server 8000
 
 변경 사항과 실제 커밋 번호는 [CHANGELOG.md](CHANGELOG.md)를, 겪은 문제는 [PITFALLS.md](PITFALLS.md)를 참조하세요.
 
-가장 최근 항목: `51981a2`(2026-12-04) 독도 카드를 4개 언어로 옮기고, 친구 링크 제목과 사이트명 설명을 전체 번역했습니다. 전체 설명은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.
+가장 최근 항목: 그리드 밖 두 카드(GTA 국군 / 도깨비비트 AI 영상)의 썸네일을 360px로 줄이고, AI 영상 카드를 모바일 게임란에서 K-POP란으로 옮겼습니다. 전체 설명은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.

@@ -124,4 +124,4 @@ python -m http.server 8000
 
 変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。
 
-直近の1件：`51981a2`（2026-12-04）独島カードの4言語化、リンク集のタイトルとサイト名の説明を全件翻訳。完全な説明は [CHANGELOG.md](./CHANGELOG.md) を参照。
+直近の1件：グリッド外の2枚のカード（GTA 국군 / 도깨비비트 AI動画）のサムネイルを360pxに縮小し、AI動画カードを手游区からK-POP区へ移動。完全な説明は [CHANGELOG.md](./CHANGELOG.md) を参照。

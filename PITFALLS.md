@@ -1168,6 +1168,14 @@
 - **处理**：用图片代理 `https://wsrv.nl/?url=i.ytimg.com/vi/<id>/maxresdefault.jpg&w=1280&output=jpg` 取回，落到 `assets/` 本地，再转一份 WebP；页面只引用本地图片，绝不依赖外链缩略图。
 - **工具**：本机默认 `python` 没有 Pillow，`C:/Users/dujeo/AppData/Local/Python/pythoncore-3.14-64/python.exe` 有；用它做 JPG → WebP 转换。
 
+## 151. grid 外独立卡横图铺满整卡 + 内容类别放错区
+
+- **现象**：站长截图指出 `GTA 국군` 卡封面「太大了」，另一张 `도깨비비트《인간이 되라》` AI 视频卡被放在「玩游戏 → 手游」区，「别放游戏区」。
+- **根因**：这两种卡在 grid 之外，`.pick-poster-row` 单列铺满后横图自然宽约 700–1160px；而卡片分类只看当初加卡的位置，没人按内容重查。
+- **处理**：CSS 用 `.gta-army-card .pick-image-poster, .ai-video-card .pick-image-poster { width: min(360px, 100%); }` 限宽（沿用独岛卡、平台卡的老办法）；AI 视频卡整块搬到 `picks-kpop` 与端游子标题之间，四语重建。
+- **机器强制**：校验器新增 CSS 缩图断言与「AI 卡必须在 K-pop 区、不许在游戏区」位置断言，位置定位要避开导航菜单里的同名 `data-i18n`，锁定正文 `picks-subhead-platform`；两组故障注入必须判红，本次 572/572。
+- **验收**：不能只看代码——CDP 读 `getBoundingClientRect()` 确认图宽 360px、卡片 1160px，并截图看 AI 卡紧邻 1theK 卡。
+
 ## 150. 新增友链只写中文，外文页整段不翻译
 
 - **现象**：站长截图指出英文页底部三条友链仍是中文，而上面六条都正常。
