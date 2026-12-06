@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 2026-12-07 · 待回填哈希 · 新增 ZICO《아무노래（Any song）》推荐卡
+## 2026-12-07 · 254362e · 新增 ZICO《아무노래（Any song）》推荐卡
 
 - 站长给 QQ 音乐分享短链 `https://c6.y.qq.com/base/fcgi-bin/u?__=bmoXrnle0KRL` 与对应 YouTube `https://youtu.be/UuV2BmJ1p_I?si=KFrg9mUYdT7nwdKt`。按站点已有规则展开短链到 `https://y.qq.com/n/ryqq_v2/mv/u00335a4u2j`（剥掉 ADTAG / redirecttag / mnst），YouTube 去掉 `si=`，只存 `https://youtu.be/UuV2BmJ1p_I`。
 - 实查：QQ 落地页标题为 ZICO《아무노래》官方 MV、发行 2020-01-13；YouTube oEmbed 与 yt-dlp 显示 1theK (원더케이) 上传、同一天、时长 4 分 07 秒，确认两条是同一支 MV。
