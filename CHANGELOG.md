@@ -1,3 +1,10 @@
+## 2026-12-06 · 664dfa3 · 友链四语钩子补齐 + 语言码统一
+
+- 站长截图指出英文页三条友链（日本恶性事件记录 / 隧道火灾怎么逃生 / 戒网瘾学校之后）仍是中文。根因：中文源页这三项漏了 `data-i18n` 钩子，`assets/i18n.js` 也没有对应键；生成器只翻译带钩子的节点，于是外文页整段保留中文。
+- 补齐 `friendLinks.incidents / tunnel / camps` 的 name + desc 共 6 个键 × 3 语种，重建 en/ja/ko；英文页友链现为 `Japanese serious incident records` / `How to Escape a Tunnel Fire` / `After the Internet-addiction Camps`。
+- 校验：`verify-i18n.mjs` 的 `FRIEND_SLUGS` 白名单从 7 项扩到 10 项，新增 10 条中文残留断言与 3 组故障注入，自检 567→570 全判红；另实际删掉源页一个钩子，确认校验判红（3 条错误）后恢复。
+- 语言码：当前态文档（PITFALLS / README-细则 / HASH-MAP / 工作记忆）里的 `en/jp/ko` 统一为 `en/ja/ko`。保留 `jp-attacks` 仓库名、`itunes.apple.com/jp`、`amazon.co.jp`、`ja_JP` 等非语言码用法；历史 CHANGELOG 记录不改。
+
 ## 2026-12-06 · 5c7e368 · K-pop 区新增 N.Flying《Rooftop》推荐卡
 
 - 站长发来 1theK 官方 MV（youtu.be/VpaUh_BGqE0）并确认「上哈韩站」。按《飞越13号房》卡片的规格做成真卡：本地封面、歌曲介绍、独立「为什么推荐」段落、分区 CTA，不是裸链接。

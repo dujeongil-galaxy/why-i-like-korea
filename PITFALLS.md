@@ -1167,3 +1167,10 @@
 - **现象**：`i.ytimg.com` / `img.youtube.com` / Steam 图片 CDN 在本机代理下 CONNECT 502 或直接超时，封面下载不到。
 - **处理**：用图片代理 `https://wsrv.nl/?url=i.ytimg.com/vi/<id>/maxresdefault.jpg&w=1280&output=jpg` 取回，落到 `assets/` 本地，再转一份 WebP；页面只引用本地图片，绝不依赖外链缩略图。
 - **工具**：本机默认 `python` 没有 Pillow，`C:/Users/dujeo/AppData/Local/Python/pythoncore-3.14-64/python.exe` 有；用它做 JPG → WebP 转换。
+
+## 150. 新增友链只写中文，外文页整段不翻译
+
+- **现象**：站长截图指出英文页底部三条友链仍是中文，而上面六条都正常。
+- **根因**：生成器只翻译带 `data-i18n` 钩子的节点。后来加的三条友链没写钩子，`assets/i18n.js` 也没有对应键；校验器原来的 `FRIEND_SLUGS` 只有 7 个 slug，没把新友链纳入，所以全绿放行。
+- **机器强制**：友链站名必须做成白名单（`FRIEND_SLUGS`），每个 slug 的 name / desc 都要有译文且渲染到生成页；再加中文残留词表。加链时先把 slug 进白名单，补完四语键再重建。
+- **验收**：除故障注入外，实际从源页删掉一个 `data-i18n` 钩子，确认校验报 3 条错后恢复——只靠自检注入不足以证明这条断言真的接上了源页。
