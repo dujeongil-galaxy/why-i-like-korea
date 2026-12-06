@@ -6142,7 +6142,7 @@ const faults = [
     s.pages.ko = s.pages.ko.replace('친구 링크', '友情链接');
   } },
   { name: 'crab friend link removed from English page', mutate: s => {
-    s.pages.en = s.pages.en.replace(/<li[^>]*>\s*<a href="https:\/\/dujeongil-galaxy\.github\.io\/crab-pain\/"[\s\S]*?<\/li>/, '');
+    s.pages.en = s.pages.en.replace(/<a class="fl-card"[^>]*href="https:\/\/dujeongil-galaxy\.github\.io\/crab-pain\/"[^>]*>[\s\S]*?<\/a>/, '');
   } },
   { name: 'crab friend link name reverted to Chinese in Japanese', mutate: s => {
     s.dict.ja.html['friendLinks.crab.name'] = '螃蟹有痛觉吗？';
@@ -6158,7 +6158,7 @@ const faults = [
     s.pages.ko = s.pages.ko.replace('—— 터널 화재 자구 가이드: 3초 판단 + 1분 체크리스트', '—— 隧道起火自救指南：三秒决策 + 一分钟清单');
   } },
   { name: 'camps friend link removed from Japanese page', mutate: s => {
-    s.pages.ja = s.pages.ja.replace(/<li[^>]*>\s*<a href="https:\/\/dujeongil-galaxy\.github\.io\/internet-addiction-camps\/"[\s\S]*?<\/li>/, '');
+    s.pages.ja = s.pages.ja.replace(/<a class="fl-card"[^>]*href="https:\/\/dujeongil-galaxy\.github\.io\/internet-addiction-camps\/"[^>]*>[\s\S]*?<\/a>/, '');
   } },
   /* 2026-12-06 Rooftop 推荐卡：删卡、删推荐理由、换错分区链接、删图、断 WebP、中文标题回潮。 */
   { name: 'Rooftop card removed from Chinese source', mutate: s => {

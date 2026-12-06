@@ -2208,22 +2208,32 @@
 <script src="assets/app.js" defer></script>
 
 <!-- Friend links (2026-11-29: all self-owned sites except this one; no qpet / root domain / company-list duplicates) -->
-<section id="friend-links" style="max-width:760px;margin:32px auto 16px;padding:16px 18px;border:1px solid #e2e8f0;border-radius:12px;font-size:13px;line-height:1.9;color:#64748b">
-  <div style="font-weight:600;color:#334155;margin-bottom:8px" data-i18n="friendLinks.heading">友情链接</div>
-  <ul style="list-style:none;margin:0;padding:0;line-height:1.9">
-  <li style="margin:8px 0"><a href="https://dujeongil-galaxy.github.io/shuangxiugou/" target="_blank" rel="noopener" style="color:#059669;text-decoration:none;font-weight:500" data-i18n="friendLinks.sxg.name">双休购 ShuangxiuGo</a> <span style="color:#94a3b8" data-i18n="friendLinks.sxg.desc">—— 各行业双休公司名录与品牌评级</span></li>
-  <li style="margin:8px 0"><a href="https://dujeongil-galaxy.github.io/putian-hospital-list/" target="_blank" rel="noopener" style="color:#059669;text-decoration:none;font-weight:500" data-i18n="friendLinks.putian.name">莆田系医院名单查询</a> <span style="color:#94a3b8" data-i18n="friendLinks.putian.desc">—— 公开数据整理的莆田系医院名单</span></li>
-  <li style="margin:8px 0"><a href="https://dujeongil-galaxy.github.io/etc-fee-comparison/" target="_blank" rel="noopener" style="color:#059669;text-decoration:none;font-weight:500" data-i18n="friendLinks.etc.name">车企 ETC 费用对比</a> <span style="color:#94a3b8" data-i18n="friendLinks.etc.desc">—— 各车企 ETC 与智驾订阅收费对比</span></li>
-  <li style="margin:8px 0"><a href="https://dujeongil-galaxy.github.io/dating-data-factcheck/" target="_blank" rel="noopener" style="color:#059669;text-decoration:none;font-weight:500" data-i18n="friendLinks.dating.name">婚恋数据溯源核查</a> <span style="color:#94a3b8" data-i18n="friendLinks.dating.desc">—— 婚恋数据核查与防骗指南</span></li>
-  <li style="margin:8px 0"><a href="https://dujeongil-galaxy.github.io/crab-pain/" target="_blank" rel="noopener" style="color:#059669;text-decoration:none;font-weight:500" data-i18n="friendLinks.crab.name">螃蟹有痛觉吗？</a> <span style="color:#94a3b8" data-i18n="friendLinks.crab.desc">—— 甲壳类疼痛观察笔记</span></li>
-  <li style="margin:8px 0"><a href="https://dujeongil-galaxy.github.io/chengdu-metro-16-years/" target="_blank" rel="noopener" style="color:#059669;text-decoration:none;font-weight:500" data-i18n="friendLinks.metro.name">成都地铁16年</a> <span style="color:#94a3b8" data-i18n="friendLinks.metro.desc">—— 从 1 条线到 758 公里的线网生长可视化</span></li>
-  <li style="margin:8px 0"><a href="https://dujeongil-galaxy.github.io/jp-attacks/" target="_blank" rel="noopener" style="color:#059669;text-decoration:none;font-weight:500" data-i18n="friendLinks.incidents.name">日本恶性事件记录</a> <span style="color:#94a3b8" data-i18n="friendLinks.incidents.desc">—— 东京推人、深圳刺童两起事件的公开记录</span></li>
-  <li style="margin:8px 0"><a href="https://dujeongil-galaxy.github.io/tunnel-fire-escape/" target="_blank" rel="noopener" style="color:#059669;text-decoration:none;font-weight:500" data-i18n="friendLinks.tunnel.name">隧道火灾怎么逃生</a> <span style="color:#94a3b8" data-i18n="friendLinks.tunnel.desc">—— 隧道起火自救指南：三秒决策 + 一分钟清单</span></li>
-  <li style="margin:8px 0"><a href="https://dujeongil-galaxy.github.io/internet-addiction-camps/" target="_blank" rel="noopener" style="color:#059669;text-decoration:none;font-weight:500" data-i18n="friendLinks.camps.name">戒网瘾学校之后</a> <span style="color:#94a3b8" data-i18n="friendLinks.camps.desc">—— 2016 肇东弑母案记录与时间线</span></li>
-
-<li style="margin:8px 0"><a href="https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/" target="_blank" rel="noopener" style="color:#059669;text-decoration:none;font-weight:500" data-i18n="friendLinks.sim.name">隧道 · 九十秒</a> <span style="color:#94a3b8" data-i18n="friendLinks.sim.desc">—— 隧道大巴起火逃生决策模拟：90 秒硬死线，突发事件会改写主线，四国语言</span></li>
-  <li style="margin:8px 0"><a href="https://github.com/dujeongil-galaxy/investment-formulas/blob/main/formulas.md" target="_blank" rel="noopener" style="color:#059669;text-decoration:none;font-weight:500" data-i18n="friendLinks.formulas.name">投资理财五个公式笔记</a></li>
-</ul>
+<style id="friend-links-cards">
+#friend-links{max-width:920px;margin:36px auto 16px;padding-top:22px;border-top:1px solid #e2e8f0}
+#friend-links .fl-head{font-size:12px;letter-spacing:.18em;color:#64748b;margin:0 0 14px;font-weight:600}
+#friend-links .fl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+#friend-links .fl-card{display:block;padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;text-decoration:none;transition:.18s}
+#friend-links .fl-card:hover{border-color:#94a3b8;background:#f8fafc;transform:translateY(-1px)}
+#friend-links .fl-card b{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:#059669}
+#friend-links .fl-card span{display:block;font-size:11.5px;color:#64748b;line-height:1.6}
+@media(max-width:640px){#friend-links .fl-grid{grid-template-columns:1fr}}
+</style>
+<section id="friend-links">
+  <h3 class="fl-head" data-i18n="friendLinks.heading">友情链接</h3>
+  <div class="fl-grid">
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/shuangxiugou/" target="_blank" rel="noopener"><b data-i18n="friendLinks.sxg.name">双休购 ShuangxiuGo</b><span data-i18n="friendLinks.sxg.desc">—— 各行业双休公司名录与品牌评级</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/putian-hospital-list/" target="_blank" rel="noopener"><b data-i18n="friendLinks.putian.name">莆田系医院名单查询</b><span data-i18n="friendLinks.putian.desc">—— 公开数据整理的莆田系医院名单</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/etc-fee-comparison/" target="_blank" rel="noopener"><b data-i18n="friendLinks.etc.name">车企 ETC 费用对比</b><span data-i18n="friendLinks.etc.desc">—— 各车企 ETC 与智驾订阅收费对比</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/dating-data-factcheck/" target="_blank" rel="noopener"><b data-i18n="friendLinks.dating.name">婚恋数据溯源核查</b><span data-i18n="friendLinks.dating.desc">—— 婚恋数据核查与防骗指南</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/crab-pain/" target="_blank" rel="noopener"><b data-i18n="friendLinks.crab.name">螃蟹有痛觉吗？</b><span data-i18n="friendLinks.crab.desc">—— 甲壳类疼痛观察笔记</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/chengdu-metro-16-years/" target="_blank" rel="noopener"><b data-i18n="friendLinks.metro.name">成都地铁16年</b><span data-i18n="friendLinks.metro.desc">—— 从 1 条线到 758 公里的线网生长可视化</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/jp-attacks/" target="_blank" rel="noopener"><b data-i18n="friendLinks.incidents.name">日本恶性事件记录</b><span data-i18n="friendLinks.incidents.desc">—— 东京推人、深圳刺童两起事件的公开记录</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/tunnel-fire-escape/" target="_blank" rel="noopener"><b data-i18n="friendLinks.tunnel.name">隧道火灾怎么逃生</b><span data-i18n="friendLinks.tunnel.desc">—— 隧道起火自救指南：三秒决策 + 一分钟清单</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/internet-addiction-camps/" target="_blank" rel="noopener"><b data-i18n="friendLinks.camps.name">戒网瘾学校之后</b><span data-i18n="friendLinks.camps.desc">—— 2016 肇东弑母案记录与时间线</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/" target="_blank" rel="noopener"><b data-i18n="friendLinks.sim.name">隧道 · 九十秒</b><span data-i18n="friendLinks.sim.desc">—— 隧道大巴起火逃生决策模拟：90 秒硬死线，突发事件会改写主线，四国语言</span></a>
+  <a class="fl-card" href="https://github.com/dujeongil-galaxy/investment-formulas/blob/main/formulas.md" target="_blank" rel="noopener"><b data-i18n="friendLinks.formulas.name">投资理财五个公式笔记</b></a>
+  </div>
+</section>
 
 <!-- 《给你宇宙》译名说明：半屏弹窗，点击按钮才打开 -->
 <div class="review-modal" id="universe-review-modal" hidden>
