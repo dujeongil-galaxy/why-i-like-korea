@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 2026-12-07 · 待回填哈希 · 修正时间顺序 + 补三首歌 + 年龄门槛与日期重做
+## 2026-12-07 · 4421f53 · 修正时间顺序 + 补三首歌 + 年龄门槛与日期重做
 
 - 站长截图指出音乐首卡 N.Flying《Rooftop》标 2019 却排在张民皓 2026 之前。根因：`checkDescending()` 只认 `SORT_RULES` 白名单，Rooftop / KCM 漏在名单外被跳过。改为四区按下一分区边界截断 DOM，区内所有卡必须与 `order` 逐字一致（含重复检测），并把 Rooftop 移到 2020 与 2019 之间、KCM 移到 2010-08 与 2010-01 之间；手游区 `modoomarble`（2013）与 `momasong`（2016）顺序也一并交换。四语 README 写死「按发行日降序到日 + 新卡必须进 `order/year/date`」规则。
 - 补录三首歌：①李贞贤《바꿔（换掉）》QQ 短链 `8d2rPY7i5cDo` → `https://y.qq.com/n/ryqq_v2/mv/h0015eyon6w`，外文走 Spotify 专辑 `2DGCxLMvM06pMkTOEsx3x6`；②李贞贤《와（Wa）》短链 `aIVlH0j` → `https://y.qq.com/n/ryqq_v2/mv/o0025ox8w2q`，外文同专辑；③J.Fla《Shape Of You》翻唱，中文短链 `ey4vD6G4eufS` → `https://y.qq.com/n/ryqq_v2/mv/u00239ezh8g`，外文 YouTube `MhQKe-aERsU`（去 `si=`）。原唱 Ed Sheeran 只写进备注：中文 `Ed Sheeran（艾德·希兰）`，外文只留 `Ed Sheeran`。三卡按发行日插位（1999-10-09 / 1999-10-02 / 2017-01-13），配本地 jpg + webp 封面与来源标注。
