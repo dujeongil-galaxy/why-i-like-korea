@@ -38,7 +38,7 @@
 ## 6. 多语言站点：中文只留一份，靠校验防漂移
 
 - **现象**：四语页面最容易出现的维护事故，是中文源文案和字典里的中文副本不一致，或某个语言漏翻一个 key，页面悄悄退回中文。
-- **规则**：`index.html` 是唯一中文源；`assets/i18n.js` 只存 en/jp/ko 译文与四语的属性 / JS 文案；生成页由脚本产出、不手改。
+- **规则**：`index.html` 是唯一中文源；`assets/i18n.js` 只存 en/ja/ko 译文与四语的属性 / JS 文案；生成页由脚本产出、不手改。
 - **强制层**：`scripts/verify-i18n.mjs` 逐字比对 81 个译文节点、11 个属性、四语 key 集合、中文关键串是否还在、附页章节与边界声明、剪报图片与存档链接、资源路径与切换器状态，并内置 14 项故意造错的自检，必须 14/14 判红才算通过。
 
 ## 7. 新增可翻译属性时，`\b` 边界会咬到 `data-i18n-*` 自己
@@ -165,10 +165,10 @@
 
 ## 24. 红字提示别机翻：逐语重写，别把 AFF 入口当成 Netflix 官网链接
 
-- **现象**：站长看截图指出 en/jp/ko 主按钮下方那条红字仍是从中文「到 Netflix 搜索片名观看 · 请支持正版」逐字翻过去的（`Find the title on Netflix...` / `Netflix で作品名を検索して...` / `Netflix에서 제목을 검색해...`），要求统一换成「中国大陆用户请点击这里访问 Netflix」，每个语言单独翻译。
+- **现象**：站长看截图指出 en/ja/ko 主按钮下方那条红字仍是从中文「到 Netflix 搜索片名观看 · 请支持正版」逐字翻过去的（`Find the title on Netflix...` / `Netflix で作品名を検索して...` / `Netflix에서 제목을 검색해...`），要求统一换成「中国大陆用户请点击这里访问 Netflix」，每个语言单独翻译。
 - **落地**：en `Viewers in mainland China: click here to access Netflix.`；jp `中国大陸からご覧になる場合は、こちらから Netflix にアクセスできます。`；ko `중국 본토 시청자는 여기를 눌러 Netflix에 접속하세요.`。三语的「这里 / click here / こちら / 여기」都指向 AFF 入口 `nfshare.cn/?sid=5rfpUarUEd`，这是站长额外加的推广 / 邀请码链接，**不是 Netflix 官网**；`netflix.com` 依旧禁成链接，中文页红字原文不动。
 - **校验坑**：旧断言「非中文页不得出现 aff / 邀请码」会被新红字误伤。改成只用正则取 `class="pick-link pick-link-featured"` 的 href 比对主按钮——aff 允许出现在 note 里但禁止当主按钮；note 整段逐语锁定防机翻回退。故障注入 66 → **68/68**：真实文件把英文红字链接的邀请码去掉 → 判红 2 条，恢复后全绿。
-- **验收**：Pages 第 2 次轮询生效，线上 en/jp/ko 新红字各 1、旧机翻文案 0、`netflix.com` 链接 0；CDP 四页 × 320/360/390/414 共 16 项 `overflow=0`。
+- **验收**：Pages 第 2 次轮询生效，线上 en/ja/ko 新红字各 1、旧机翻文案 0、`netflix.com` 链接 0；CDP 四页 × 320/360/390/414 共 16 项 `overflow=0`。
 
 ## 25. SEO：金句型 title 检索不到，JSON-LD 必须逐语对应
 
@@ -204,7 +204,7 @@
 ## 28. 撤掉一个专区，要连字典键、CSS 和故障注入一起撤
 
 - **现象**：站长说「韩国音乐那个专区撤了，删一行代码」，中文源其实是一个 4 行 `<article class="pick-card pick-card-soon">`，而且四语字典里还有 `picks.music.label` / `picks.music.soon` 共 6 键，CSS 里还有 `.pick-card-soon` / `.pick-placeholder`。
-- **只删 HTML 会怎样**：`verify-i18n.mjs` 的「html key set != index.html key set」立刻对 en/jp/ko 三语判红——字典键仍在、源节点没了。所以**删节点必须同时删字典键**（用独立 .cjs 行过滤，不要 bash 内联改）。
+- **只删 HTML 会怎样**：`verify-i18n.mjs` 的「html key set != index.html key set」立刻对 en/ja/ko 三语判红——字典键仍在、源节点没了。所以**删节点必须同时删字典键**（用独立 .cjs 行过滤，不要 bash 内联改）。
 - **旧故障注入会失效**：原来的「Korean music placeholder left in Chinese」是往字典里塞中文占位句（触发 note drift），占位断言删掉后这条注入变成永远不判红，自测报 `! self-test missed`。「Chinese music placeholder removed」那条也一样失效。撤功能时要**把依赖旧文案的注入一起换掉**，否则自测数量看着对、实际有空转。
 - **反向断言**：撤掉的东西要锁住「不许回来」——新增 `MUSIC_FORBIDDEN`（类名 + 4 语占位文案），中文源和三语页都查一遍。真实文件把音乐卡塞回中文源 → 判红 8 条（5 条回退 + 3 条字典键集失配），确认锁生效。
 - **计数**：99 → **100/100**；build 每语 128 → 126 节点；四语 × 四档宽度 `overflow=0`。
@@ -249,7 +249,7 @@
 ## 34. zh 字典没有 html 段，故障注入不能写 `s.dict.zh.html[...]`
 
 - **现象**：加音乐卡故障注入时写 `s.dict.zh.html['picks.music1.actions'] = '...'`，跑校验主流程过（VERIFY OK）但故障注入阶段崩：`TypeError: Cannot set properties of undefined (setting 'picks.music1.actions')`。
-- **原因**：中文源页面内容直接写在 `index.html` 里，不走字典翻译；`assets/i18n.js` 的 `zh` 段只有 `attr` 和 `js`，**没有 `html`**。en/jp/ko 三语才有 `html` 段（由 build 脚本从字典注入生成页）。
+- **原因**：中文源页面内容直接写在 `index.html` 里，不走字典翻译；`assets/i18n.js` 的 `zh` 段只有 `attr` 和 `js`，**没有 `html`**。en/ja/ko 三语才有 `html` 段（由 build 脚本从字典注入生成页）。
 - **规则**：凡是改中文源内容的故障注入，必须操作 `s.source`（即 `index.html` 的字符串），不能操作 `s.dict.zh.html`。例如「中文页 MV 按钮换成 YouTube」应写 `s.source = s.source.replace(QQ_MV_LINK, YT_MV_LINK_WATCH)`。
 - **为什么主流程能过**：`verify()` function 里对 zh 的检查都是读 `s.source` 和 `zhNodes`（从 source 提取的节点），不碰 `s.dict.zh.html`；只有故障注入的 `mutate` 函数会写它，所以主流程 VERIFY OK、注入阶段才崩。
 - **计数**：111 → **122/122**（新增 11 组音乐卡专属注入）。
@@ -289,7 +289,7 @@
 
 ## 39. 往多语字典某段末尾插新键：先给原末项补逗号
 
-- **现象**：用脚本把 `picks.chain.soon.*` 插到 en/jp/ko 三语 html 段的 `planetarium.note` 之后，`node --check assets/i18n.js` 报错 `Unexpected string`——两个字符串字面量贴在一起。
+- **现象**：用脚本把 `picks.chain.soon.*` 插到 en/ja/ko 三语 html 段的 `planetarium.note` 之后，`node --check assets/i18n.js` 报错 `Unexpected string`——两个字符串字面量贴在一起。
 - **原因**：每语 html 段的最后一项（`picks.chain.credit`）原本**没有尾逗号**。把新键插在「当时的末项」后面，新键就成了新的末项且无逗号；而它后面紧跟着原本的末项，两个 `'key': '值'` 之间少了分隔符。
 - **规则**：往字典段插入新键，不要假设末项有逗号。要么插在**已知带逗号的中间项**之后，要么插入前先检查锚点行是否以 `,` 结尾——没有就先补一个。写完必须 `node --check` 确认。
 - **附带**：插入前还要确认新键确实在 HTML 里有对应的 `data-i18n` 节点。本次一度给占位卡加了 `soon.note` 键，但卡内底部用的是复用的 `picks.chain.credit` 节点，导致「html key set != index.html key set」判红——多语字典的键集必须和中文源节点集严格一致，不能凭语义多塞键。
@@ -326,7 +326,7 @@
 
 ## 44. i18n 字典插入用「语言段固定边界」会偏移：改用唯一锚点字符串
 
-- **现象**：写脚本给 en/jp/ko 三段插新键，先按 `^  (en|jp|ko): \{` 算出各段起止位置，再在段内找 drama5.note 插入 html 键。接着想插 attr 键时，用同一套（基于**原文**算出的）边界去切——但 html 插入已经让 en 段长度变了，切出来的 en 段尾部其实是别的语言，`no drama5.imageAlt anchor for en` 直接报错。
+- **现象**：写脚本给 en/ja/ko 三段插新键，先按 `^  (en|jp|ko): \{` 算出各段起止位置，再在段内找 drama5.note 插入 html 键。接着想插 attr 键时，用同一套（基于**原文**算出的）边界去切——但 html 插入已经让 en 段长度变了，切出来的 en 段尾部其实是别的语言，`no drama5.imageAlt anchor for en` 直接报错。
 - **规则**：一次脚本里做多处插入，**不要缓存基于原文的偏移边界**。改用**唯一锚点字符串**——每个语言的锚点行值不同（如各语 `picks.rbeat.note` 的译文内容不同），每次 `s.index(anchor)` 现算位置，插入后锚点本身仍在、下次还能定位。本轮用「先插 4 款端游、再以 rbeat 行作锚插 6 部韩剧」的两段式，全部用唯一值锚点，避免撞车。
 - **另**：`data-i18n-alt` 也在 zh 字典 attr 段要有对应键，否则 `dictionary attr out of sync` 判红——源页加了图就必须同步 zh 的 imageAlt。
 
@@ -338,12 +338,12 @@
 
 ## 46. CDP 浏览器验收脚本别硬编码 `assets/` 相对路径：生成页在子目录
 
-- **现象**：验收断言写死 `imgSrc === 'assets/xxx.jpg'`，中文源页过、但 en/jp/ko 生成页全 FAIL——因为 build-i18n 会自动把图片路径改写成 `../assets/xxx.jpg`，图片其实加载正常。改成 `endsWith('assets/xxx.jpg')` 即可。
+- **现象**：验收断言写死 `imgSrc === 'assets/xxx.jpg'`，中文源页过、但 en/ja/ko 生成页全 FAIL——因为 build-i18n 会自动把图片路径改写成 `../assets/xxx.jpg`，图片其实加载正常。改成 `endsWith('assets/xxx.jpg')` 即可。
 - **另**：懒加载图（`loading="lazy"`）在 1440 桌面偶发一张未加载、重跑就好，是滚动触发时序抖动，不是真 bug；验收脚本滚动全页后等 ≥1.8s 更稳。
 
 ## 47. 四语 attr 键插入用「最后一个某键行」作锚点会串到别的语段
 
-- **现象**：给 en/jp/ko 三段插 `imageAlt`，按 en→jp→ko 循环，每次找"最后一个 `picks.drama11.imageAlt`"行作锚点。结果 en 插完后，jp 的锚点命中了 ko 段的同名键（因为 en 新键排在 en 段尾，不再是最后），jp 的两行被插进 ko 段，ko 又把 en 的两行也插在 ko 段尾——最终 jp/en 段缺 imageAlt，`MISSING KEYS: picks.drama12.imageAlt` 直接报错。
+- **现象**：给 en/ja/ko 三段插 `imageAlt`，按 en→jp→ko 循环，每次找"最后一个 `picks.drama11.imageAlt`"行作锚点。结果 en 插完后，jp 的锚点命中了 ko 段的同名键（因为 en 新键排在 en 段尾，不再是最后），jp 的两行被插进 ko 段，ko 又把 en 的两行也插在 ko 段尾——最终 jp/en 段缺 imageAlt，`MISSING KEYS: picks.drama12.imageAlt` 直接报错。
 - **规则**：跨语段插同键名的值，**锚点必须带语言唯一值**（如各语 `picks.drama11.imageAlt` 的译文文本本身不同），或**按段边界从后往前插**（ko→jp→en，避免前段插入让后段锚点失效）。本轮修复：按值精确匹配把 4 行错位 imageAlt 搬回正确语段。
 - **另**：TMDB 剧集英文名不能凭中文名猜——「亲爱的恩东啊」是 *My Love Eun Dong* 而非 *Dear My Sister*；先读详情页标题 + 首播年份核对再下载，避免挂错海报。
 
@@ -460,7 +460,7 @@
 
 - **现象**：站长给的网易云链接形如 `https://music.163.com/mv?id=34822862&uct2=<加密令牌>`。`uct2` 是与登录账号绑定的加密串（带用户标识），直接抄进公开仓库等于把站长的账号信息发到网上；YouTube 分享链接尾部的 `si=` 同样是跟踪参数，没必要带。
 - **规则一（脱敏）**：站内只保留 `https://music.163.com/#/mv?id=<id>`（与既有音乐卡写法一致），**任何情况下不写 `uct2`**；YouTube 链接只留 `https://youtu.be/<视频ID>`，去掉 `si=`。写完在四语页面各 grep 一次确认 0 命中，再提交。
-- **规则二（按区通道）**：音乐区的外链是硬规则不是习惯——中文页挂大陆平台（QQ 音乐 / 网易云），en/jp/ko 挂 YouTube；校验里是硬断言（`zh: kpop <slug> 中文页禁挂 YouTube`、`<lang>: kpop <slug> 大陆链接泄漏`、`<lang>: kpop <slug> YouTube 链接错误/缺失`）。新卡两边都要写，只挂一边照样判红。
+- **规则二（按区通道）**：音乐区的外链是硬规则不是习惯——中文页挂大陆平台（QQ 音乐 / 网易云），en/ja/ko 挂 YouTube；校验里是硬断言（`zh: kpop <slug> 中文页禁挂 YouTube`、`<lang>: kpop <slug> 大陆链接泄漏`、`<lang>: kpop <slug> YouTube 链接错误/缺失`）。新卡两边都要写，只挂一边照样判红。
 - **规则三（登记别漏）**：新增音乐卡要同步登记 `KPOP_SLUGS`、`KPOP_IMAGE`、`KPOP_ZH_LINK`、`KPOP_YT_ID`、`MUSIC_DATE`/`MUSIC_DATE_TEXT`、`SORT_RULES.music.order`+`year` 六处常量。只改 `index.html` 不登记 → 排序断言判红或漏检；只登记不排序 → 「按发行时间降序」判红。
 - **规则四（故障注入）**：新卡至少补一条真会判红的注入（如「中文页换成 YouTube」「网易云 MV ID 篡改」「精确发行日被抹」）。mutation 的 `.replace()` 源串要写对，源串不存在就成空操作，self-test 会报 missed（见 §43）。
 - **验收**：`node scripts/build-i18n.mjs` → `node scripts/verify-i18n.mjs` 全绿（`VERIFY OK` + `SELF-TEST n/n`），再本地起服务截音乐区确认卡片排第一、图在、按钮文案对。
@@ -494,10 +494,10 @@
 
 ## 69. 「先只做中文区看效果」这类阶段性需求：用元素级 `data-zh-only` 整块摘除，别让它泄进外文页
 
-- **现象**：站长要求某块内容先只挂中文区、外文区暂不做。两种做法都会出事：① 直接把中文写进源页且**不带** `data-i18n` —— build 会原样复制到 en/jp/ko，中文外泄（站内已有先例：`pick-report-link` 那行「专题报道：她为什么说自己 16 岁」四语页都在）；② 挂 `data-i18n` 键但只补中文 —— `build-i18n.mjs` 会报 MISSING KEYS 直接构建失败。
+- **现象**：站长要求某块内容先只挂中文区、外文区暂不做。两种做法都会出事：① 直接把中文写进源页且**不带** `data-i18n` —— build 会原样复制到 en/ja/ko，中文外泄（站内已有先例：`pick-report-link` 那行「专题报道：她为什么说自己 16 岁」四语页都在）；② 挂 `data-i18n` 键但只补中文 —— `build-i18n.mjs` 会报 MISSING KEYS 直接构建失败。
 - **规则一（机制）**：阶段性中文独有块用**元素级** `data-zh-only` 标记，并在 `build-i18n.mjs` 里按「同标签配对」整块摘除（同名标签嵌套在 HTML 里本就不合法，如 `<p>` 套 `<p>`，故配对摘除安全）；块内不得带任何 `data-i18n` 键（否则四语对不上）。
 - **规则二（不变量要跟着改，不能删）**：`verify-i18n.mjs` 原有「源页一律不许出现 data-zh-only」这条不变量（2026-11-24 站长要求把纯中文卡片改成四语齐全时立的）。阶段性引入元素级用法时，要把它**收紧成精确表述**（「卡片上不许出现」），并补一条「外文页不得出现该块 / 该链接」的断言，防以后整块泄漏。
-- **规则三（注释不等于事实）**：旧代码注释写着「只在中文页」，实际四语页都有。判断「只挂中文区」要**量**：外文页 grep 该块与该链接，0 命中才算数；本轮实测 en/jp/ko 三页 `pick-bgm` 与 `music.163.com/song` 均为 0。
+- **规则三（注释不等于事实）**：旧代码注释写着「只在中文页」，实际四语页都有。判断「只挂中文区」要**量**：外文页 grep 该块与该链接，0 命中才算数；本轮实测 en/ja/ko 三页 `pick-bgm` 与 `music.163.com/song` 均为 0。
 - **另（链接脱敏）**：网易云链接尾部的 `uct2=` 是账号令牌（§65），任何新挂的网易云链接都要去掉；校验里加一条全站 `uct2=` 扫描，比逐条记忆可靠。
 
 ## 70. 查「某剧在网易云的 OST」：搜索接口 + `api/v1/album` 拿曲目，专辑网页会被反爬
@@ -536,7 +536,7 @@
   - `GET https://open.spotify.com/oembed?url=<track url>` **可用**，但必须先有 track id —— 只能验真，不能用来搜；
   - MusicBrainz 能查到这些韩剧 OST 单曲，但**没有 Spotify 外链关系**；
   - 结论：本机只能靠搜索引擎 / 歌单 / 歌手页反查，而搜索引擎不收录 open.spotify.com。
-- **规则一（兜底要在登记表里写明）**：「先 Spotify 后 YouTube」落地时，校验登记表要**显式记录当前实际用的平台**（`BGM_PICKS` 的 `en/jp/ko.id` 存 YouTube id）。以后 Spotify 通道通了，只改登记表里的 id，版式与文案都不用动；**不要在页面文案里写「Spotify」却实际挂 YouTube**。
+- **规则一（兜底要在登记表里写明）**：「先 Spotify 后 YouTube」落地时，校验登记表要**显式记录当前实际用的平台**（`BGM_PICKS` 的 `en/ja/ko.id` 存 YouTube id）。以后 Spotify 通道通了，只改登记表里的 id，版式与文案都不用动；**不要在页面文案里写「Spotify」却实际挂 YouTube**。
 - **规则二（按区锁平台要做成断言）**：站长的平台规矩要落成机器可验的规则：中文页 BGM 行只能指向 `music.163.com` / `y.qq.com`，外文页只能指向 `open.spotify.com` / `youtu.be` / `youtube.com`，且大陆通道不得外溢到外文页。**按 BGM 行内的 href 判断**，比「全页扫某域名」准（后者会误伤页面上其它用途的链接）。
 - **规则三（YouTube 链接要挑官方频道）**：站内挂 YouTube 时务必用 oEmbed 核对**频道名**（`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<id>&format=json` 的 `author_name`），优先发行方 / 经纪公司 / OST 官方频道 / 艺人本人或 Topic 号；找歌可用 YouTube 搜索页 HTML 里的 `"videoId":"..."`（页面 SSR 带结果，普通 fetch 就能拿到，无需渲染）。
 - **另（韩剧 OST 在三个平台的收录差别很大）**：网易云与 QQ 对同一批韩剧 OST 的收录不一致（例：《哦！文姬》《医生》(닥터, 2013) 两边都没有；而《车贞淑医生》《大长今》两边都有）。**逐张查，别按剧推断**。
@@ -574,7 +574,7 @@
 - **另（取时长的坑复发）**：本机现在取 YouTube 时长，watch 页的 `lengthSeconds` / `approxDurationMs` / innertube player（WEB / ANDROID / IOS / TVHTML5）**全部拿不到**（player 返 `LOGIN_REQUIRED: Sign in to confirm you're not a bot`）。可用的是**搜索结果页按 videoId 分块取 `lengthText`**（本例 3:29），再用 QQ 音乐的 `interval`（208 秒）交叉验证，两者吻合才下结论——别拿 watch 页第一个 `lengthText` 当本视频时长（那是侧栏别的视频，本例一度误读成 6 小时）。
 
 - **规则四（AI 参与制作必须写明）**：有些小众音乐是**用 AI 参与制作**的，官方自己在视频说明里写明（如 한그루브 每条都写「제작 과정에 AI를 활용했어요」）。这类内容必须**照实标注**，不能写成纯人工创作。判定依据不是猜：把**频道全部视频的说明**抓一遍，看这句声明是「仅此一条」还是**频道通例**——本例是通例（抽查 6 条全部带这句），所以写「官方每条视频都写明这一点」。
-- **另（按语言块改字典，别用全局搜索）**：`assets/i18n.js` 里 `zh/en/jp/ko` 四段各有同名键（如 `picks.hangroove.desc`），**只按字符串全局替换会串到别的语言块**。改写前先切出语言块（`^  (zh|en|jp|ko): {`），在块内定位再替换；同理 `zh` 段**没有 `html` 子段**（中文文案在 `index.html` 源页），所以断言不能去读 `dict.zh.html`，要直接读页面节点（`extractNodes(page)`）。
+- **另（按语言块改字典，别用全局搜索）**：`assets/i18n.js` 里 `zh/en/ja/ko` 四段各有同名键（如 `picks.hangroove.desc`），**只按字符串全局替换会串到别的语言块**。改写前先切出语言块（`^  (zh|en|jp|ko): {`），在块内定位再替换；同理 `zh` 段**没有 `html` 子段**（中文文案在 `index.html` 源页），所以断言不能去读 `dict.zh.html`，要直接读页面节点（`extractNodes(page)`）。
 
 ## 77. Netflix 条目页的 `isAvailable:false` 不能用来判断「某区有没有上架」
 
@@ -748,7 +748,7 @@
 
 - **别拿「专题」当年份偷懒**：独岛视频 `yt-dlp --dump-single-json` 明确给出 `upload_date: 20251108`，卡片应排在 2026 两首之后、2024 之前。之前直接放 grid 末尾，被站长点名「你在 YouTube 查询不到发布时间吗？」。**以后新增音乐卡先查发布时间再定位置**，别默认往末尾塞。
 - **歌词默认折叠**：`<details>` 上别写 `open`，PC 和手机都保持折叠，让用户主动点击才展开。校验断言 `/<details class="lyrics-block"[^>]*\bopen\b/` 判红，故障注入验证过。
-- **中文卡也要显示外文原名**：`picks.music1.title` 中文源原来只有《请开门》，而 en/jp/ko 都有 `문을 여시오`。中文应按站点音乐卡惯例带原名与艺人，改为 `任昌丁、金昌烈 — 문을 여시오（请开门）`；校验断言中文标题必须含 `문을 여시오`。
+- **中文卡也要显示外文原名**：`picks.music1.title` 中文源原来只有《请开门》，而 en/ja/ko 都有 `문을 여시오`。中文应按站点音乐卡惯例带原名与艺人，改为 `任昌丁、金昌烈 — 문을 여시오（请开门）`；校验断言中文标题必须含 `문을 여시오`。
 - **验收**：`VERIFY OK · 527 nodes · 79 attrs`，`SELF-TEST 330/330`；CDP 桌面/手机实测卡片 index=2/17、`detailOpenBefore=false`、点击后 `openAfterClick=true`，英文页无卡片无泄漏。
 
 ## 96. 新增音乐卡的链接取证与排序
@@ -825,7 +825,7 @@
 
 ## 105. 备注原文照录时「只写用户说过的」与「四语翻译」的平衡
 
-- 站长给了一大段中文原话（思春译名联想坑），要求「备注就是我给你的那段话」，同时选择四语都写。做法：中文页 `pick-review` 节点一字不改照录原文（含用户原话里的直双引号、破折号、韩文原名），en/jp/ko 只做忠实翻译，不替他加解释、不加缓和语。
+- 站长给了一大段中文原话（思春译名联想坑），要求「备注就是我给你的那段话」，同时选择四语都写。做法：中文页 `pick-review` 节点一字不改照录原文（含用户原话里的直双引号、破折号、韩文原名），en/ja/ko 只做忠实翻译，不替他加解释、不加缓和语。
 - **坑：往 i18n.js 插 JS 字符串时键名忘了加单引号**（写成 `picks.universe.imageAlt: '...'`）会直接 SyntaxError。插入脚本里必须生成 `'key': 'value'`，写完立刻 `node --check assets/i18n.js`。
 - **坑：用 Python 的 `str.replace("girl's", ...)` 修译文时会把 `a girl's private thoughts` 里的所有片段都替掉**，产出 `a the private thoughts of a girl private thoughts`。写译文时避开 ASCII 撇号，或用整句精确替换。
 - **坑：校验「YouTube 去 si=」如果写成全站正则，会误伤 film 卡里存量的 `?si=`**。断言必须收窄到新卡的 actions 节点，否则误判。
@@ -885,8 +885,8 @@
 
 ## 112. i18n 批量插入必须按「语言段 + attr/html 段」双重定位
 
-- **现象**：脚本用 `findIndex(l => l.startsWith("'picks.nobody.note':"))` 全局找第一个匹配，en/jp/ko 三段全插进了 en 段，语法直接崩；另一个脚本把多语言块插到 attr 段里，`Unexpected string`。
-- **规则**：先扫出 `zh/en/jp/ko` 四个顶层段的起止行号，再在每段内部定位 attr / html 子段；从最后一段往前插，避免索引漂移。插完必须 `node --check assets/i18n.js`，别只看 `grep -c` 计数。
+- **现象**：脚本用 `findIndex(l => l.startsWith("'picks.nobody.note':"))` 全局找第一个匹配，en/ja/ko 三段全插进了 en 段，语法直接崩；另一个脚本把多语言块插到 attr 段里，`Unexpected string`。
+- **规则**：先扫出 `zh/en/ja/ko` 四个顶层段的起止行号，再在每段内部定位 attr / html 子段；从最后一段往前插，避免索引漂移。插完必须 `node --check assets/i18n.js`，别只看 `grep -c` 计数。
 - **收尾**：最后一个 key 行尾逗号极易漏（每语段各一处），语法报错定位到「下一条 key 前一行」就是这个坑。
 
 
@@ -911,7 +911,7 @@
 
 - **现象**：站长截图质问「弹窗居中，不是让你置底」——此前「译名说明」弹窗用 `align-items: flex-end` 贴底、面板下两角直角、`border-bottom: 0`；站长要的是屏幕正中、四角圆角、完整边框。另两张剧卡竖版海报（2:3）被 `object-fit: cover` 塞进瘦高容器，剧名大字「My Love from the STAR」被裁成「y Lov… STAR」。
 - **规则**：弹窗要居中就 `align-items: center`（遮罩 `position:fixed; inset:0` 已具备），面板四角圆角 + 完整边框，手机端 `calc(100% - 32px)` 留边距别贴边。竖版海报（width<height）用单独 class `poster-tall` + `object-fit: contain; object-position: center top`，横版图仍 cover——不要全局改通用类，会误伤 51 张横版 MV / 游戏缩略图。
-- **坑**：①中文源页的文本直接写在 HTML、不进 zh 段 i18n，但 `data-i18n-aria-label` 的 key 必须在四语 **attr** 段；把 aria 插进 html 段会让 build 报 `MISSING KEYS`。②aria 加进 zh 段时要确认插在 attr 段，且 en/jp/ko 三段都要有。③6 处校验断言写了精确 `class="pick-image pick-image-poster"`，给竖版加类后会判红，要放宽为正则允许附加类，同步改故障注入锚点。
+- **坑**：①中文源页的文本直接写在 HTML、不进 zh 段 i18n，但 `data-i18n-aria-label` 的 key 必须在四语 **attr** 段；把 aria 插进 html 段会让 build 报 `MISSING KEYS`。②aria 加进 zh 段时要确认插在 attr 段，且 en/ja/ko 三段都要有。③6 处校验断言写了精确 `class="pick-image pick-image-poster"`，给竖版加类后会判红，要放宽为正则允许附加类，同步改故障注入锚点。
 - **坑（CDP）**：长页面里 `scrollIntoView` 遇平滑滚动，400ms 滚不到 5000px 深处，真实鼠标坐标落在视口外、点击无效；这种情况下用元素 `.click()` 触发同一事件委托即可验证弹窗逻辑，居中位置用 `getBoundingClientRect` 量。误判「弹窗打不开」前先确认元素在视口内。
 - **机器强制**：verify 的 drama3 弹窗四语断言 + 弹窗居中断言 + 竖版海报 contain 断言 + 4 组故障注入；CDP 四语桌面/手机实测居中坐标 + 19 张海报 contain 加载 + Esc 关闭。
 
@@ -1025,7 +1025,7 @@
 ## 131. 手机端短徽标 JA / 路径 jp / ISO ja：三层别互相带跑
 
 - **坑**：站长给官网 `/ja`、`/ko` 后说「我们站也改一下，手机端 jp 改 ja」。这里「jp」指手机端看得见的**短徽标**，不是文件夹和网址——站里唯一可见的 `JP` 只有 `.lang-short`，桌面端显示的是全名「日本語」。不要顺手把 `/jp/` 目录、`data-lang-link="jp"`、href 或 `hreflang` 一起改掉：那是 2026-11-13 刚按指令统一过的路径层，改了会全站断链、ISO 信号也会失效。
-- **三层拆开**：视觉徽标 `JA` ／ 路径与内部标识 `jp` ／ W3C 语言代码 `ja`。短标签只改 `index.html` 里那一处，`en/jp/ko` 由 `build-i18n.mjs` 重建；韩文 `KR` 没被点名就不动，不要自己顺手改成 `KO`。
+- **三层拆开**：视觉徽标 `JA` ／ 路径与内部标识 `jp` ／ W3C 语言代码 `ja`。短标签只改 `index.html` 里那一处，`en/ja/ko` 由 `build-i18n.mjs` 重建；韩文 `KR` 没被点名就不动，不要自己顺手改成 `KO`。
 - **机器强制**：`verify-i18n.mjs` 的 `SHORT_LABELS.jp` 同步改 `JA`，故障注入加一条「JA 回退成 JP」+ 保留「JA 换成汉字」，确认断言真能判红；CDP 四语 × 桌面/手机复核短标签值、全名、当前高亮、`href`/`lang` 和无溢出。
 - **CDP 断言坑**：`.lang-switch a` 是 `inline-flex`，其子元素 `.lang-short` 会被 blockify，`getComputedStyle(...).display` 在窄屏得到 `block` 而不是 CSS 里写的 `inline`。别断言 display 字符串，改量 `getBoundingClientRect().width`：窄屏短标签 >0 且全名 1px，桌面反之。
 - **更新（2026-12-03，见 §134）**：站长随后明确「仓库的 jp 改 ja」——路径层也必须从 `jp` 改成 `ja`，本节「路径层 jp 不动」的口径已被覆盖。
@@ -1055,7 +1055,7 @@
 
 ## 135. 「全站标识改完」要连 README 当前态一起扫；记账别把漏改说成完成
 
-- **坑**：`4cc627b` 那次把路径层 `jp` 全改成 `ja`，CHANGELOG 也写「全站标识改 ja」，但站长贴 GitHub 仓库 README 页截图问「你怎么改的？」——`README.md` 的四语网址表仍指 `why-i-like-korea/jp/`、短标签说明写 `CN / EN / JP / KR`、文件结构写 `jp/index.html`、i18n 注释写 `en/jp/ko`。**站点和脚本改全了不等于「全站」改全，README 是访客第一眼看到的东西，属于当前态文档，必须跟站点同步。**
+- **坑**：`4cc627b` 那次把路径层 `jp` 全改成 `ja`，CHANGELOG 也写「全站标识改 ja」，但站长贴 GitHub 仓库 README 页截图问「你怎么改的？」——`README.md` 的四语网址表仍指 `why-i-like-korea/ja/`、短标签说明写 `CN / EN / JP / KR`、文件结构写 `ja/index.html`、i18n 注释写 `en/ja/ko`。**站点和脚本改全了不等于「全站」改全，README 是访客第一眼看到的东西，属于当前态文档，必须跟站点同步。**
 - **区分当前态与历史**：README 里描述现状的四处（网址表 / 短标签 / 文件结构 / i18n 注释）全改 `ja`；记账段落里「4cc627b 把 jp 目录改成 ja」这类描述旧路径的历史文字保留不动——那是史实，不是当前态。CHANGELOG / PITFALLS 里的旧路径同理，别裸 replace。
 - **机器强制**：verify 补 README 断言（网址表必含 ja/、禁 jp/、短标签必写 JA、禁 JP、文件结构必含 ja/index.html、i18n 注释必写 en/ja/ko），加 4 组故障注入（README 四处分别回退 jp），确认判红，`SELF-TEST 471/471`。以后凡是「全站 XX 改 YY」，先把 README 当前态列入改动清单和断言清单。
 

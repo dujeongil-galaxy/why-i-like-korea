@@ -1029,7 +1029,7 @@ function verify(state) {
   /* 2026-12-04 站长：独岛卡四语齐全 + 友情链接全量翻译（含链接文字与描述）。 */
   const DOKDO_KEYS = ['label','imageCredit','imageAlt','aiBadgeText','title','desc','actions','note',
     'lyricsTitle','lyricsHint','lyricsSource','stanzaChorus','stanzaBridge','stanzaHook','stanzaRant','rant'];
-  const FRIEND_SLUGS = ['sxg','putian','etc','dating','metro','crab','formulas'];
+  const FRIEND_SLUGS = ['sxg','putian','etc','dating','metro','crab','incidents','tunnel','camps','formulas'];
   for (const lang of LANGS) {
     const tag = lang + ': ';
     const page = pages[lang] || '';
@@ -1067,7 +1067,7 @@ function verify(state) {
         else if (!page.includes(desc)) errors.push(tag + '友链描述未渲染 -> ' + slug);
       }
     }
-    for (const cn of ['友情链接','各行业双休公司名录','公开数据整理的莆田系','各车企 ETC','婚恋数据核查与防骗','成都地铁 16 年线网','投资理财五个公式笔记','双休购 ShuangxiuGo','莆田系医院名单查询','车企 ETC 费用对比','婚恋数据溯源核查','成都地铁16年','螃蟹有痛觉吗？','甲壳类疼痛观察笔记']) {
+    for (const cn of ['友情链接','各行业双休公司名录','公开数据整理的莆田系','各车企 ETC','婚恋数据核查与防骗','成都地铁 16 年线网','投资理财五个公式笔记','双休购 ShuangxiuGo','莆田系医院名单查询','车企 ETC 费用对比','婚恋数据溯源核查','成都地铁16年','螃蟹有痛觉吗？','甲壳类疼痛观察笔记','日本恶性事件记录','东京推人、深圳刺童','隧道火灾怎么逃生','隧道起火自救指南','戒网瘾学校之后','肇东弑母案']) {
       if (page.includes(cn)) errors.push(tag + '友链中文文案残留 -> ' + cn);
     }
   }
@@ -6124,6 +6124,18 @@ const faults = [
   { name: 'crab friend link name reverted to Chinese in Japanese', mutate: s => {
     s.dict.ja.html['friendLinks.crab.name'] = '螃蟹有痛觉吗？';
     s.pages.ja = s.pages.ja.replace('カニに痛覚はあるのか？</a>', '螃蟹有痛觉吗？</a>');
+  } },
+  /* 2026-12-06 截图暴露：三条友链源页漏 data-i18n，外文页整段中文。 */
+  { name: 'incidents friend link name removed from English dictionary', mutate: s => {
+    delete s.dict.en.html['friendLinks.incidents.name'];
+    s.pages.en = s.pages.en.replace('Japanese serious incident records</a>', '日本恶性事件记录</a>');
+  } },
+  { name: 'tunnel friend link desc left untranslated in Korean', mutate: s => {
+    s.dict.ko.html['friendLinks.tunnel.desc'] = '—— 隧道起火自救指南：三秒决策 + 一分钟清单';
+    s.pages.ko = s.pages.ko.replace('—— 터널 화재 자구 가이드: 3초 판단 + 1분 체크리스트', '—— 隧道起火自救指南：三秒决策 + 一分钟清单');
+  } },
+  { name: 'camps friend link removed from Japanese page', mutate: s => {
+    s.pages.ja = s.pages.ja.replace(/<li[^>]*>\s*<a href="https:\/\/dujeongil-galaxy\.github\.io\/internet-addiction-camps\/"[\s\S]*?<\/li>/, '');
   } },
   /* 2026-12-06 Rooftop 推荐卡：删卡、删推荐理由、换错分区链接、删图、断 WebP、中文标题回潮。 */
   { name: 'Rooftop card removed from Chinese source', mutate: s => {

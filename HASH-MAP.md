@@ -23,7 +23,7 @@
 | 2026-11-25 | `2f19fc8` | `4b640c5` | fix(css): 附页折叠改用属性选择器（#1thek-note 数字开头为非法 id 选择器） |
 | 2026-11-25 | `50ae373` | `dc91788` | feat(picks): 新增「学韩语」二级菜单与入口区（三张文字卡） |
 | 2026-11-25 | `7d73ed5` | `af2992c` | style(picks): 学韩语外链标题加 ↗ 标记 |
-| 2026-11-25 | `3725168` | `4e94fb3` | feat(report): 新增中文专题页 report/minty（Minty／You Do／年龄风波），Minty 卡挂内链；只动中文，不生成 en/jp/ko |
+| 2026-11-25 | `3725168` | `4e94fb3` | feat(report): 新增中文专题页 report/minty（Minty／You Do／年龄风波），Minty 卡挂内链；只动中文，不生成 en/ja/ko |
 | 2026-11-25 | `cf5bcbe` | `af7d69a` | docs(report): 依据列与正文 [1]-[8] 改为站内锚点，来源条加 id + :target 高亮 |
 | 2026-11-25 | `8190fb5` | `652333d` | feat(report): 引用角标改为维基式浮卡（悬停/点击弹简要，点卡片跳文末来源） |
 | 2026-11-26 | `21ac30d` | `2fb4c39` | chore(identity): 加 pre-commit 拦截旧号邮箱，防止提交算到 dujeongil 名下 |
