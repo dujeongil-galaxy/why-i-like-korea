@@ -124,4 +124,4 @@ python -m http.server 8000
 
 変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。
 
-直近の1件：グリッド外の2枚のカード（GTA 국군 / 도깨비비트 AI動画）のサムネイルを360pxに縮小し、AI動画カードを手游区からK-POP区へ移動。完全な説明は [CHANGELOG.md](./CHANGELOG.md) を参照。
+直近の1件：Rooftop の「おすすめする理由」直後のコロンを削除し、AI動画カードの YouTube リンクを `Xs4nzxrSVgA` に変更。完全な説明は [CHANGELOG.md](./CHANGELOG.md) を参照。

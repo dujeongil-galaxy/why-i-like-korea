@@ -124,4 +124,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent: the two grid-outside cards (GTA 국군 / 도깨비비트 AI video) now use 360px thumbnails, and the AI video card moved from mobile games back to K-pop; see [CHANGELOG.md](./CHANGELOG.md) for the full description.
+Most recent: removed the colon after "Why I recommend it" on the Rooftop card and switched the AI video card's YouTube link to `Xs4nzxrSVgA`; see [CHANGELOG.md](./CHANGELOG.md) for the full description.

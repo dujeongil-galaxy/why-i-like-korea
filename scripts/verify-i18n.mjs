@@ -3515,10 +3515,14 @@ function verify(state) {
     /* 2026-12-04 站长指定：도깨비비트《인간이 되라》AI 创作视频。国内无收录，四语直挂原频道
        YouTube；必须带醒目 AI 标记、写明未正式发行，不得冒充官方 MV。 */
     {
-      const AI_YT = 'https://youtu.be/VLhBeXzLmM8';
+      /* 2026-12-06 站长指定：把 VLhBeXzLmM8 换成 Xs4nzxrSVgA（조선힙스터 频道），
+         链接不带 si 跟踪；旧 ID 不许在任何语言页回潮。 */
+      const AI_YT = 'https://youtu.be/Xs4nzxrSVgA';
+      const AI_YT_OLD = 'https://youtu.be/VLhBeXzLmM8';
       const aiCard = (state.source.match(/<article class="pick-card ai-video-card">[\s\S]*?<\/article>/) || [])[0] || '';
       if (!aiCard) errors.push('zh: AI 视频卡缺失');
-      if (!aiCard.includes(AI_YT)) errors.push('zh: AI 视频卡缺原频道 YouTube 链接');
+      if (!aiCard.includes(AI_YT)) errors.push('zh: AI 视频卡缺指定 YouTube 链接 Xs4nzxrSVgA');
+      if (aiCard.includes(AI_YT_OLD)) errors.push('zh: AI 视频卡旧链接 VLhBeXzLmM8 未清除');
       if (/si=/.test(aiCard)) errors.push('zh: AI 视频卡不得带 si 跟踪');
       if (!/<span class="ai-badge">AI<\/span>/.test(aiCard)) errors.push('zh: AI 视频卡缺醒目 AI 标记');
       const zhBadge = extractNodes(state.source)['picks.aivideo.badgeText'] || '';
@@ -3530,7 +3534,8 @@ function verify(state) {
       for (const lang of LANGS) {
         const nodes = extractNodes(state.pages[lang] || '');
         const act = nodes['picks.aivideo.actions'] || '';
-        if (!act.includes(AI_YT)) errors.push(lang + ': aivideo 缺原频道 YouTube 链接');
+        if (!act.includes(AI_YT)) errors.push(lang + ': aivideo 缺指定 YouTube 链接 Xs4nzxrSVgA');
+        if (act.includes(AI_YT_OLD)) errors.push(lang + ': aivideo 旧链接 VLhBeXzLmM8 未清除');
         if (/y\.qq\.com|music\.163\.com|si=/.test(act)) errors.push(lang + ': aivideo 大陆链接泄漏 / si');
         const p = state.pages[lang] || '';
         if (!p.includes('<span class="ai-badge">AI</span>')) errors.push(lang + ': AI 视频卡缺醒目 AI 标记');
@@ -4138,6 +4143,9 @@ function verify(state) {
     errors.push('zh: Rooftop imageAlt missing');
   if (!nfCard.includes('为什么推荐') || !nfCard.includes('pick-why'))
     errors.push('zh: Rooftop must carry a .pick-why recommendation paragraph');
+  /* 2026-12-06 站长截图反馈：「为什么推荐：」这里的冒号要去掉，文案其余不动。 */
+  if (/<strong>为什么推荐<\/strong>\s*[：:]/.test(zhNodes['picks.' + NF_SLUG + '.why'] || ''))
+    errors.push('zh: Rooftop 推荐理由标签后不得残留冒号');
   if (!(zhNodes['picks.' + NF_SLUG + '.actions'] || '').includes(NF_SONG))
     errors.push('zh: Rooftop mainland channel must be the NetEase song page');
   if ((zhNodes['picks.' + NF_SLUG + '.actions'] || '').includes('youtu'))
@@ -5894,7 +5902,7 @@ const faults = [
     s.source = s.source.replace('其他地区用 YouTube 官方舞蹈版（안무버전），两版画面不同。', '其他地区用 YouTube。');
   } },
   { name: 'aivideo YouTube swapped', mutate: s => {
-    s.source = s.source.replace('https://youtu.be/VLhBeXzLmM8', 'https://youtu.be/AAAAAAAAAAA');
+    s.source = s.source.replace('https://youtu.be/Xs4nzxrSVgA', 'https://youtu.be/AAAAAAAAAAA');
   } },
   { name: 'aivideo drops AI badge', mutate: s => {
     s.source = s.source.replace('<span class="ai-badge">AI</span><span class="ai-badge-text" data-i18n="picks.aivideo.badgeText">', '<span class="ai-badge-text" data-i18n="picks.aivideo.badgeText">');
@@ -5906,7 +5914,7 @@ const faults = [
     s.source = s.source.replace('AI 创作、未正式发行，故不标注「官方 MV」。', '');
   } },
   { name: 'aivideo YouTube carries si tracking', mutate: s => {
-    s.source = s.source.replace('https://youtu.be/VLhBeXzLmM8"', 'https://youtu.be/VLhBeXzLmM8?si=x"');
+    s.source = s.source.replace('https://youtu.be/Xs4nzxrSVgA"', 'https://youtu.be/Xs4nzxrSVgA?si=x"');
   } },
   { name: 'AI badge style removed from CSS', mutate: s => {
     s.css = s.css.replace('background: #6A1B9A; border: 1px solid #4A148C;', 'background: transparent; border: none;');
@@ -6174,6 +6182,12 @@ const faults = [
   } },
 
   /* 2026-12-06 站长截图反馈 */
+  { name: 'Rooftop why label colon re-added', mutate: s => {
+    s.source = s.source.replace('<strong>为什么推荐</strong>这首歌', '<strong>为什么推荐</strong>：这首歌');
+  } },
+  { name: 'aivideo YouTube reverted to old video ID', mutate: s => {
+    s.source = s.source.replace('https://youtu.be/Xs4nzxrSVgA', 'https://youtu.be/VLhBeXzLmM8');
+  } },
   { name: 'GTA / AI card image shrink removed', mutate: s => {
     s.css = s.css.replace('.gta-army-card .pick-image-poster,\n.ai-video-card .pick-image-poster { width: min(360px, 100%); }', '');
   } },

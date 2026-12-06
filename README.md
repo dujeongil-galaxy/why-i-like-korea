@@ -124,4 +124,4 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：两张 grid 外独立卡（GTA 국군 / 도깨비비트 AI 视频）封面缩到 360px，AI 视频卡从手游区移回听 K-pop；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔：去掉 Rooftop「为什么推荐」后的冒号，AI 视频卡 YouTube 链接换为 `Xs4nzxrSVgA`；完整说明见 [CHANGELOG.md](./CHANGELOG.md)。
