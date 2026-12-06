@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-07 · 待回填哈希 · 修正时间顺序 + 补三首歌 + 年龄门槛与日期重做
+
+- 站长截图指出音乐首卡 N.Flying《Rooftop》标 2019 却排在张民皓 2026 之前。根因：`checkDescending()` 只认 `SORT_RULES` 白名单，Rooftop / KCM 漏在名单外被跳过。改为四区按下一分区边界截断 DOM，区内所有卡必须与 `order` 逐字一致（含重复检测），并把 Rooftop 移到 2020 与 2019 之间、KCM 移到 2010-08 与 2010-01 之间；手游区 `modoomarble`（2013）与 `momasong`（2016）顺序也一并交换。四语 README 写死「按发行日降序到日 + 新卡必须进 `order/year/date`」规则。
+- 补录三首歌：①李贞贤《바꿔（换掉）》QQ 短链 `8d2rPY7i5cDo` → `https://y.qq.com/n/ryqq_v2/mv/h0015eyon6w`，外文走 Spotify 专辑 `2DGCxLMvM06pMkTOEsx3x6`；②李贞贤《와（Wa）》短链 `aIVlH0j` → `https://y.qq.com/n/ryqq_v2/mv/o0025ox8w2q`，外文同专辑；③J.Fla《Shape Of You》翻唱，中文短链 `ey4vD6G4eufS` → `https://y.qq.com/n/ryqq_v2/mv/u00239ezh8g`，外文 YouTube `MhQKe-aERsU`（去 `si=`）。原唱 Ed Sheeran 只写进备注：中文 `Ed Sheeran（艾德·希兰）`，外文只留 `Ed Sheeran`。三卡按发行日插位（1999-10-09 / 1999-10-02 / 2017-01-13），配本地 jpg + webp 封面与来源标注。
+- 年龄门槛：GIRLCRUSH / FIESTAR 按钮由 `<a href>` 改为无 `href` 的 `<button data-age-href>`，`app.js` 改读 `data-age-href`，CSS 补按钮复位样式；浏览器状态栏不再暴露目标链接。日期下拉改为按年/月重建 `<option>`，2025-02 只有 28 天、2024-02 有 29 天、2025-04 有 30 天，提交时仍做二次校验。
+- 校验：`verify-i18n.mjs` 新增三卡链接/封面/备注/四语渲染断言、门槛按钮无 href 断言、日下拉重建断言和 8 组故障注入（Rooftop 挪回首卡 / J.Fla 删卡 / Spotify 换回 QQ / 漏原唱备注 / 外文塞回中文名 / 门槛 href 回潮两处 / 日下拉回退两处）；自检 583→591 全判红。重建后 `VERIFY OK 810 nodes / 114 attrs`，`verify-readme-i18n.mjs`、`verify-friend-cards.mjs` 全绿。Edge CDP 截图验收 zh/en/ja/ko 十二张新卡截图与年龄弹窗，DOM 实测门槛按钮 `href=null`、日选项数正确。PITFALLS 新增第 153–155 条，四语 README 同步。
+
 ## 2026-12-07 · 254362e · 新增 ZICO《아무노래（Any song）》推荐卡
 
 - 站长给 QQ 音乐分享短链 `https://c6.y.qq.com/base/fcgi-bin/u?__=bmoXrnle0KRL` 与对应 YouTube `https://youtu.be/UuV2BmJ1p_I?si=KFrg9mUYdT7nwdKt`。按站点已有规则展开短链到 `https://y.qq.com/n/ryqq_v2/mv/u00335a4u2j`（剥掉 ADTAG / redirecttag / mnst），YouTube 去掉 `si=`，只存 `https://youtu.be/UuV2BmJ1p_I`。

@@ -427,7 +427,8 @@
   })();
 
   /* 2026-12-04 站长：年龄弹窗年月日一律下拉。年份 1970年之前 + 1971~今年；
-     日按月份与闰年收敛：2 月 28/29，4/6/9/11 月 30，其余 31；
+     2026-12-07 站长「每一年的2月都有28天吗？重做！」：日选项按年/月实时重建，
+     不保留任何无效日期（2 月 28/29，4/6/9/11 月 30，其余 31）；
      提交时再校验一次，避免绕过 UI 传无效日期。不联网、不存储。 */
   var AGE_YEAR_FLOOR = 1971;
   function ageDaysInMonth(y, m) {
@@ -456,12 +457,17 @@
     if (!yearEl || !monthEl || !dayEl) return;
     var max = ageDaysInMonth(yearEl.value, monthEl.value);
     var selected = Number(dayEl.value);
-    Array.prototype.forEach.call(dayEl.options, function (o) {
-      var d = Number(o.value);
-      o.hidden = d > max;
-      o.disabled = d > max;
-    });
-    if (selected > max) dayEl.value = String(max);
+    if (!(selected >= 1 && selected <= max)) selected = max;
+    /* 重建 options：旧实现只隐藏/禁用 29~31，部分浏览器照样显示甚至可选，
+       2025 年 2 月仍能挑到 29 日。现在只生成当月真实存在的日期。 */
+    dayEl.innerHTML = '';
+    for (var d = 1; d <= max; d++) {
+      var o = document.createElement('option');
+      o.value = String(d);
+      o.textContent = String(d);
+      dayEl.appendChild(o);
+    }
+    dayEl.value = String(selected);
   }
   function ageParseBirth(y, m, d) {
     if (!/^\d{1,2}$/.test(String(m)) || !/^\d{1,2}$/.test(String(d))) return null;
@@ -530,7 +536,9 @@
       var gate = el.closest('[data-age-gate="fiestar"]');
       if (gate) {
         e.preventDefault();
-        open(gate.getAttribute('href'), gate);
+        /* 2026-12-07 站长：目标地址只放 data-age-href，按钮不设 href，
+           浏览器状态栏不会提前暴露链接，绕过年龄确认就没有意义。 */
+        open(gate.getAttribute('data-age-href'), gate);
         return;
       }
       if (el.closest('[data-age-close]')) close();
@@ -615,7 +623,9 @@
       var gate = el.closest('[data-age-gate="girlcrush"]');
       if (gate) {
         e.preventDefault();
-        open(gate.getAttribute('href'), gate);
+        /* 2026-12-07 站长：目标地址只放 data-age-href，按钮不设 href，
+           浏览器状态栏不会提前暴露链接，绕过年龄确认就没有意义。 */
+        open(gate.getAttribute('data-age-href'), gate);
         return;
       }
       if (el.closest('[data-age-close]')) close();

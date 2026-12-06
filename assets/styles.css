@@ -848,6 +848,8 @@ body.review-modal-open { overflow: hidden; }
   border-radius: 12px; text-decoration: none; font-size: 13.5px; line-height: 1.6;
   color: var(--ink); transition: border-color .2s, background .2s;
 }
+/* 2026-12-07 站长：年龄门槛按钮不用 a[href]，避免浏览器状态栏暴露目标链接。 */
+button.pick-link { width: 100%; background: transparent; font-family: inherit; text-align: left; cursor: pointer; }
 .pick-link:hover { border-color: var(--accent); background: var(--surface-2); }
 .pick-link-featured { color: var(--accent); border-color: var(--accent); font-weight: 700; }
 /* 2026-11-25 站长「仅手机版优化此布局」：港区合租按钮在窄屏只留短文案，

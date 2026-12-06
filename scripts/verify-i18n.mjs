@@ -220,13 +220,13 @@ const AI_NOTE = {
   ko: '제작 과정에 AI를 활용'
 };
 
-const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minnie', 'minty', 'seoeve', 'zicoanysong', 'ussoboy', 'sospecial', 'milksong', 'waxsubway', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'crayonpop', 'jeonwondiary', 'fourminute', 'psy', 'daybyday', 'ugogirl', 'nobody', 'bulkot',
+const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minnie', 'minty', 'seoeve', 'zicoanysong', 'jflaoshape', 'ussoboy', 'sospecial', 'milksong', 'waxsubway', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'crayonpop', 'jeonwondiary', 'fourminute', 'psy', 'daybyday', 'ugogirl', 'nobody', 'bulkot',
   'aileenono', 'apinknono', 'losingmymind', 'twopmtiktok', 'notasingleday', 'imcoming'];
 const KPOP_IMAGE = {
   jisoo: 'assets/mv-jisoo-addicted.jpg',
   youngtak: 'assets/mv-youngtak-gogo.jpg',
   jangminho: 'assets/mv-jangminho.jpg', hangroove: 'assets/mv-hangroove.jpg',
-  minty: 'assets/mv-minty.jpg', seoeve: 'assets/mv-seoeve.jpg', zicoanysong: 'assets/mv-zico-any-song.jpg', ussoboy: 'assets/mv-ussoboy.jpg',
+  minty: 'assets/mv-minty.jpg', seoeve: 'assets/mv-seoeve.jpg', zicoanysong: 'assets/mv-zico-any-song.jpg', jflaoshape: 'assets/mv-jfla-shape-of-you.jpg', ussoboy: 'assets/mv-ussoboy.jpg',
   sospecial: 'assets/mv-soSpecial.jpg', milksong: 'assets/mv-milksong.jpg', waxsubway: 'assets/mv-wax-subway.jpg', jjarappappa: 'assets/mv-jjarappappa.jpg',
   misskorea: 'assets/mv-misskorea.jpg', study: 'assets/mv-study.jpg',
   jeonwondiary: 'assets/mv-jeonwondiary.jpg', daybyday: 'assets/mv-daybyday.jpg',
@@ -246,6 +246,7 @@ const KPOP_ZH_LINK = {
   minty: 'music.163.com/#/mv?id=10894437',
   seoeve: 'y.qq.com/n/m/detail/mv/index.html?vid=004AWNv33sYmI4',
   zicoanysong: 'y.qq.com/n/ryqq_v2/mv/u00335a4u2j',
+  jflaoshape: 'y.qq.com/n/ryqq_v2/mv/u00239ezh8g',
   ussoboy: 'music.163.com/#/mv?id=34726420',
   sospecial: 'y.qq.com/n/m/detail/mv/index.html?vid=s00256y3tzt',
   milksong: 'y.qq.com/n/m/detail/mv/index.html?vid=g0013sfftjs',
@@ -274,7 +275,7 @@ const KPOP_YT_ID = {
   youngtak: 'bKQ-3FzfEAg',
   jangminho: 'eSZiBdwbDH4',
   hangroove: 'VWzL61kyuF0',
-  minty: '6rzemizJoNQ', seoeve: 'dd9yeNZXWXg', zicoanysong: 'UuV2BmJ1p_I', ussoboy: 'CD7J5oCKH2Q',
+  minty: '6rzemizJoNQ', seoeve: 'dd9yeNZXWXg', zicoanysong: 'UuV2BmJ1p_I', jflaoshape: 'MhQKe-aERsU', ussoboy: 'CD7J5oCKH2Q',
   sospecial: 'pzP_w8rpxHA', milksong: 'bpGZSJPq3pk', waxsubway: '4WvJBIyG-zk', jjarappappa: 'clgGG_qWFww',
   misskorea: 'iB0FLshLbLk', study: 'rS_k1DhhDy4',
   jeonwondiary: 'CyOK2kjczo0', daybyday: 'brnCe8lL7l4',
@@ -289,13 +290,13 @@ const KPOP_YT_ID = {
 };
 
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
-const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', zicoanysong:'2020-01-13', minty:'2019', sospecial:'2018',
+const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunchange:'1999-10-09', leejunghyunwa:'1999-10-02', nflyingrooftop:'2019-01-02', kcm:'2010-06', minty:'2019', sospecial:'2018',
   ussoboy:'2017-11-16', misskorea:'2017-09-20', catallena:'2014-03-12', fiestar:'2013-11-01', music1:'2013-10-30',
   study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', psy:'2012-07-15', daybyday:'2012-07-03', jjarappappa:'2012',
   ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004', waxsubway:'2002-07-04',
   aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
   notasingleday:'2006-10-13', imcoming:'2006-09-21' };
-const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', zicoanysong:'2020-01-13', misskorea:'2017-09-20',
+const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunchange:'1999-10-09', leejunghyunwa:'1999-10-02', misskorea:'2017-09-20',
   catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
   psy:'2012-07-15', daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', waxsubway:'2002-07-04',
   aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
@@ -345,24 +346,25 @@ const PC_GAME_DATE = { lineage2: '2003-10-01', bnb: '2003-04-01' };
 /* 站长 2026-11-24 定：视频 / 音乐 / 游戏三区一律按上映发行时间降序（最新在前），写死进校验。
    每区按 label 节点在 DOM 出现顺序比对年份，缺年/倒序/串位一律判红。 */
 const SORT_RULES = {
-  drama: { grid: 'picks-dramas',
+  drama: { grid: 'picks-dramas', end: 'picks-kpop',
     order: ['drama9','drama1','drama10','kingtheland','film','drama7','drama8','parasite','drama11','drama13','taeyang',
             'drama2','drama12','drama3','drama14','drama4','dakter','drama6','drama5'],
     year: { drama9:2025, drama1:2023, drama10:2023, kingtheland:2023, film:2020, drama7:2020, drama8:2020,
             parasite:2019, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015, drama3:2013,
             drama14:2013, drama4:2013, dakter:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
-    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie','zicoanysong','minty','sospecial','ussoboy','misskorea','universe','catallena','fiestar','music1','aileenono','study','apinknono','crayonpop','jeonwondiary','fourminute','psy','daybyday','jjarappappa','troublemaker','losingmymind','twopmtiktok','nobody','ugogirl','notasingleday','imcoming','bulkot','milksong','waxsubway'],
-    year: { jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, minnie:2023, seoeve:2024, zicoanysong:2020, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, universe:2016,
-            catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, losingmymind:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2004, waxsubway:2002 },
+    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie','zicoanysong','nflyingrooftop','minty','sospecial','ussoboy','misskorea','jflaoshape','universe','catallena','fiestar','music1','aileenono','study','apinknono','crayonpop','jeonwondiary','fourminute','psy','daybyday','jjarappappa','troublemaker','losingmymind','kcm','twopmtiktok','nobody','ugogirl','notasingleday','imcoming','bulkot','milksong','waxsubway','leejunghyunchange','leejunghyunwa'],
+    end: '<article class="pick-card dokdo-card">',
+    year: { jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, minnie:2023, seoeve:2024, zicoanysong:2020, nflyingrooftop:2019, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, jflaoshape:2017, universe:2016,
+            catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, losingmymind:2010, kcm:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2004, waxsubway:2002, leejunghyunchange:1999, leejunghyunwa:1999 },
     date: MUSIC_DATE },
-  pc: { grid: 'picks-pc-games',
+  pc: { grid: 'picks-pc-games', end: 'picks-mobile-games',
     order: ['sololeveling','stellarblade','liesofp','rbeat','blessunleashed',
             'eternalreturn','pubg','bladeandsoul','kart','audition','lineage2','bnb'],
     year: PC_GAME_YEAR,
     date: PC_GAME_DATE },
-  mobile: { grid: 'picks-mobile-games', order: ['sevenknights','browndust','nikke','momasong'],
-    year: { sevenknights:2025, browndust:2023, nikke:2022, momasong:2016 } }
+  mobile: { grid: 'picks-mobile-games', end: 'picks-chain-games', order: ['sevenknights','browndust','nikke','momasong','modoomarble'],
+    year: { sevenknights:2025, browndust:2023, nikke:2022, momasong:2016, modoomarble:2013 } }
 };
 
 /* 端游主机商店地区规则（站长 2026-11-23 定为长期规则）：
@@ -2934,14 +2936,16 @@ function verify(state) {
   function checkDescending(page, grid, rule, tag) {
     const gi = page.indexOf('id="' + grid + '"');
     if (gi < 0) { errors.push(tag + ': grid ' + grid + ' missing'); return; }
-    const after = page.slice(gi);
-    const found = [];
-    for (const m of after.matchAll(/data-i18n="picks\.([a-z0-9]+)\.label"/g)) {
-      if (rule.order.includes(m[1])) found.push(m[1]);
-      if (found.length === rule.order.length) break;
-    }
-    if (found.join(',') !== rule.order.join(',')) {
-      errors.push(tag + ': ' + grid + ' order drift -> ' + found.join(','));
+    /* 站长 2026-12-07 写死规则：分区内每一张卡都必须在 order 里，
+       顺序逐字一致；新增卡漏进 order 也算漂移（过去漏掉 Rooftop / KCM 才没拦住）。 */
+    const endMark = rule.end ? (rule.end.charAt(0) === '<' ? rule.end : 'id="' + rule.end + '"') : '';
+    const ei = endMark ? page.indexOf(endMark, gi + 1) : -1;
+    const after = ei > gi ? page.slice(gi, ei) : page.slice(gi);
+    const found = [...after.matchAll(/data-i18n="picks\.([a-z0-9]+)\.label"/g)].map(m => m[1]);
+    if (new Set(found).size !== found.length)
+      errors.push(tag + ': ' + grid + ' duplicate card slug -> ' + found.join(','));
+    if (found.length !== rule.order.length || found.some((s, i) => s !== rule.order[i])) {
+      errors.push(tag + ': ' + grid + ' card set/order drift -> ' + found.join(','));
       return;
     }
     for (let i = 1; i < found.length; i++) {
@@ -3802,6 +3806,11 @@ function verify(state) {
         errors.push(lang + ': FIESTAR MV 按钮缺 age-gated-link');
       if (!/data-age-gate="fiestar"/.test(acts))
         errors.push(lang + ': FIESTAR MV 按钮缺 data-age-gate 钩子');
+      /* 2026-12-07 站长：门槛按钮不得暴露 href，否则状态栏把目标链接提前显示。 */
+      if (/\shref=/.test(acts) || /<a\b/.test(acts))
+        errors.push(lang + ': FIESTAR 门槛按钮不得使用带 href 的链接');
+      if (!/data-age-href="/.test(acts))
+        errors.push(lang + ': FIESTAR 门槛按钮缺 data-age-href');
       if (!/15\+/.test(acts)) errors.push(lang + ': FIESTAR MV 按钮须标 15+');
       if (!/15\+/.test(nodes['picks.fiestar.note'] || ''))
         errors.push(lang + ': FIESTAR note 须写明 15+ 自评');
@@ -3826,6 +3835,8 @@ function verify(state) {
       errors.push('app.js: fiestar gate 链接点击须拦截默认跳转');
     if (!/function parseBirth|parseBirth\(/.test(ageJs)) errors.push('app.js: 缺出生年月日解析');
     if (!/getUTCFullYear\(\)\s*-\s*AGE_MIN/.test(ageJs)) errors.push('app.js: 缺满 15 岁判定');
+    if (!/getAttribute\('data-age-href'\)/.test(ageJs))
+      errors.push('app.js: 门槛须从 data-age-href 读取目标，不得读 href');
     if (!/window\.open\(href, '_blank', 'noopener,noreferrer'\)/.test(ageJs))
       errors.push('app.js: 通过后须在新标签打开原 MV 链接');
     if (!/showError\('picks\.fiestar\.ageDenied'\)/.test(ageJs))
@@ -3852,6 +3863,11 @@ function verify(state) {
         errors.push(lang + ': GIRLCRUSH 按钮缺 age-gated-link');
       if (!/data-age-gate="girlcrush"/.test(acts))
         errors.push(lang + ': GIRLCRUSH 按钮缺 data-age-gate 钩子');
+      /* 2026-12-07 站长：门槛按钮不得暴露 href，否则状态栏把目标链接提前显示。 */
+      if (/\shref=/.test(acts) || /<a\b/.test(acts))
+        errors.push(lang + ': GIRLCRUSH 门槛按钮不得使用带 href 的链接');
+      if (!/data-age-href="/.test(acts))
+        errors.push(lang + ': GIRLCRUSH 门槛按钮缺 data-age-href');
       if ((page.match(/data-age-gate="girlcrush"/g) || []).length !== 1)
         errors.push(lang + ': GIRLCRUSH gate 钩子须恰好一处');
       /* 卡片上必须直接看得见分级标签，不能只在按钮/说明里写 */
@@ -3893,6 +3909,8 @@ function verify(state) {
       errors.push('app.js: girlcrush 阈值须按语言取 18/19');
     if (!/var gate = el\.closest\('\[data-age-gate="girlcrush"\]'\);\s*if \(gate\) \{\s*e\.preventDefault\(\)/.test(gcJs))
       errors.push('app.js: girlcrush gate 点击须拦截默认跳转');
+    if (!/getAttribute\('data-age-href'\)/.test(gcJs))
+      errors.push('app.js: girlcrush 门槛须从 data-age-href 读取目标');
     if (!/showError\('picks\.girlcrush\.ageDenied'\)/.test(gcJs))
       errors.push('app.js: girlcrush 未满须拦截');
     if (!/showError\('picks\.girlcrush\.ageInvalid'\)/.test(gcJs))
@@ -3948,8 +3966,11 @@ function verify(state) {
     if (!/mm === 4 \|\| mm === 6 \|\| mm === 9 \|\| mm === 11/.test(js))
       errors.push('app.js: 4/6/9/11 月须算 30 天');
     if (!/function ageSyncDays\(/.test(js)) errors.push('app.js: 缺日下拉收敛函数');
-    if (!/o\.hidden = d > max;\s*o\.disabled = d > max;/.test(js))
-      errors.push('app.js: 无效日须隐藏且禁用');
+    /* 2026-12-07 站长「重做」：日下拉按当月天数重建，不再只隐藏无效日期。 */
+    if (!/dayEl\.innerHTML = ''/.test(js) || !/for \(var d = 1; d <= max; d\+\+\)/.test(js))
+      errors.push('app.js: 日下拉必须按年/月重建，只生成真实存在的日期');
+    if (/o\.hidden = d > max;/.test(js))
+      errors.push('app.js: 旧隐藏式日下拉回潮');
     if (!/function ageFillYears\(/.test(js)) errors.push('app.js: 缺自动补年份函数');
     if (!/function ageParseBirth\(/.test(js)) errors.push('app.js: 提交时缺日期再校验');
     if (!/dd > ageDaysInMonth\(y, mm\)/.test(js))
@@ -4229,6 +4250,79 @@ function verify(state) {
       errors.push(tag + 'ZICO thumbnail path not rewritten for language page');
     if (page.includes('为什么推荐') || page.includes('在 QQ 音乐看官方 MV（大陆通道）'))
       errors.push(tag + 'ZICO Chinese copy leaked into translated page');
+  }
+  /* 1g. 2026-12-07 新增三首歌：李贞贤两首（中文 QQ 音乐 MV / 外文 Spotify 专辑）
+       与 J.Fla 翻唱（中文 QQ 音乐 / 外文 YouTube）。原唱备注只在 note，外文不留括号中文。 */
+  {
+    const THREE = {
+      jflaoshape: {
+        zh: 'https://y.qq.com/n/ryqq_v2/mv/u00239ezh8g',
+        foreign: 'https://youtu.be/MhQKe-aERsU',
+        img: 'assets/mv-jfla-shape-of-you.jpg', webp: 'assets/mv-jfla-shape-of-you.webp'
+      },
+      leejunghyunchange: {
+        zh: 'https://y.qq.com/n/ryqq_v2/mv/h0015eyon6w',
+        foreign: 'https://open.spotify.com/album/2DGCxLMvM06pMkTOEsx3x6',
+        img: 'assets/mv-lee-jung-hyun-change.jpg', webp: 'assets/mv-lee-jung-hyun-change.webp'
+      },
+      leejunghyunwa: {
+        zh: 'https://y.qq.com/n/ryqq_v2/mv/o0025ox8w2q',
+        foreign: 'https://open.spotify.com/album/2DGCxLMvM06pMkTOEsx3x6',
+        img: 'assets/mv-lee-jung-hyun-wa.jpg', webp: 'assets/mv-lee-jung-hyun-wa.webp'
+      }
+    };
+    const THREE_KEYS = ['label', 'imageCredit', 'title', 'desc', 'why', 'actions', 'note'];
+    for (const [slug, cfg] of Object.entries(THREE)) {
+      const card = (source.match(new RegExp('<article class="pick-card">\\s*<p class="pick-card-label" data-i18n="picks\\.' + slug + '\\.label">[\\s\\S]*?<\\/article>')) || [])[0] || '';
+      if (!card) errors.push('zh: ' + slug + ' card missing');
+      if (!card.includes('为什么推荐') || !card.includes('pick-why'))
+        errors.push('zh: ' + slug + ' must carry a .pick-why recommendation paragraph');
+      for (const k of THREE_KEYS)
+        if (!(zhNodes['picks.' + slug + '.' + k] || '').length)
+          errors.push('zh: ' + slug + ' node missing -> ' + k);
+      if (!(zhAttrs['picks.' + slug + '.imageAlt'] || '').length)
+        errors.push('zh: ' + slug + ' imageAlt missing');
+      const zhAct = zhNodes['picks.' + slug + '.actions'] || '';
+      if (!zhAct.includes(cfg.zh)) errors.push('zh: ' + slug + ' mainland link wrong');
+      if (/youtu|youtube|c6\.y\.qq\.com/.test(zhAct))
+        errors.push('zh: ' + slug + ' Chinese page must not carry short links or YouTube');
+      if (!assetRefs(source).includes(cfg.img) || !source.includes('srcset="' + cfg.webp + '"'))
+        errors.push('zh: ' + slug + ' thumbnail not referenced (jpg + webp)');
+      if (!fs.existsSync(path.join(ROOT, cfg.img)) || !fs.existsSync(path.join(ROOT, cfg.webp)))
+        errors.push('assets: ' + slug + ' thumbnail missing on disk');
+      for (const lang of LANGS) {
+        const tag = lang + ': ';
+        const page = pages[lang] || '';
+        const nodes = extractNodes(page);
+        for (const k of THREE_KEYS) {
+          const val = dict[lang].html['picks.' + slug + '.' + k];
+          if (!val) { errors.push(tag + slug + ' key missing -> ' + k); continue; }
+          if (!page.includes(val)) errors.push(tag + slug + ' translation not rendered -> ' + k);
+          if (k === 'why' && !val.includes('<strong>'))
+            errors.push(tag + slug + ' why label must be translated');
+        }
+        const alt = dict[lang].attr['picks.' + slug + '.imageAlt'];
+        if (!alt || !page.includes(alt)) errors.push(tag + slug + ' imageAlt missing/not rendered');
+        const act = dict[lang].html['picks.' + slug + '.actions'] || '';
+        if (!act.includes(cfg.foreign)) errors.push(tag + slug + ' foreign channel wrong');
+        if (/y\.qq\.com|music\.163\.com|c6\.y\.qq\.com/.test(act))
+          errors.push(tag + slug + ' mainland link leaked into ' + lang);
+        if ((nodes['picks.' + slug + '.title'] || '') === (zhNodes['picks.' + slug + '.title'] || ''))
+          errors.push(tag + slug + ' title left in Chinese');
+        if (!page.includes('../' + cfg.img) || !page.includes('../' + cfg.webp))
+          errors.push(tag + slug + ' thumbnail path not rewritten for language page');
+      }
+      if (slug === 'jflaoshape') {
+        if (!(zhNodes['picks.jflaoshape.note'] || '').includes('Ed Sheeran（艾德·希兰）'))
+          errors.push('zh: J.Fla note must credit the original as Ed Sheeran（艾德·希兰）');
+        for (const lang of LANGS) {
+          const note = dict[lang].html['picks.jflaoshape.note'] || '';
+          if (!note.includes('Ed Sheeran')) errors.push(lang + ': J.Fla note must credit Ed Sheeran');
+          if (/艾德|希兰|（[^）]*[\u4e00-\u9fff]/.test(note))
+            errors.push(lang + ': J.Fla note must not keep the Chinese name in parentheses');
+        }
+      }
+    }
   }
   return errors;
 }
@@ -6034,8 +6128,11 @@ const faults = [
     s.pages.en = s.pages.en.replace('<span class="age-badge">15+</span>', '');
   } },
   { name: 'fiestar age gate hook removed from Chinese MV button', mutate: s => {
-    mutateCardNote(s, 'zh', 'fiestar', ' class="pick-link pick-link-featured age-gated-link" href="https://music.163.com/mv?id=10799469" data-age-gate="fiestar"',
-      ' class="pick-link pick-link-featured" href="https://music.163.com/mv?id=10799469"');
+    mutateCardNote(s, 'zh', 'fiestar', ' data-age-gate="fiestar"', '');
+  } },
+  { name: 'fiestar gate button regains a visible href', mutate: s => {
+    mutateCardNote(s, 'zh', 'fiestar', ' data-age-href="https://music.163.com/mv?id=10799469"',
+      ' href="https://music.163.com/mv?id=10799469"');
   } },
   { name: 'fiestar age gate hook removed from foreign MV button', mutate: s => {
     for (const lang of LANGS) mutateCardNote(s, lang, 'fiestar', ' data-age-gate="fiestar"', '');
@@ -6095,6 +6192,10 @@ const faults = [
     s.source = s.source.replace(' data-age-gate="girlcrush"', '');
     for (const lang of LANGS) if (s.pages[lang]) s.pages[lang] = s.pages[lang].replace(' data-age-gate="girlcrush"', '');
   } },
+  { name: 'girlcrush gate button regains a visible href', mutate: s => {
+    mutateCardNote(s, 'zh', 'girlcrush', ' data-age-href="https://i.y.qq.com/v8/playsong.html?songid=413013917&amp;songtype=0"',
+      ' href="https://i.y.qq.com/v8/playsong.html?songid=413013917&amp;songtype=0"');
+  } },
   { name: 'girlcrush threshold changed away from 18/19', mutate: s => {
     s.appJs = s.appJs.replace("document.body.getAttribute('data-lang') === 'ko') ? 19 : 18", "document.body.getAttribute('data-lang') === 'ko') ? 15 : 15");
   } },
@@ -6145,8 +6246,11 @@ const faults = [
   { name: '30-day months dropped from app.js', mutate: s => {
     s.appJs = s.appJs.replace('mm === 4 || mm === 6 || mm === 9 || mm === 11', 'mm === 4 || mm === 6');
   } },
-  { name: 'invalid days no longer hidden or disabled', mutate: s => {
-    s.appJs = s.appJs.replace(/o\.hidden = d > max;\s*o\.disabled = d > max;/, '');
+  { name: 'day dropdown reverted to static 1-31 options', mutate: s => {
+    s.appJs = s.appJs.replace("dayEl.innerHTML = '';", '');
+  } },
+  { name: 'day dropdown reverted to hide-only invalid days', mutate: s => {
+    s.appJs = s.appJs.replace("dayEl.innerHTML = '';", "dayEl.innerHTML = ''; o.hidden = d > max;");
   } },
   { name: 'month change no longer resyncs day dropdown', mutate: s => {
     s.appJs = s.appJs.split("if (monthEl) monthEl.addEventListener('change', function () { ageSyncDays(yearEl, monthEl, dayEl); });").join('');
@@ -6263,6 +6367,32 @@ const faults = [
   { name: 'ZICO English page leaked QQ Music link', mutate: s => {
     s.dict.en.html['picks.zicoanysong.actions'] = s.dict.en.html['picks.zicoanysong.actions'].replace('https://youtu.be/UuV2BmJ1p_I', 'https://y.qq.com/n/ryqq_v2/mv/u00335a4u2j');
     s.pages.en = s.pages.en.replace('https://youtu.be/UuV2BmJ1p_I', 'https://y.qq.com/n/ryqq_v2/mv/u00335a4u2j');
+  } },
+
+  /* 2026-12-07 站长新增三卡 + 时间顺序写死规则 */
+  { name: 'Rooftop card moved back above the 2026 cards', mutate: s => {
+    const re = /<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.nflyingrooftop\.label">[\s\S]*?<\/article>\r?\n/;
+    const m = s.source.match(re);
+    if (!m) return;
+    s.source = s.source.replace(m[0], '').replace('id="picks-kpop">', 'id="picks-kpop">' + m[0]);
+  } },
+  { name: 'J.Fla card removed from Chinese source', mutate: s => {
+    s.source = s.source.replace(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.jflaoshape\.label">[\s\S]*?<\/article>\r?\n/, '');
+  } },
+  { name: 'Lee Jung-hyun English page swapped Spotify for QQ Music', mutate: s => {
+    s.dict.en.html['picks.leejunghyunchange.actions'] = s.dict.en.html['picks.leejunghyunchange.actions'].replace('https://open.spotify.com/album/2DGCxLMvM06pMkTOEsx3x6', 'https://y.qq.com/n/ryqq_v2/mv/h0015eyon6w');
+    s.pages.en = s.pages.en.replace('https://open.spotify.com/album/2DGCxLMvM06pMkTOEsx3x6', 'https://y.qq.com/n/ryqq_v2/mv/h0015eyon6w');
+  } },
+  { name: 'J.Fla note dropped the original Ed Sheeran credit', mutate: s => {
+    s.source = s.source.replace('原版是 Ed Sheeran（艾德·希兰）。', '');
+    for (const lang of LANGS) {
+      s.dict[lang].html['picks.jflaoshape.note'] = s.dict[lang].html['picks.jflaoshape.note'].replace(/Original by Ed Sheeran\.|原曲は Ed Sheeran。|원곡은 Ed Sheeran\./, '');
+      if (s.pages[lang]) s.pages[lang] = s.pages[lang].replace(/Original by Ed Sheeran\.|原曲は Ed Sheeran。|원곡은 Ed Sheeran\./, '');
+    }
+  } },
+  { name: 'J.Fla foreign note smuggled the Chinese name back in', mutate: s => {
+    s.dict.en.html['picks.jflaoshape.note'] = s.dict.en.html['picks.jflaoshape.note'].replace('Original by Ed Sheeran.', 'Original by Ed Sheeran（艾德·希兰）.');
+    s.pages.en = s.pages.en.replace('Original by Ed Sheeran.', 'Original by Ed Sheeran（艾德·希兰）.');
   } },
 
   { name: 'sim friend link desc left untranslated in English', mutate: s => {
