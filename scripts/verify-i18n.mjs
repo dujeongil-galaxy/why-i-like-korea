@@ -308,7 +308,7 @@ const FORBIDDEN_DPRK = ['북한','北韓','北朝鲜','DPRK','North Korea','조�
 
 const PC_GAME_SLUGS = ['sololeveling', 'stellarblade', 'liesofp', 'blessunleashed', 'eternalreturn', 'pubg'];
 const MOBILE_GAME_SLUGS = ['browndust', 'nikke'];
-const MOMA_SONG_SLUG = 'momasong';
+const MOMA_MV_YT = 'https://youtu.be/2lTXrUiOhB4';
 const GAME_SLUGS = [...PC_GAME_SLUGS, ...MOBILE_GAME_SLUGS];
 const GAME_IMAGE = {
   sololeveling: 'assets/sololeveling-poster.jpg',
@@ -363,8 +363,8 @@ const SORT_RULES = {
             'eternalreturn','pubg','bladeandsoul','kart','audition','lineage2','bnb'],
     year: PC_GAME_YEAR,
     date: PC_GAME_DATE },
-  mobile: { grid: 'picks-mobile-games', end: 'picks-chain-games', order: ['sevenknights','browndust','nikke','momasong','modoomarble'],
-    year: { sevenknights:2025, browndust:2023, nikke:2022, momasong:2016, modoomarble:2013 } }
+  mobile: { grid: 'picks-mobile-games', end: 'picks-chain-games', order: ['sevenknights','browndust','nikke','modoomarble'],
+    year: { sevenknights:2025, browndust:2023, nikke:2022, modoomarble:2013 } }
 };
 
 /* 端游主机商店地区规则（站长 2026-11-23 定为长期规则）：
@@ -945,14 +945,14 @@ function verify(state) {
   const DOKDO_CARD_RE = /<article class="pick-card dokdo-card"[^>]*>[\s\S]*?<\/article>/;
   const dokdoCard = (source.match(DOKDO_CARD_RE) || [])[0] || '';
   /* 2026-12-02 站长指令「没有 mv 的挂 QQ音乐或网易云」：JISOO / 永卓两张卡中文页挂 QQ 音乐单曲页。
-     旅游大亨（momasong）本身有官方 YouTube 宣传 MV，站长同日要求「不准改，换回 YouTube」，
-     故恢复该卡特批。中文源例外：独岛政治议题卡 + momasong 官方宣传 MV 卡，按整卡锁定。 */
+     2026-12-07 站长指令：朴振英宣传 MV 融合进《旅游大亨》游戏卡，不再单独开卡，MV 按钮挂该卡。
+     中文源例外：独岛政治议题卡 + 旅游大亨卡（含 MV 附加按钮）+ AI 创作视频卡，按整卡锁定。 */
   const DOKDO_CARD_RE_2 = DOKDO_CARD_RE;
-  const MOMA_SONG_CARD_RE_TOP = /<article class="pick-card momasong-card">[\s\S]*?<\/article>/;
+  const MOMA_GAME_CARD_RE_TOP = /<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.modoomarble\.label">[\s\S]*?<\/article>/;
   /* 2026-12-04 站长指令：도깨비비트《인간이 되라》为 AI 创作视频，QQ 音乐与网易云均无收录，
      四语直挂原频道 YouTube。按整卡锁定，纳入中文源 YouTube 白名单（仅此卡）。 */
   const AI_VIDEO_CARD_RE_TOP = /<article class="pick-card ai-video-card">[\s\S]*?<\/article>/;
-  const sourceNoExceptions = source.replace(DOKDO_CARD_RE_2, '').replace(MOMA_SONG_CARD_RE_TOP, '').replace(AI_VIDEO_CARD_RE_TOP, '');
+  const sourceNoExceptions = source.replace(DOKDO_CARD_RE_2, '').replace(MOMA_GAME_CARD_RE_TOP, '').replace(AI_VIDEO_CARD_RE_TOP, '');
   for (const link of YOUTUBE_DOMAINS) {
     if (sourceNoExceptions.includes(link)) errors.push('zh: 中文按港区，购买链接 forbidden -> ' + link);
   }
@@ -4104,7 +4104,6 @@ function verify(state) {
   {
     const TM_NETEASE = 'https://music.163.com/mv?id=5234';
     const TM_YT = 'https://youtu.be/jXmVh1taBYM';
-    const MS_YT = 'https://youtu.be/2lTXrUiOhB4';
     const tmZh = extractNodes(state.source)['picks.troublemaker.actions'] || '';
     if (!tmZh.includes(TM_NETEASE)) errors.push('zh: troublemaker 中文页缺网易云官方 MV 5234');
     if (/youtu\.?be|youtube\.com/.test(tmZh)) errors.push('zh: troublemaker 中文页禁挂 YouTube');
@@ -4123,7 +4122,7 @@ function verify(state) {
     /* 站长 2026-12-02 指令「没有 mv 的挂 QQ音乐或网易云」。
        永卓与 JISOO 已分别于 2026-12-03 移出本名单——两家大陆平台都有官方 MV，中文改挂 MV；
        此名单现为空（hangroove / girlcrush / misskorea 走各自的独立断言）。
-       momasong 本身有官方宣传 MV，站长要求「不准改，换回 YouTube」。 */
+       旅游大亨官方宣传 MV 已于 2026-12-07 融合进游戏卡附加按钮，不再单独开卡。 */
     const NO_MV_QQ = {};
     for (const [slug, songid] of Object.entries(NO_MV_QQ)) {
       const act = extractNodes(state.source)['picks.' + slug + '.actions'] || '';
@@ -4135,30 +4134,32 @@ function verify(state) {
       if (!/单曲页/.test(note))
         errors.push('zh: ' + slug + ' note 须说明大陆平台只有单曲页、没有 MV');
     }
-    const MS_CARD_RE = /<article class="pick-card momasong-card">[\s\S]*?<\/article>/;
-    const msCard = (state.source.match(MS_CARD_RE) || [])[0] || '';
-    if (!msCard) errors.push('zh: momasong 游戏宣传 MV 卡缺失');
-    if (!state.momaSongImage || !assetRefs(state.source).includes('assets/mv-modoomarble-song.jpg'))
-      errors.push('zh: momasong 缩略图不在 assets/ 或未被引用');
-    const msZhAct = extractNodes(state.source)['picks.momasong.actions'] || '';
-    if (!msZhAct.includes(MS_YT)) errors.push('zh: momasong 中文页须挂官方 YouTube ' + MS_YT);
-    if (/i\.y\.qq\.com|songid=/.test(msZhAct)) errors.push('zh: momasong 中文页禁挂 QQ 音乐单曲页');
-    const msZhNote = extractNodes(state.source)['picks.momasong.note'] || '';
-    if (!/QQ 音乐与网易云都没有这条视频/.test(msZhNote) || !/四语都直挂 Netmarble 官方 YouTube/.test(msZhNote))
-      errors.push('zh: momasong note 须说明大陆无此视频、四语直挂官方 YouTube');
-    /* 中文源禁 YouTube：独岛政治议题卡 + momasong 官方宣传 MV 卡 + AI 创作视频卡，三个整卡白名单外一律禁挂。 */
-    const afterRemove = state.source.replace(DOKDO_CARD_RE, '').replace(MS_CARD_RE, '').replace(/<article class="pick-card ai-video-card">[\s\S]*?<\/article>/, '');
+    /* 2026-12-07 站长指令：朴振英《모두의마블 Song》宣传 MV 融合进《旅游大亨》游戏卡，
+       不再单独开卡；MV 以 pick-link-secondary 附加按钮挂在游戏卡 actions 末尾。
+       两大陆平台均无此视频，四语按钮直挂 Netmarble 官方 YouTube（去 si）。 */
+    const momaCard = (state.source.match(MOMA_GAME_CARD_RE_TOP) || [])[0] || '';
+    if (!momaCard) errors.push('zh: 旅游大亨游戏卡缺失');
+    if (state.momaSongImageGone === false)
+      errors.push('picks: 旧 MV 独立卡封面 mv-modoomarble-song.jpg 残留');
+    for (const p of ['zh', ...LANGS]) {
+      const html = p === 'zh' ? state.source : (state.pages[p] || '');
+      if (/<article class="pick-card momasong-card">|data-i18n="picks\.momasong\./.test(html))
+        errors.push(p + ': 朴振英宣传 MV 独立卡回潮');
+      if (html.includes('mv-modoomarble-song'))
+        errors.push(p + ': 旧 MV 独立卡封面引用回潮');
+      const act = extractNodes(html)['picks.modoomarble.actions'] || '';
+      const mvButtons = act.split('<a').slice(1).filter(a => a.includes(MOMA_MV_YT));
+      if (mvButtons.length !== 1)
+        errors.push(p + ': 游戏卡应恰好 1 个官方 MV 按钮，实际 ' + mvButtons.length);
+      if (!/pick-link pick-link-secondary/.test(mvButtons[0] || ''))
+        errors.push(p + ': MV 按钮必须是 pick-link-secondary 附加按钮');
+      if (/si=/.test(mvButtons[0] || '')) errors.push(p + ': MV 按钮不得带 si 跟踪');
+      if (/i\.y\.qq\.com|songid=/.test(act)) errors.push(p + ': 游戏卡禁挂 QQ 音乐单曲页');
+    }
+    /* 中文源禁 YouTube：独岛政治议题卡 + 旅游大亨卡（MV 附加按钮）+ AI 创作视频卡，三个整卡白名单外一律禁挂。 */
+    const afterRemove = state.source.replace(DOKDO_CARD_RE, '').replace(MOMA_GAME_CARD_RE_TOP, '').replace(/<article class="pick-card ai-video-card">[\s\S]*?<\/article>/, '');
     for (const link of ['https://youtu.be/', 'youtube.com/watch'])
       if (afterRemove.includes(link)) errors.push('zh: 白名单外仍出现 YouTube -> ' + link);
-    for (const lang of LANGS) {
-      const nodes = extractNodes(state.pages[lang] || '');
-      if (!nodes['picks.momasong.actions'] || !nodes['picks.momasong.actions'].includes(MS_YT))
-        errors.push(lang + ': momasong 缺官方 YouTube 链接');
-      if (/si=/.test(nodes['picks.momasong.actions'] || ''))
-        errors.push(lang + ': momasong 不得带 si 跟踪');
-      if (!state.pages[lang].includes('data-i18n="picks.momasong.label"'))
-        errors.push(lang + ': momasong 卡缺失');
-    }
   }
   /* 2026-12-02 站长纠正三处史实：神佑释放上线即免费（不是"已转为免费"），
      2022 运营权由 Neowiz 转 VALOFE；永恒轮回前身为《黑色幸存者》。 */
@@ -4447,7 +4448,7 @@ const state = {
   accImages: Object.fromEntries(ACC_SLUGS.map(slug => [slug,
     fs.existsSync(path.join(ROOT, ACC_IMAGE[slug]))])),
   gtaArmyImage: fs.existsSync(path.join(ROOT, 'assets/gta-army-thumb.jpg')),
-  momaSongImage: fs.existsSync(path.join(ROOT, 'assets/mv-modoomarble-song.jpg')),
+  momaSongImageGone: !fs.existsSync(path.join(ROOT, 'assets/mv-modoomarble-song.jpg')),
   reportTara: fs.existsSync(path.join(ROOT, 'report/tara/index.html')) ? fs.readFileSync(path.join(ROOT, 'report/tara/index.html'), 'utf8') : '',
   sitemap: fs.existsSync(path.join(ROOT, 'sitemap.xml')) ? fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8') : '',
   robots: fs.existsSync(path.join(ROOT, 'robots.txt')) ? fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8') : '',
@@ -5900,11 +5901,29 @@ const faults = [
   { name: 'troublemaker note rewritten back to internal jargon', mutate: s => {
     s.source = s.source.replace('中文页在网易云看 MV（QQ 音乐的 MV 已无法播放）', 'QQ 音乐搜到的 MV vid 实测播放受限，按「QQ 没有才退网易云」改用网易云官方 MV（id=5234）');
   } },
-  { name: 'momasong card demoted to plain article', mutate: s => {
-    s.source = s.source.replace('<article class="pick-card momasong-card">', '<article class="pick-card">');
+  { name: 'momasong standalone card resurrected', mutate: s => {
+    const card = '<article class="pick-card momasong-card"><p class="pick-card-label" data-i18n="picks.momasong.label">韩国 · Netmarble · 2016</p><div class="pick-actions" data-i18n="picks.momasong.actions"><a class="pick-link pick-link-featured" href="https://youtu.be/2lTXrUiOhB4">MV</a></div></article>';
+    const at = s.source.indexOf('id="picks-mobile-games"');
+    s.source = s.source.slice(0, at) + card + s.source.slice(at);
   } },
-  { name: 'momasong link swapped to dead video', mutate: s => {
-    for (const l of LANGS) s.dict[l].html['picks.momasong.actions'] = s.dict[l].html['picks.momasong.actions'].replace('https://youtu.be/2lTXrUiOhB4', 'https://youtu.be/dQw4w9WgXcQ');
+  { name: 'modoomarble MV button swapped to dead video', mutate: s => {
+    for (const l of ['zh', ...LANGS]) mutateCardNote(s, l, 'modoomarble', MOMA_MV_YT, 'https://youtu.be/dQw4w9WgXcQ');
+  } },
+  { name: 'modoomarble MV button removed', mutate: s => {
+    const re = /<a class="pick-link pick-link-secondary" href="https:\/\/youtu\.be\/2lTXrUiOhB4"[\s\S]*?<\/a>/;
+    s.source = s.source.replace(re, '');
+    for (const l of LANGS) {
+      s.dict[l].html['picks.modoomarble.actions'] = s.dict[l].html['picks.modoomarble.actions'].replace(re, '');
+      s.pages[l] = s.pages[l].replace(re, '');
+    }
+  } },
+  { name: 'modoomarble MV button promoted to featured', mutate: s => {
+    for (const l of ['zh', ...LANGS]) mutateCardNote(s, l, 'modoomarble',
+      'pick-link pick-link-secondary" href="https://youtu.be/2lTXrUiOhB4',
+      'pick-link pick-link-featured" href="https://youtu.be/2lTXrUiOhB4');
+  } },
+  { name: 'old momasong cover file resurrected', mutate: s => {
+    s.momaSongImageGone = false;
   } },
   { name: 'jisoo Chinese page reverted to YouTube', mutate: s => {
     s.source = s.source.replace('https://y.qq.com/n/ryqq_v2/mv/00273ARC1PZLC7', 'https://youtu.be/Pksr9T8m_aA');
@@ -5927,11 +5946,8 @@ const faults = [
   { name: 'youngtak note claims NetEase has no MV again', mutate: s => {
     s.source = s.source.replace('中文页在网易云音乐看 MV；其他地区用 YouTube 看 1theK Originals 的西装舞表演版。', 'QQ 音乐与网易云收录的是单曲页，没有这支西装舞视频；中文页给 QQ 音乐听歌。');
   } },
-  { name: 'momasong Chinese page demoted to QQ song page', mutate: s => {
-    s.source = s.source.replace('https://youtu.be/2lTXrUiOhB4" target="_blank" rel="noopener noreferrer">在 YouTube 看官方宣传 MV', 'https://i.y.qq.com/v8/playsong.html?songid=230514158&amp;songtype=0" target="_blank" rel="noopener noreferrer">在 QQ 音乐听歌');
-  } },
-  { name: 'momasong Chinese note reverted to QQ single', mutate: s => {
-    s.source = s.source.replace('QQ 音乐与网易云都没有这条视频；四语都直挂 Netmarble 官方 YouTube', 'QQ 音乐与网易云都没有上架音源，中文页给 QQ 音乐收录的游戏主题曲单曲页');
+  { name: 'modoomarble Chinese MV button demoted to QQ song page', mutate: s => {
+    mutateCardNote(s, 'zh', 'modoomarble', MOMA_MV_YT, 'https://i.y.qq.com/v8/playsong.html?songid=230514158&amp;songtype=0');
   } },
   { name: 'jisoo Chinese note lost the MV explanation', mutate: s => {
     s.source = s.source.replace('中文页在 QQ 音乐看官方 MV；其他地区用 YouTube。', '中文页给 QQ 音乐听歌。');
