@@ -4,6 +4,7 @@
 
 
 # One Reason I Like Korea - Nice Korea
+> **Hard push rule (machine-enforced, set 2026-12-07)**: a local `.git/hooks/pre-push` hook is installed and runs the full verification suite on every push. If any check fails, the push is rejected outright — this is enforced by the hook, not by goodwill. Do not bypass with `--no-verify`, and never verify after pushing.
 
 > Not because of how bright the stage is, but because someone left a bowl of water for that cat on the street corner.
 
