@@ -290,13 +290,13 @@ const KPOP_YT_ID = {
 };
 
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
-const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunchange:'1999-10-09', leejunghyunwa:'1999-10-02', nflyingrooftop:'2019-01-02', kcm:'2010-06', minty:'2019', sospecial:'2018',
+const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunwa:'1999-10-02', nflyingrooftop:'2019-01-02', kcm:'2010-06', minty:'2019', sospecial:'2018',
   ussoboy:'2017-11-16', misskorea:'2017-09-20', catallena:'2014-03-12', fiestar:'2013-11-01', music1:'2013-10-30',
   study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', psy:'2012-07-15', daybyday:'2012-07-03', jjarappappa:'2012',
   ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004', waxsubway:'2002-07-04',
   aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
   notasingleday:'2006-10-13', imcoming:'2006-09-21' };
-const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunchange:'1999-10-09', leejunghyunwa:'1999-10-02', misskorea:'2017-09-20',
+const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunwa:'1999-10-02', misskorea:'2017-09-20',
   catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
   psy:'2012-07-15', daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', waxsubway:'2002-07-04',
   aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
@@ -353,10 +353,10 @@ const SORT_RULES = {
             parasite:2019, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015, drama3:2013,
             drama14:2013, drama4:2013, dakter:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
-    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie','zicoanysong','nflyingrooftop','minty','sospecial','ussoboy','misskorea','jflaoshape','universe','catallena','fiestar','music1','aileenono','study','apinknono','crayonpop','jeonwondiary','fourminute','psy','daybyday','jjarappappa','troublemaker','losingmymind','kcm','twopmtiktok','nobody','ugogirl','notasingleday','imcoming','bulkot','milksong','waxsubway','leejunghyunchange','leejunghyunwa'],
+    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie','zicoanysong','nflyingrooftop','minty','sospecial','ussoboy','misskorea','jflaoshape','universe','catallena','fiestar','music1','aileenono','study','apinknono','crayonpop','jeonwondiary','fourminute','psy','daybyday','jjarappappa','troublemaker','losingmymind','kcm','twopmtiktok','nobody','ugogirl','notasingleday','imcoming','bulkot','milksong','waxsubway','leejunghyunwa'],
     end: '<article class="pick-card dokdo-card">',
     year: { jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, minnie:2023, seoeve:2024, zicoanysong:2020, nflyingrooftop:2019, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, jflaoshape:2017, universe:2016,
-            catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, losingmymind:2010, kcm:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2004, waxsubway:2002, leejunghyunchange:1999, leejunghyunwa:1999 },
+            catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, losingmymind:2010, kcm:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2004, waxsubway:2002, leejunghyunwa:1999 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games', end: 'picks-mobile-games',
     order: ['sololeveling','stellarblade','liesofp','rbeat','blessunleashed',
@@ -4260,15 +4260,13 @@ function verify(state) {
         foreign: 'https://youtu.be/MhQKe-aERsU',
         img: 'assets/mv-jfla-shape-of-you.jpg', webp: 'assets/mv-jfla-shape-of-you.webp'
       },
-      leejunghyunchange: {
-        zh: 'https://y.qq.com/n/ryqq_v2/mv/h0015eyon6w',
-        foreign: 'https://open.spotify.com/album/2DGCxLMvM06pMkTOEsx3x6',
-        img: 'assets/mv-lee-jung-hyun-change.jpg', webp: 'assets/mv-lee-jung-hyun-change.webp'
-      },
       leejunghyunwa: {
         zh: 'https://y.qq.com/n/ryqq_v2/mv/o0025ox8w2q',
         foreign: 'https://open.spotify.com/album/2DGCxLMvM06pMkTOEsx3x6',
-        img: 'assets/mv-lee-jung-hyun-wa.jpg', webp: 'assets/mv-lee-jung-hyun-wa.webp'
+        img: 'assets/mv-lee-jung-hyun-wa.jpg', webp: 'assets/mv-lee-jung-hyun-wa.webp',
+        // 参考 BOL4 卡：同一歌手另一曲降为本卡附加按钮，不单独开卡
+        extraZh: 'https://y.qq.com/n/ryqq_v2/mv/h0015eyon6w',
+        extraForeign: 'https://open.spotify.com/album/2DGCxLMvM06pMkTOEsx3x6'
       }
     };
     const THREE_KEYS = ['label', 'imageCredit', 'title', 'desc', 'why', 'actions', 'note'];
@@ -4286,6 +4284,11 @@ function verify(state) {
       if (!zhAct.includes(cfg.zh)) errors.push('zh: ' + slug + ' mainland link wrong');
       if (/youtu|youtube|c6\.y\.qq\.com/.test(zhAct))
         errors.push('zh: ' + slug + ' Chinese page must not carry short links or YouTube');
+      if (cfg.extraZh) {
+        if (!zhAct.includes(cfg.extraZh)) errors.push('zh: ' + slug + ' same-artist side-track button missing');
+        if ((zhAct.match(/class="pick-link /g) || []).length < 2)
+          errors.push('zh: ' + slug + ' must keep the side track as a secondary button, not a separate card');
+      }
       if (!assetRefs(source).includes(cfg.img) || !source.includes('srcset="' + cfg.webp + '"'))
         errors.push('zh: ' + slug + ' thumbnail not referenced (jpg + webp)');
       if (!fs.existsSync(path.join(ROOT, cfg.img)) || !fs.existsSync(path.join(ROOT, cfg.webp)))
@@ -4307,11 +4310,17 @@ function verify(state) {
         if (!act.includes(cfg.foreign)) errors.push(tag + slug + ' foreign channel wrong');
         if (/y\.qq\.com|music\.163\.com|c6\.y\.qq\.com/.test(act))
           errors.push(tag + slug + ' mainland link leaked into ' + lang);
+        if (cfg.extraForeign && !act.includes(cfg.extraForeign))
+          errors.push(tag + slug + ' same-artist side-track button missing');
+        if (cfg.extraForeign && (act.match(/class="pick-link /g) || []).length < 2)
+          errors.push(tag + slug + ' side track must stay in the same card on ' + lang);
         if ((nodes['picks.' + slug + '.title'] || '') === (zhNodes['picks.' + slug + '.title'] || ''))
           errors.push(tag + slug + ' title left in Chinese');
         if (!page.includes('../' + cfg.img) || !page.includes('../' + cfg.webp))
           errors.push(tag + slug + ' thumbnail path not rewritten for language page');
       }
+      if (cfg.extraZh && /data-i18n="picks\.leejunghyunchange\.label"/.test(source))
+        errors.push('zh: Lee Jung-hyun side track must not be a separate card');
       if (slug === 'jflaoshape') {
         if (!(zhNodes['picks.jflaoshape.note'] || '').includes('Ed Sheeran（艾德·希兰）'))
           errors.push('zh: J.Fla note must credit the original as Ed Sheeran（艾德·希兰）');
@@ -4332,7 +4341,7 @@ function verify(state) {
       'universe','catallena','fiestar','music1','aileenono','study','apinknono','crayonpop',
       'jeonwondiary','fourminute','psy','daybyday','jjarappappa','troublemaker','losingmymind',
       'kcm','twopmtiktok','nobody','ugogirl','notasingleday','imcoming','bulkot','milksong',
-      'waxsubway','leejunghyunchange','leejunghyunwa','dokdo','aivideo','1thek','melon'];
+      'waxsubway','leejunghyunwa','dokdo','aivideo','1thek','melon'];
     const WHY_LABEL = { en: '<strong>Why I recommend it</strong>',
       ja: '<strong>おすすめする理由</strong>', ko: '<strong>추천하는 이유</strong>' };
     const kStart = source.indexOf('id="picks-kpop"');
@@ -6419,8 +6428,20 @@ const faults = [
     s.source = s.source.replace(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.jflaoshape\.label">[\s\S]*?<\/article>\r?\n/, '');
   } },
   { name: 'Lee Jung-hyun English page swapped Spotify for QQ Music', mutate: s => {
-    s.dict.en.html['picks.leejunghyunchange.actions'] = s.dict.en.html['picks.leejunghyunchange.actions'].replace('https://open.spotify.com/album/2DGCxLMvM06pMkTOEsx3x6', 'https://y.qq.com/n/ryqq_v2/mv/h0015eyon6w');
+    s.dict.en.html['picks.leejunghyunwa.actions'] = s.dict.en.html['picks.leejunghyunwa.actions'].replace('https://open.spotify.com/album/2DGCxLMvM06pMkTOEsx3x6', 'https://y.qq.com/n/ryqq_v2/mv/h0015eyon6w');
     s.pages.en = s.pages.en.replace('https://open.spotify.com/album/2DGCxLMvM06pMkTOEsx3x6', 'https://y.qq.com/n/ryqq_v2/mv/h0015eyon6w');
+  } },
+  { name: 'Lee Jung-hyun side-track demoted button removed from Chinese card', mutate: s => {
+    s.source = s.source.replace('<a class="pick-link pick-link-secondary" href="https://y.qq.com/n/ryqq_v2/mv/h0015eyon6w" target="_blank" rel="noopener noreferrer">바꿔（换掉）MV · QQ 音乐（同一歌手另一曲，1999）</a>', '');
+    for (const lang of LANGS) {
+      s.dict[lang].html['picks.leejunghyunwa.actions'] = s.dict[lang].html['picks.leejunghyunwa.actions'].replace(/<a class="pick-link pick-link-secondary" href="https:\/\/open\.spotify\.com\/album\/2DGCxLMvM06pMkTOEsx3x6"[^>]*>[^<]*<\/a>/, '');
+      if (s.pages[lang]) s.pages[lang] = s.pages[lang].replace(/<a class="pick-link pick-link-secondary" href="https:\/\/open\.spotify\.com\/album\/2DGCxLMvM06pMkTOEsx3x6"[^>]*>[^<]*<\/a>/, '');
+    }
+  } },
+  { name: 'Lee Jung-hyun side-track resurrected as a separate card', mutate: s => {
+    const move = t => t.replace('<div class="pick-actions" data-i18n="picks.leejunghyunwa.actions">', '<article class="pick-card"><p class="pick-card-label" data-i18n="picks.leejunghyunchange.label">韩国音乐 · 1999</p><div class="pick-actions" data-i18n="picks.leejunghyunchange.actions">');
+    s.source = move(s.source);
+    for (const lang of LANGS) if (s.pages[lang]) s.pages[lang] = move(s.pages[lang]);
   } },
   { name: 'J.Fla note dropped the original Ed Sheeran credit', mutate: s => {
     s.source = s.source.replace('原版是 Ed Sheeran（艾德·希兰）。', '');

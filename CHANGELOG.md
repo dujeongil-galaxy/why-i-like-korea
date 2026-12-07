@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-07 · 待回填哈希 · 李贞贤两曲合并为一张卡（BOL4 格式）
+
+- 站长要求「李贞贤那个，参考 BLO4，不要两张卡片放同一个歌手，首推哪个你决定」。BLO4 即脸红的思春期（Bolbbalgan4），站点已有《给你宇宙》卡：主推曲 featured 按钮 + 同一组合另两曲 secondary 按钮。按此格式把李贞贤《와（Wa）》与《바꿔（换掉）》合并为一张卡。
+- 首推《와》：首专第一主打、连续三周榜首、扇子舞标志曲、郑秀文翻唱《独一无二》，代表性最强。《바꿔》降为 `pick-link-secondary` 附加按钮，备注写明「与本卡不是同一首歌」。中文页两按钮分别挂 QQ 音乐 MV（`o0025ox8w2q` / `h0015eyon6w`），外文页两按钮都挂 Spotify 专辑 `2DGCxLMvM06pMkTOEsx3x6`（两首同收于此）。
+- 删除 `leejunghyunchange` 整张卡与四语 25 个键，`leejunghyunwa` 的 why / actions / note 四语重写；封面只留《와》现场版。校验侧从 `MUSIC_DATE` / `MUSIC_DATE_TEXT` / `SORT_RULES.music.order+year` / `THREE` / `WHY_SLUGS` 移除 change，给 wa 加 `extraZh` / `extraForeign` 断言（附加按钮必须在同一张卡、不得回潮成独立卡），新增 2 组故障注入（删附加按钮 / 另起独立卡）。自检 594→596 全判红，`VERIFY OK 842 nodes / 113 attrs`。
+- 踩坑：批量替换只命中 `leejunghyunwa` 键的第一次出现（en 块），导致三语内容全堆进 en 且被覆盖成韩文；改为按出现顺序逐块替换三个锚点后修复。四语 README 写死「同一歌手不拆卡」规则并同步，README 校验全绿。
+
 ## 2026-12-07 · a7664df · README 补线上验收排障规则（四语）
 
 - 站长确认：写进用户级长期记忆的规则，也要同步进项目 README。补写「线上验收排障」条目到四语 README：本机 curl 访问 GitHub Pages / raw / API 返回 `http=000`（退出码 35、`CRYPT_E_NO_REVOCATION_CHECK`）是 schannel 吊销检查失败叠加 DNS 解析到回环地址，不代表线上没发布；应改用 PowerShell `Invoke-WebRequest -UseBasicParsing` 或 Edge 无头浏览器复测，HTTP 200 且线上页面与本地文件逐字节一致才算验收通过。

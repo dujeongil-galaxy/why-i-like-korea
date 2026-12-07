@@ -1226,3 +1226,9 @@
 - **处理**：先 `git checkout --` 回滚误插；改为扫描 note 值的单引号字符串结束位置（处理反斜杠转义）拿三个锚点，按 en/ja/ko 从后往前插；zip 改成三列 `for m, lang, text in zip(matches, langs, texts)`。另发现 en 字典有两条 note 挤在同一行，行首正则根本不可用，按字符串字面量定位才稳。
 - **机器强制**：校验新增 `WHY_SLUGS` 白名单，要求 44 张卡每张都有 `.pick-why`、三语键与本地标签，中文标签泄漏判红；新增三条注入（删中文段落 / 外文标签回中文 / 删外文键），自检 591→594。
 - **验收**：`VERIFY OK 849 nodes / 114 attrs`、`SELF-TEST 594/594` 全判红，README 与友链校验全绿；Edge CDP 截图抽查四语卡片渲染。
+
+## 157. 替换四语键只命中第一次出现，三语内容全覆盖到 en 块
+
+- **现象**：合并李贞贤两卡时，用 `re.search()` 定位 `'picks.leejunghyunwa.why'` 等键并替换，循环三次却每次都命中 en 块的同一个键——en 块被覆盖成最后的韩文，ja/ko 块完全没改。校验报「en: why label not translated」「ja/ko: side track must stay in the same card」。
+- **处理**：改用 `re.finditer()` 收集全部三个锚点，断言数量恰为 3，再 `reversed(zip(matches, values))` 按 en/ja/ko 出现顺序从后往前替换。写脚本时先确认键在字典里出现几次、分别属于哪个语言块，不要假设 `search()` 会遍历。
+- **验收**：`VERIFY OK 842 nodes / 113 attrs`、`SELF-TEST 596/596`（新增 2 组注入：删附加按钮 / 独立卡回潮），README 四语校验全绿。
