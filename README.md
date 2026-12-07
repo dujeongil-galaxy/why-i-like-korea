@@ -95,6 +95,8 @@ node scripts/verify-i18n.mjs    # 校验；内含故意造错的自检，必须 
 
 校验会检查四语 key 是否齐全（98 个节点 / 12 个属性）、中文是否被删、生成页是否与字典逐字一致、资源路径 / 语言切换链接 / canonical 是否正确，附页章节、边界声明、剪报图片归属措辞、三条存档链接及其状态标记在四语里是否都在，以及 SEO 关键词、四语 JSON-LD 的语言/地址、sitemap 四语入口与 robots 指向。
 
+**线上验收排障（2026-12-07 站长确认，长期有效）**：本机 `curl` 访问 GitHub Pages / raw / API 返回 `http=000`、退出码 35，报 `CRYPT_E_NO_REVOCATION_CHECK`，是 schannel 证书吊销检查失败叠加 DNS 把 GitHub 域名解析到回环地址，**不代表线上没发布**。遇到 000 先用 PowerShell `Invoke-WebRequest -UseBasicParsing` 或 Edge 无头浏览器复测，确认 HTTP 200 且线上页面与本地生成文件逐字节一致后再下结论；不得凭 curl 的 000 判定线上失败。
+
 ## 提交身份（每个 clone 设一次）
 
 2026-11-25 有 15 条提交用了旧式 noreply 地址 `dujeongil@users.noreply.github.com`，GitHub 会把它映射到十年没用的 `dujeongil` 账户，贡献页因此多出一个名字。仓库现在带一个 pre-commit 钩子，邮箱不对直接拦下：

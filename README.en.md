@@ -95,6 +95,8 @@ node scripts/verify-i18n.mjs    # verify; includes deliberately broken self-test
 
 Verification checks whether all four-language keys are present (98 nodes / 12 attributes), whether Chinese has been deleted, whether generated pages match the dictionary word for word, whether asset paths / language-switch links / canonical are correct, whether the appendix section, boundary statement, clipping attribution wording, three archive links and their status labels are all present in all four languages, as well as SEO keywords, the languages and URLs of the four-language JSON-LD, the four-language entries in sitemap, and the robots pointer.
 
+**Live-site verification troubleshooting (confirmed by the site owner 2026-12-07, long-term rule)**: when local `curl` returns `http=000` with exit code 35 and reports `CRYPT_E_NO_REVOCATION_CHECK` for GitHub Pages / raw / API, that is a schannel certificate-revocation failure combined with DNS resolving GitHub hostnames to a loopback address — **it does not mean the site was not published**. On a 000, re-check with PowerShell `Invoke-WebRequest -UseBasicParsing` or headless Edge first; only conclude after confirming HTTP 200 and that the live pages match the locally generated files byte for byte. Never judge a publishing failure from curl's 000 alone.
+
 ## Commit Identity (Set Once Per Clone)
 
 On 2026-11-25, 15 commits used the old-style noreply address `dujeongil@users.noreply.github.com`; GitHub maps it to the `dujeongil` account, unused for a decade, adding an extra name to the contribution page. The repository now ships a pre-commit hook that blocks a wrong email address outright:

@@ -95,6 +95,8 @@ node scripts/verify-i18n.mjs    # 검증. 고의로 틀리게 만든 자체 검�
 
 검증은 4개 언어 key가 빠짐없는지(98개 노드 / 12개 속성), 중국어가 삭제되지 않았는지, 생성 페이지가 사전과 글자 단위로 일치하는지, 리소스 경로 / 언어 전환 링크 / canonical이 올바른지 확인합니다. 또한 부록 절, 경계 선언, 스크랩 이미지 귀속 문구, 세 개의 보관 링크와 그 상태 표시가 4개 언어에 모두 있는지, SEO 키워드, 4개 언어 JSON-LD의 언어/주소, sitemap의 4개 언어 진입점과 robots가 가리키는 대상까지 확인합니다.
 
+**실제 사이트 검증 문제 해결(2026-12-07 사이트 운영자 확인, 장기 유효)**: 로컬 `curl`로 GitHub Pages / raw / API에 접속했을 때 `http=000`(종료 코드 35, `CRYPT_E_NO_REVOCATION_CHECK`)가 나오면 schannel 인증서 폐기 검사 실패와 DNS가 GitHub 도메인을 루프백 주소로 해석한 것이 원인이며, **사이트가 배포되지 않았다는 뜻이 아닙니다**. 000이 나오면 먼저 PowerShell의 `Invoke-WebRequest -UseBasicParsing` 또는 헤드리스 Edge로 재확인하고, HTTP 200이며 실제 페이지가 로컬 생성 파일과 바이트 단위로 일치하는지 확인한 뒤 판단하세요. curl의 000만으로 배포 실패를 단정하지 마세요.
+
 ## 커밋 신원(클론마다 한 번 설정)
 
 2026-11-25에 15개의 커밋이 이전 형식 noreply 주소 `dujeongil@users.noreply.github.com`을 사용했습니다. GitHub가 이를 10년간 쓰지 않은 `dujeongil` 계정에 매핑하여 기여도 페이지에 이름이 하나 더 생겼습니다. 현재 저장소에는 pre-commit 훅이 있어 이메일이 틀리면 바로 차단합니다:
