@@ -4096,6 +4096,36 @@ function verify(state) {
   if (!state.readme.includes('en/ja/ko 译文'))
     errors.push('README: i18n.js 注释须写 en/ja/ko 译文');
 
+  /* 2026-12-07 站长指定：四语页面加 Service Worker 缓存，刷新不重拉。
+     注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
+  {
+    const SW_TOKENS = [
+      "const CACHE = 'why-i-like-korea-v1'",
+      "self.addEventListener('install'",
+      'cache.addAll(PRECACHE)',
+      "self.addEventListener('activate'",
+      "self.addEventListener('fetch'",
+      "'./en/'", "'./ja/'", "'./ko/'",
+      'const network = revalidate(request)',
+      'event.respondWith('
+    ];
+    if (!state.sw) errors.push('sw.js missing from site root');
+    for (const token of SW_TOKENS)
+      if (!state.sw.includes(token)) errors.push('sw.js missing token "' + token + '"');
+    const reg = state.swRegister || '';
+    if (!reg.includes("new URL('../sw.js', swRegisterScript"))
+      errors.push('sw-register.js must resolve SW relative to its own script URL');
+    if (!reg.includes("'serviceWorker' in navigator"))
+      errors.push('sw-register.js missing capability check');
+    for (const p of ['zh', ...LANGS]) {
+      const html = p === 'zh' ? state.source : (state.pages[p] || '');
+      const want = p === 'zh' ? 'src="assets/sw-register.js"' : 'src="../assets/sw-register.js"';
+      if (!html.includes(want)) errors.push(p + ': SW register script path must be ' + want);
+      if (p !== 'zh' && html.includes('src="assets/sw-register.js"'))
+        errors.push(p + ': SW register script must not be root-relative');
+    }
+  }
+
   /* 2026-12-02 站长新增两张视频卡：
      ① Trouble Maker 中文字幕版 → K-pop 区：QQ MV vid 播放受限，中文页退网易云官方 MV 5234，
         外文页挂用户给的 YouTube jXmVh1taBYM（去 si）；按 2011-12-01 发行日排序。
@@ -4449,6 +4479,8 @@ const state = {
     fs.existsSync(path.join(ROOT, ACC_IMAGE[slug]))])),
   gtaArmyImage: fs.existsSync(path.join(ROOT, 'assets/gta-army-thumb.jpg')),
   momaSongImageGone: !fs.existsSync(path.join(ROOT, 'assets/mv-modoomarble-song.jpg')),
+  sw: fs.existsSync(path.join(ROOT, 'sw.js')) ? fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8') : '',
+  swRegister: fs.existsSync(path.join(ROOT, 'assets/sw-register.js')) ? fs.readFileSync(path.join(ROOT, 'assets/sw-register.js'), 'utf8') : '',
   reportTara: fs.existsSync(path.join(ROOT, 'report/tara/index.html')) ? fs.readFileSync(path.join(ROOT, 'report/tara/index.html'), 'utf8') : '',
   sitemap: fs.existsSync(path.join(ROOT, 'sitemap.xml')) ? fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8') : '',
   robots: fs.existsSync(path.join(ROOT, 'robots.txt')) ? fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8') : '',
@@ -6564,6 +6596,24 @@ const faults = [
   { name: 'Japanese why key deleted from dictionary and page', mutate: s => {
     delete s.dict.ja.html['picks.melon.why'];
     s.pages.ja = s.pages.ja.replace(/<p class="pick-why" data-i18n="picks\.melon\.why">[\s\S]*?<\/p>/, '');
+  } },
+
+  /* 2026-12-07 Service Worker 四语缓存 */
+  { name: 'sw.js deleted from site root', mutate: s => { s.sw = ''; } },
+  { name: 'Service Worker fetch handler removed', mutate: s => {
+    s.sw = s.sw.replace("self.addEventListener('fetch'", "self.addEventListener('xfetch'");
+  } },
+  { name: 'stale-while-revalidate downgraded to cache-first', mutate: s => {
+    s.sw = s.sw.replace('const network = revalidate(request);', 'const network = null;');
+  } },
+  { name: 'precache list lost foreign pages', mutate: s => {
+    s.sw = s.sw.replace("'./en/', './ja/', './ko/',", "''");
+  } },
+  { name: 'English page SW register path reverted to root', mutate: s => {
+    s.pages.en = s.pages.en.replace('src="../assets/sw-register.js"', 'src="assets/sw-register.js"');
+  } },
+  { name: 'sw-register.js lost script-relative URL', mutate: s => {
+    s.swRegister = s.swRegister.replace("new URL('../sw.js', swRegisterScript", "new URL('../sw.js', location.href");
   } },
 
 ];
