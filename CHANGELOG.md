@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-07 · 14485ee · 朴振英宣传 MV 融合进旅游大亨游戏卡
+
+- 站长两张截图指出：朴振英《모두의마블 Song（旅游大亨之歌）》宣传 MV 单独占一张卡，要求「融合，MV 融合到游戏卡片下面，加按钮就行了」。删掉独立 momasong 卡，MV 改为《旅游大亨》游戏卡 actions 末尾的 `pick-link-secondary` 按钮，四语直挂 Netmarble 官方 YouTube 2lTXrUiOhB4（去 si）；中文源对该卡按整卡白名单放开 YouTube，其余内容仍按港区禁挂。
+- 四语 i18n 删除 `picks.momasong.*` 全部 22 行键，`picks.modoomarble.actions` 按语言补上 MV 附加按钮；孤儿封面 `assets/mv-modoomarble-song.jpg/webp` 删除。手游区排序由 5 张变 4 张（2025 / 2023 / 2022 / 2013 降序不变）。
+- 校验改造：排序规则去 momasong、中文源 YouTube 白名单换成旅游大亨卡、新增四语「恰好 1 个 secondary MV 按钮 / 独立卡与旧封面不得回潮 / 禁 QQ 单曲页 / 禁 si」断言；故障注入 600→602（独立卡回潮、死链、按钮删除、按钮升为 featured、旧封面残留、中文换 QQ 单曲页），全判红。四语 README 写死「同一游戏/作品的宣传 MV 不单独开卡」。
+- 验收：`VERIFY OK 836 nodes / 112 attrs`、`SELF-TEST 602/602`，README 与友链校验全绿；Edge CDP 四语实测手游区 4 张卡、旅游大亨卡 1 张、MV 按钮 1 个且为 secondary、momasong 引用 0、旧封面引用 0。
+
 ## 2026-12-07 · bc3569e · AI 视频卡封面与四语描述对齐实际链接视频
 
 - 站长截图指出 AI 视频卡缩略图不对、描述若有误一并改。实查链接 `Xs4nzxrSVgA`：oEmbed / yt-dlp 显示该视频是 조선힙스터 频道《도포자락 Flow》，2026-04-28 上传、3 分 44 秒，标签含 `ai music video`；卡片仍是 2026-12-04 建卡时的 도깨비비트《인간이 되라》封面与 2026-11-28 / 4 分 43 秒文案。2026-12-06 只换链接时站长说「其他的不管」，本次明确要求一并修正，故整卡同步。
