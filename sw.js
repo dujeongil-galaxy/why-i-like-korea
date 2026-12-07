@@ -2,7 +2,7 @@
    HTML/CSS/JS: stale-while-revalidate -> refresh serves cache instantly, updates in background.
    Images: cache-first -> no repeated downloads on scroll or refresh.
    Bump CACHE to v2+ when a file keeps its name but its content changes and must be force-refreshed. */
-const CACHE = 'why-i-like-korea-v1';
+const CACHE = 'why-i-like-korea-v2';
 const PRECACHE = [
   './', './en/', './ja/', './ko/',
   './assets/styles.css', './assets/app.js', './assets/i18n.js', './assets/pinyin.js',

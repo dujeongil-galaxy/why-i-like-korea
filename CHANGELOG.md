@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-07 · 《太阳的后裔》补挂 K.Will《말해! 뭐해?》（Talk Love）BGM
+
+- 站长给网易云单曲 `417859045`（K.Will《말해! 뭐해? / 说!干什么?》，《太阳的后裔》OST Part.6），指出「看韩剧」该卡下面没推这首歌。核对该剧卡片只有观看入口、无 BGM 行，确认遗漏。
+- 按剧集卡 BGM 既有规格补齐四语：中文页挂网易云单曲页（去掉 `uct2` 账号令牌，只留 `song?id=417859045`）；en/ja/ko 三页按「外文优先 YouTube/Spotify」口径挂 MUSIC&NEW 官方 MV `SdHQkkRc-hc`（2016-03-18 发行、官方频道上传，非粉丝剪辑），歌名用 Talk Love / 말해! 뭐해?，说明写明 OST Part.6 与平台。
+- 四语字典同步新增 `picks.taeyang.bgm` 键；`verify-i18n.mjs` 的 `BGM_PICKS` 登记 taeyang 这首的 id / 歌名 / 四语说明文案，并沿用既有 BGM 断言锁死中文页只挂网易云、外文页只挂 YouTube、四语行数一致、不得带 `uct2`。
+- 同名文件内容变更按 README 规则 bump SW 缓存 `why-i-like-korea-v1` → `v2`，校验断言同步；校验 `VERIFY OK 837 nodes / 112 attrs`、`SELF-TEST 608/608`。
+
 ## 2026-12-07 · 5fa7731 · 四语页面接入 Service Worker 缓存
 
 - 站长要求「四语页面加个缓存，以后刷新不用重拉」，确认走访客浏览器缓存层。新增站点根 `sw.js`：预缓存四语页面 + CSS/JS/favicon；HTML/CSS/JS 用 stale-while-revalidate（命中缓存立即返回、后台静默更新），图片用 cache-first（不重复下载）；activate 清理旧版本缓存，`clients.claim()` 让首次访问即受控。

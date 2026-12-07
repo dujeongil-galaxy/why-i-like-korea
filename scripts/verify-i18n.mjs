@@ -2759,6 +2759,12 @@ function verify(state) {
       ja: [{ id: 'd3MoxJv6rMI', song: 'Baby Blue — 케빈오 (Kevin Oh)', note: 'ディア マイ フレンズ（2016） OST Part.1 · YouTube' }, { id: 'MJym9hB74C8', song: '바람에 머문다 — LYn', note: 'ディア マイ フレンズ（2016） OST Part.3 · YouTube' }],
       ko: [{ id: 'd3MoxJv6rMI', song: 'Baby Blue — 케빈오 (Kevin Oh)', note: '디어 마이 프렌즈 (2016) OST Part.1 · YouTube' }, { id: 'MJym9hB74C8', song: '바람에 머문다 — LYn', note: '디어 마이 프렌즈 (2016) OST Part.3 · YouTube' }]
     },
+    taeyang: {
+      zh: [{ id: '417859045', song: '말해! 뭐해?（说!干什么?） — K.Will', note: '《太阳的后裔》OST Part.6 · 网易云音乐（单曲）' }],
+      en: [{ id: 'SdHQkkRc-hc', song: 'Talk Love (말해! 뭐해?) — K.Will', note: 'Descendants of the Sun (2016) OST Part.6 · YouTube' }],
+      ja: [{ id: 'SdHQkkRc-hc', song: 'Talk Love (말해! 뭐해?) — K.Will', note: '太陽の末裔（2016） OST Part.6 · YouTube' }],
+      ko: [{ id: 'SdHQkkRc-hc', song: '말해! 뭐해? — 케이윌 (K.Will)', note: '태양의 후예 (2016) OST Part.6 · YouTube' }]
+    },
     drama2: {
       zh: [{ id: '35345403', song: 'Shooting Star — 寒星', note: '《无理的前进》OST Part.2 · 网易云音乐（VIP 单曲）' }, { id: '35090939', song: '거북이 날다 — Jadu', note: '《无理的前进》OST Part.1 · 网易云音乐（VIP 单曲）' }],
       en: [{ id: '-Sy-TP1ICXQ', song: 'Shooting Star — 장한별', note: 'Sassy Go Go (2015) OST Part.2 · YouTube' }, { id: 'fZKg1ZhqyGM', song: '거북이 날다 — Jadu', note: 'Sassy Go Go (2015) OST Part.1 · YouTube' }],
@@ -4100,7 +4106,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v1'",
+      "const CACHE = 'why-i-like-korea-v2'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
