@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-07 · 2648a0b · 四语页面接入 Service Worker 缓存
+
+- 站长要求「四语页面加个缓存，以后刷新不用重拉」，确认走访客浏览器缓存层。新增站点根 `sw.js`：预缓存四语页面 + CSS/JS/favicon；HTML/CSS/JS 用 stale-while-revalidate（命中缓存立即返回、后台静默更新），图片用 cache-first（不重复下载）；activate 清理旧版本缓存，`clients.claim()` 让首次访问即受控。
+- 注册逻辑放在 `assets/sw-register.js`，用 `document.currentScript.src` 推导 `../sw.js`。这样构建脚本把外文页的 `src="assets/..."` 改成 `../assets/...` 后，四语页解析出的 SW 仍是站点根同一个文件，不必在 build 脚本里加特例。中文页注册 `assets/sw-register.js`，外文页 `../assets/sw-register.js`。
+- 校验锁定 sw.js 存在、缓存版本 `why-i-like-korea-v1`、install/activate/fetch 三监听、四语预缓存列表、stale-while-revalidate 的后台更新语句、注册脚本相对 URL 与四语注册路径；故障注入新增 6 条（删 sw.js / 删 fetch 监听 / 降级成 cache-first / 删外文预缓存 / 外文页路径回退 / 注册脚本丢脚本相对 URL），自检 602→608 全判红。四语 README 写死「同名文件内容变更必须 bump `CACHE` 版本并同步校验断言」。
+- 验收：`VERIFY OK 836 nodes / 112 attrs`、`SELF-TEST 608/608`，README/友链全绿；Edge CDP + 本地 HTTP 实测 SW 注册成功、controller 生效、9 条预缓存路径齐全，断网刷新仍返回完整页面（85 张卡、标题正常）。
+
 ## 2026-12-07 · 14485ee · 朴振英宣传 MV 融合进旅游大亨游戏卡
 
 - 站长两张截图指出：朴振英《모두의마블 Song（旅游大亨之歌）》宣传 MV 单独占一张卡，要求「融合，MV 融合到游戏卡片下面，加按钮就行了」。删掉独立 momasong 卡，MV 改为《旅游大亨》游戏卡 actions 末尾的 `pick-link-secondary` 按钮，四语直挂 Netmarble 官方 YouTube 2lTXrUiOhB4（去 si）；中文源对该卡按整卡白名单放开 YouTube，其余内容仍按港区禁挂。

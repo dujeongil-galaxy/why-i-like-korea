@@ -1247,3 +1247,11 @@
 - **处理**：删独立卡，把 MV 挂成游戏卡 `pick-link-secondary` 附加按钮（四语直挂官方 YouTube，去 si）；四语字典删掉 `picks.momasong.*` 全部键并给 `picks.modoomarble.actions` 补按钮；孤儿封面 jpg/webp 一并删除。中文源的 YouTube 整卡白名单从 MV 卡换到游戏卡，别处仍按港区禁挂。
 - **机器强制**：校验锁定四语「恰好 1 个 secondary MV 按钮」、独立卡/旧封面/QQ 单曲页/si 一律判红；故障注入补 6 条（独立卡回潮、死链、按钮删除、升为 featured、旧封面残留、中文换 QQ 单曲页），自检 600→602。
 - **坑**：按 i18n.js 块顺序改 `picks.modoomarble.actions` 时，`find` 必须带 `pos` 偏移，否则三次都会命中 en 块；批量删键则按 `'picks.momasong.` 字面量整行过滤最稳。四语 README 已把「同一游戏/作品宣传 MV 不单独开卡」写死。
+
+## 160. 给多语言目录页注册 Service Worker，路径写成页面相对就会错位
+
+- **现象**：四语页分别在 `/`、`/en/`、`/ja/`、`/ko/`，若在总入口页写 `navigator.serviceWorker.register('sw.js')`，外文页会去 `/en/sw.js` 注册（404），缓存作用域也被切到子目录。
+- **处理**：把注册逻辑放进 `assets/sw-register.js`，用 `document.currentScript.src` 再 `new URL('../sw.js', ...)` 推导——构建脚本本来就会把外文页的 `assets/` 改成 `../assets/`，脚本自身 URL 始终在站点根 `assets/` 下，四语页解析到同一个根 `sw.js`。中文页无需改 build 脚本。
+- **缓存策略**：HTML/CSS/JS 走 stale-while-revalidate（刷新立即读缓存，后台更新），图片 cache-first。注意 `cached || revalidate(request)` 是纯 cache-first；必须先把 `const network = revalidate(request)` 单独算出来再 `return cached || network...`，才是真正的后台更新。
+- **机器强制**：校验锁定注册路径、四语预缓存、后台更新语句与缓存版本；6 条故障注入覆盖删文件/删监听/降级策略/删外文预缓存/路径回退/丢相对 URL。四语 README 写死「同名文件内容变更必须 bump `CACHE` 版本并同步校验断言」。
+- **坑**：README「内容边界」段有 14 行硬上限，新规则要合并进已有条目，不能另起一行，否则 `verify-i18n.mjs` 判红。
