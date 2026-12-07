@@ -3517,37 +3517,73 @@ function verify(state) {
       }
     }
 
-    /* 2026-12-04 站长指定：도깨비비트《인간이 되라》AI 创作视频。国内无收录，四语直挂原频道
-       YouTube；必须带醒目 AI 标记、写明未正式发行，不得冒充官方 MV。 */
+    /* 2026-12-07 站长截图：AI 视频卡链接的是 조선힙스터《도포자락 Flow》，
+       旧的 도깨비비트《인간이 되라》封面与描述必须全部撤掉；四语标题/描述/日期/时长
+       必须与视频本体一致。国内无收录，四语直挂原频道 YouTube；醒目 AI 标记、
+       写明未正式发行，不得冒充官方 MV。 */
     {
-      /* 2026-12-06 站长指定：把 VLhBeXzLmM8 换成 Xs4nzxrSVgA（조선힙스터 频道），
-         链接不带 si 跟踪；旧 ID 不许在任何语言页回潮。 */
       const AI_YT = 'https://youtu.be/Xs4nzxrSVgA';
       const AI_YT_OLD = 'https://youtu.be/VLhBeXzLmM8';
-      const aiCard = (state.source.match(/<article class="pick-card ai-video-card">[\s\S]*?<\/article>/) || [])[0] || '';
+      const AI_IMG = 'assets/mv-joseonhipster-flow.jpg';
+      const AI_WEBP = 'assets/mv-joseonhipster-flow.webp';
+      const AI_WEBP_REMOTE = '../assets/mv-joseonhipster-flow.webp';
+      /* 旧视频名与旧封面文件名一律不许在任何语言页回潮 */
+      const OLD_TOKENS = ['도깨비비트', 'DOKKAEBI', '인간이 되라', 'Be Human', '人間になれ',
+        '做人吧', 'mv-dokkaebi', '2026-11-28', '4 分 43 秒', '4分43秒', '4 minutes 43 seconds'];
+      const aiCardRe = /<article class="pick-card ai-video-card">[\s\S]*?<\/article>/;
+      const aiCard = (state.source.match(aiCardRe) || [])[0] || '';
       if (!aiCard) errors.push('zh: AI 视频卡缺失');
       if (!aiCard.includes(AI_YT)) errors.push('zh: AI 视频卡缺指定 YouTube 链接 Xs4nzxrSVgA');
       if (aiCard.includes(AI_YT_OLD)) errors.push('zh: AI 视频卡旧链接 VLhBeXzLmM8 未清除');
       if (/si=/.test(aiCard)) errors.push('zh: AI 视频卡不得带 si 跟踪');
+      if (!/src="assets\/mv-joseonhipster-flow\.jpg"/.test(aiCard))
+        errors.push('zh: AI 视频卡封面未换成 조선힙스터《도포자락 Flow》');
+      if (!/srcset="assets\/mv-joseonhipster-flow\.webp"/.test(aiCard))
+        errors.push('zh: AI 视频卡 WebP 封面未换成 조선힙스터《도포자락 Flow》');
+      for (const f of [AI_IMG, AI_WEBP])
+        if (!fs.existsSync(path.join(ROOT, f))) errors.push('封面文件缺失: ' + f);
       if (!/<span class="ai-badge">AI<\/span>/.test(aiCard)) errors.push('zh: AI 视频卡缺醒目 AI 标记');
-      const zhBadge = extractNodes(state.source)['picks.aivideo.badgeText'] || '';
+      const zhNodes = extractNodes(state.source);
+      const zhBadge = zhNodes['picks.aivideo.badgeText'] || '';
       if (!/AI 创作/.test(zhBadge) || !/非官方发行/.test(zhBadge))
         errors.push('zh: AI 视频 badge 须写明 AI 创作 · 非官方发行');
-      const zhNote = extractNodes(state.source)['picks.aivideo.note'] || '';
-      for (const token of ['QQ 音乐与网易云都没有', '未正式发行', '不标注「官方 MV」', '2026-11-28'])
+      const zhNote = zhNodes['picks.aivideo.note'] || '';
+      for (const token of ['QQ 音乐与网易云都没有', '未正式发行', '不标注「官方 MV」', '2026-04-28'])
         if (!zhNote.includes(token)) errors.push('zh: aivideo note 缺标记 "' + token + '"');
+      for (const token of ['조선힙스터', '도포자락 Flow'])
+        if (!(zhNodes['picks.aivideo.title'] || '').includes(token))
+          errors.push('zh: aivideo 标题缺 "' + token + '"');
+      if (!/3 分 44 秒/.test(zhNodes['picks.aivideo.desc'] || ''))
+        errors.push('zh: aivideo 描述缺真实时长 3 分 44 秒');
+      const zhAIVideoCopy = Object.entries(zhNodes)
+        .filter(([k]) => k.startsWith('picks.aivideo.'))
+        .map(([, v]) => v).filter(v => typeof v === 'string').join(' ');
+      for (const token of OLD_TOKENS)
+        if (aiCard.includes(token) || zhAIVideoCopy.includes(token))
+          errors.push('zh: aivideo 残留旧视频标记 "' + token + '"');
       for (const lang of LANGS) {
         const nodes = extractNodes(state.pages[lang] || '');
+        const langAiCard = ((state.pages[lang] || '').match(aiCardRe) || [])[0] || '';
+        const aiVideoCopy = Object.entries(nodes)
+          .filter(([k]) => k.startsWith('picks.aivideo.'))
+          .map(([, v]) => v).filter(v => typeof v === 'string').join(' ');
         const act = nodes['picks.aivideo.actions'] || '';
         if (!act.includes(AI_YT)) errors.push(lang + ': aivideo 缺指定 YouTube 链接 Xs4nzxrSVgA');
         if (act.includes(AI_YT_OLD)) errors.push(lang + ': aivideo 旧链接 VLhBeXzLmM8 未清除');
         if (/y\.qq\.com|music\.163\.com|si=/.test(act)) errors.push(lang + ': aivideo 大陆链接泄漏 / si');
         const p = state.pages[lang] || '';
         if (!p.includes('<span class="ai-badge">AI</span>')) errors.push(lang + ': AI 视频卡缺醒目 AI 标记');
+        if (!p.includes('../' + AI_IMG)) errors.push(lang + ': aivideo 封面未换成新视频缩略图');
+        if (!p.includes(AI_WEBP_REMOTE)) errors.push(lang + ': aivideo WebP 封面未换成新视频缩略图');
         const badge = nodes['picks.aivideo.badgeText'] || '';
         if (!/AI/.test(badge)) errors.push(lang + ': aivideo badge 缺 AI 字样');
         const note = nodes['picks.aivideo.note'] || '';
-        if (!/2026-11-28/.test(note)) errors.push(lang + ': aivideo note 缺发布日期');
+        if (!/2026-04-28/.test(note)) errors.push(lang + ': aivideo note 缺发布日期 2026-04-28');
+        const title = nodes['picks.aivideo.title'] || '';
+        if (!/도포자락 Flow/.test(title)) errors.push(lang + ': aivideo 标题缺真实曲名 도포자락 Flow');
+        for (const token of OLD_TOKENS)
+          if (langAiCard.includes(token) || aiVideoCopy.includes(token))
+            errors.push(lang + ': aivideo 残留旧视频标记 "' + token + '"');
       }
     }
     /* 2026-12-06 站长截图反馈「别放游戏区」：AI 视频卡是音乐内容，必须留在听 K-pop
@@ -6113,6 +6149,24 @@ const faults = [
   } },
   { name: 'aivideo YouTube carries si tracking', mutate: s => {
     s.source = s.source.replace('https://youtu.be/Xs4nzxrSVgA"', 'https://youtu.be/Xs4nzxrSVgA?si=x"');
+  } },
+  /* 2026-12-07 站长截图：封面与描述必须跟链接视频一致，旧视频不得回潮。 */
+  { name: 'aivideo cover reverted to old 도깨비비트 thumbnail', mutate: s => {
+    const swap = (html) => html.replace('assets/mv-joseonhipster-flow.webp', 'assets/mv-dokkaebi.webp')
+      .replace('assets/mv-joseonhipster-flow.jpg', 'assets/mv-dokkaebi.jpg');
+    const re = /<article class="pick-card ai-video-card">[\s\S]*?<\/article>/;
+    s.source = s.source.replace(re, m => swap(m));
+    for (const l of LANGS) s.pages[l] = s.pages[l].replace(re, m => swap(m));
+  } },
+  { name: 'aivideo title reverted to old song', mutate: s => {
+    mutateNodeText(s, 'zh', 'aivideo', 'title', '조선힙스터（朝鲜 Hipster）— 도포자락 Flow（道袍衣摆）', '도깨비비트（DOKKAEBI BEAT）— 인간이 되라（做人吧）');
+    for (const l of LANGS) mutateNodeText(s, l, 'aivideo', 'title', '도포자락 Flow', '인간이 되라');
+  } },
+  { name: 'aivideo date reverted to old upload date', mutate: s => {
+    for (const l of ['zh', ...LANGS]) mutateNodeText(s, l, 'aivideo', 'note', '2026-04-28', '2026-11-28');
+  } },
+  { name: 'aivideo duration reverted to old length', mutate: s => {
+    mutateNodeText(s, 'zh', 'aivideo', 'desc', '3 分 44 秒', '4 分 43 秒');
   } },
   { name: 'AI badge style removed from CSS', mutate: s => {
     s.css = s.css.replace('background: #6A1B9A; border: 1px solid #4A148C;', 'background: transparent; border: none;');
