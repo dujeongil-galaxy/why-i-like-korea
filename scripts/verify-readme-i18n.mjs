@@ -50,6 +50,27 @@ for (const lang of LANGS) {
   if (tableRows(s) !== base.t) errors.push(FILES[lang] + ': table rows ' + tableRows(s) + ' != ' + base.t);
 }
 
+/* 2026-12-08 站长重申「2月份要计算年份，不是每一年的2月都有28号」：
+   四语 README 必须写明 2 月按年份算（平年 28 / 闰年 29），
+   禁止旧的「2 月不再出现 29」错误表述回潮——那等于把闰年 29 号也排除了。 */
+const LEAP_RULE = {
+  zh: { require: /平年\s*28\s*天[、,，]\s*闰年\s*29\s*天/, forbid: /2\s*月不再出现\s*29/ },
+  en: { require: /28 in a common year, 29 in a leap year/, forbid: /February never offers 29/ },
+  ja: { require: /平年は28日[、,，]\s*閏年は29日/, forbid: /2月に\s*29\/30\/31\s*は出ない/ },
+  ko: { require: /평년은\s*28일[、,，]\s*윤년은\s*29일/, forbid: /2월에\s*29\/30\/31이\s*나오지/ }
+};
+function leapRuleErrors(allTexts) {
+  const out = [];
+  for (const lang of LANGS) {
+    const s = allTexts[lang] || '';
+    const r = LEAP_RULE[lang];
+    if (!r.require.test(s)) out.push(FILES[lang] + ': 2 月闰年规则表述缺失（须写明平年 28 / 闰年 29）');
+    if (r.forbid.test(s)) out.push(FILES[lang] + ': 旧的「2 月不再出现 29」错误表述回潮');
+  }
+  return out;
+}
+errors.push(...leapRuleErrors(texts));
+
 /* 故障注入：改错链接、删当前语言加粗、删章节，确认断言真的判红 */
 const sample = texts.en;
 if (!switcherErrors(sample.replace('[日本語](README.ja.md)', '[日本語](README.wrong.md)'), 'en', 'selftest').some((e) => e.includes('missing link'))) {
@@ -59,7 +80,14 @@ if (!switcherErrors(sample.replace('**English**', 'English'), 'en', 'selftest').
   throw new Error('fault injection failed: missing bold current language not detected');
 }
 if (headings(sample.replace(/^## .+$/m, '')) === base.h) throw new Error('fault injection failed: removed heading not detected');
-console.log('fault injection: 3/3 detected');
+/* 闰年表述故障注入：①抹掉正确表述须判「缺失」；②塞回旧错误表述须判「回潮」。 */
+const noLeap = Object.assign({}, texts, { en: texts.en.replace('28 in a common year, 29 in a leap year', '28 days') });
+if (!leapRuleErrors(noLeap).some((e) => e.includes('闰年规则表述缺失')))
+  throw new Error('fault injection failed: removed leap-year rule not detected');
+const oldLeap = Object.assign({}, texts, { zh: texts.zh.replace('2 月按年份算天数', '2 月不再出现 29') });
+if (!leapRuleErrors(oldLeap).some((e) => e.includes('错误表述回潮')))
+  throw new Error('fault injection failed: old "Feb no 29" wording not detected');
+console.log('fault injection: 5/5 detected');
 
 if (errors.length) {
   console.error('VERIFY FAIL (' + errors.length + ')');
