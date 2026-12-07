@@ -4324,6 +4324,45 @@ function verify(state) {
       }
     }
   }
+  /* 1h. 2026-12-07 站长：K-pop 区每张卡都必须有「为什么推荐」段落，四语同步。
+     规则写死在断言里：新增卡漏写、外文缺键、标签没翻译、中文标签泄漏，一律判红。 */
+  {
+    const WHY_SLUGS = ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie',
+      'zicoanysong','nflyingrooftop','minty','sospecial','ussoboy','misskorea','jflaoshape',
+      'universe','catallena','fiestar','music1','aileenono','study','apinknono','crayonpop',
+      'jeonwondiary','fourminute','psy','daybyday','jjarappappa','troublemaker','losingmymind',
+      'kcm','twopmtiktok','nobody','ugogirl','notasingleday','imcoming','bulkot','milksong',
+      'waxsubway','leejunghyunchange','leejunghyunwa','dokdo','aivideo','1thek','melon'];
+    const WHY_LABEL = { en: '<strong>Why I recommend it</strong>',
+      ja: '<strong>おすすめする理由</strong>', ko: '<strong>추천하는 이유</strong>' };
+    const kStart = source.indexOf('id="picks-kpop"');
+    const kEnd = source.indexOf('id="picks-pc-games"', kStart + 1);
+    if (kStart < 0 || kEnd < 0) errors.push('zh: music grid boundary missing');
+    else {
+      const region = source.slice(kStart, kEnd);
+      const found = [...region.matchAll(/data-i18n="picks\.([a-z0-9]+)\.label"/g)].map(m => m[1]);
+      for (const slug of WHY_SLUGS) {
+        if (!found.includes(slug)) { errors.push('zh: ' + slug + ' card missing from music grid'); continue; }
+        const cardRe = new RegExp('<article[^>]*>[\\s\\S]*?data-i18n="picks\\.' + slug +
+          '\\.label"[\\s\\S]*?<\\/article>');
+        const card = (region.match(cardRe) || [])[0] || '';
+        const why = (card.match(/<p class="pick-why" data-i18n="picks\.[a-z0-9]+\.why">([\s\S]*?)<\/p>/) || [])[1] || '';
+        if (!why) errors.push('zh: ' + slug + ' must carry a .pick-why paragraph');
+        else if (!why.includes('<strong>为什么推荐</strong>'))
+          errors.push('zh: ' + slug + ' why label missing');
+        else if (why.replace(/<[^>]+>/g, '').length < 15)
+          errors.push('zh: ' + slug + ' why paragraph too short');
+        for (const lang of LANGS) {
+          const key = 'picks.' + slug + '.why';
+          const val = dict[lang].html[key];
+          if (!val) { errors.push(lang + ': ' + slug + ' why key missing'); continue; }
+          if (!pages[lang].includes(val)) errors.push(lang + ': ' + slug + ' why not rendered');
+          if (!val.includes(WHY_LABEL[lang])) errors.push(lang + ': ' + slug + ' why label not translated');
+          if (/为什么推荐/.test(val)) errors.push(lang + ': ' + slug + ' Chinese why label leaked');
+        }
+      }
+    }
+  }
   return errors;
 }
 
@@ -6420,6 +6459,20 @@ const faults = [
     };
     s.source = move(s.source);
     for (const l of LANGS) s.pages[l] = move(s.pages[l]);
+  } },
+  /* 2026-12-07 全卡推荐理由：删中文段落 / 外文标签回中文 / 删外文键，三条都必须判红。 */
+  { name: 'music card why paragraph removed from Chinese source', mutate: s => {
+    s.source = s.source.replace(/<p class="pick-why" data-i18n="picks\.catallena\.why">[\s\S]*?<\/p>/, '');
+  } },
+  { name: 'English why label reverted to Chinese', mutate: s => {
+    const key = 'picks.waxsubway.why';
+    s.dict.en.html[key] = s.dict.en.html[key].replace('<strong>Why I recommend it</strong>', '<strong>为什么推荐</strong>');
+    s.pages.en = s.pages.en.replace(/<p class="pick-why" data-i18n="picks\.waxsubway\.why">[\s\S]*?<\/p>/,
+      '<p class="pick-why" data-i18n="picks.waxsubway.why">' + s.dict.en.html[key] + '</p>');
+  } },
+  { name: 'Japanese why key deleted from dictionary and page', mutate: s => {
+    delete s.dict.ja.html['picks.melon.why'];
+    s.pages.ja = s.pages.ja.replace(/<p class="pick-why" data-i18n="picks\.melon\.why">[\s\S]*?<\/p>/, '');
   } },
 
 ];

@@ -1219,3 +1219,10 @@
 - **处理**：`ageSyncDays()` 改成按年/月从 1 到 `ageDaysInMonth()` 重建 `<option>`，只生成真实存在的日期；`before1970` 代表 1968 闰年可给 29 日。四语页面共用同一份 `app.js`，不用逐个改。
 - **机器强制**：校验禁止 `o.hidden = d > max` 旧写法，要求 `dayEl.innerHTML = ''` + 按 `max` 生成；两条新注入分别模拟「退回静态 1-31」和「退回隐藏式」。
 - **验收**：Edge CDP 实测 2025-02 = 28 项、2024-02 = 29 项、2025-04 = 30 项，弹窗截图确认无 29/30/31 可见。
+
+## 156. 批量插入四语键，三条译文全塞进同一语言块
+
+- **现象**：为 39 张卡补推荐理由，脚本按 `^[ \t]*'picks.<slug>.note':` 找位置，每次都命中同一条 note（插入的是 why 键，note 没动），英/日/韩三条全堆在 en 字典，build 报 39 个 MISSING KEYS。改用 zip 又踩 `KeyError: 'k'`——写成 `for m, (lang, text) in zip(matches, ('en','ja','ko'))`，二元组解包把字符串拆成了两个字符。
+- **处理**：先 `git checkout --` 回滚误插；改为扫描 note 值的单引号字符串结束位置（处理反斜杠转义）拿三个锚点，按 en/ja/ko 从后往前插；zip 改成三列 `for m, lang, text in zip(matches, langs, texts)`。另发现 en 字典有两条 note 挤在同一行，行首正则根本不可用，按字符串字面量定位才稳。
+- **机器强制**：校验新增 `WHY_SLUGS` 白名单，要求 44 张卡每张都有 `.pick-why`、三语键与本地标签，中文标签泄漏判红；新增三条注入（删中文段落 / 外文标签回中文 / 删外文键），自检 591→594。
+- **验收**：`VERIFY OK 849 nodes / 114 attrs`、`SELF-TEST 594/594` 全判红，README 与友链校验全绿；Edge CDP 截图抽查四语卡片渲染。
