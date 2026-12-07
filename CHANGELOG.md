@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 2026-12-07 · 待回填哈希 · README 补线上验收排障规则（四语）
+## 2026-12-07 · a7664df · README 补线上验收排障规则（四语）
 
 - 站长确认：写进用户级长期记忆的规则，也要同步进项目 README。补写「线上验收排障」条目到四语 README：本机 curl 访问 GitHub Pages / raw / API 返回 `http=000`（退出码 35、`CRYPT_E_NO_REVOCATION_CHECK`）是 schannel 吊销检查失败叠加 DNS 解析到回环地址，不代表线上没发布；应改用 PowerShell `Invoke-WebRequest -UseBasicParsing` 或 Edge 无头浏览器复测，HTTP 200 且线上页面与本地文件逐字节一致才算验收通过。
 - 该规则来自实测：换通道后四语页面均 HTTP 200 且与本地生成文件 SHA256 一致，Edge CDP 打开线上 URL 截图验收通过——此前多轮「线上验收受阻」的结论作废。
