@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 2026-12-07 · 2648a0b · 四语页面接入 Service Worker 缓存
+## 2026-12-07 · 5fa7731 · 四语页面接入 Service Worker 缓存
 
 - 站长要求「四语页面加个缓存，以后刷新不用重拉」，确认走访客浏览器缓存层。新增站点根 `sw.js`：预缓存四语页面 + CSS/JS/favicon；HTML/CSS/JS 用 stale-while-revalidate（命中缓存立即返回、后台静默更新），图片用 cache-first（不重复下载）；activate 清理旧版本缓存，`clients.claim()` 让首次访问即受控。
 - 注册逻辑放在 `assets/sw-register.js`，用 `document.currentScript.src` 推导 `../sw.js`。这样构建脚本把外文页的 `src="assets/..."` 改成 `../assets/...` 后，四语页解析出的 SW 仍是站点根同一个文件，不必在 build 脚本里加特例。中文页注册 `assets/sw-register.js`，外文页 `../assets/sw-register.js`。
