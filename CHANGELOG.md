@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-08 · 脸红的思春期中文专题页（YouTube 来源）+ 看韩剧 BGM 全面换 Spotify + K-pop 新卡
+
+- 站长给 DenQ来了的 YouTube 解说视频 `s1dTRTi3qsI`（《曾经的好友，如今的误会..脸红的思春期 为什么只剩一个人了？》，2024-10-04），要求开专题页、暂时只做中文版，但中文版仍引用 YouTube 来源。新建 `report/bolbbalgan4/index.html`：复用 tara/minty 的专题页样式骨架，中立口径写 2019 年成员变动（只列可核实时间线、区分当事人说法与网友猜测、不替当事人下结论）；封面用该视频缩略图 `assets/report-bolbbalgan4-thumb.jpg`，header「专题视频」按钮与时间线来源均指向这个 YouTube 视频，并明确标注它是二手解说、事实以官方声明为准。页面与 minty/tara 互链、回指 K-pop 卡片。
+- sitemap 加 `report/bolbbalgan4/` 条目；`verify-i18n.mjs` 的专题页 URL 计数 2→3、加 sitemap loc 断言、`state.reportBol4` 加载与内容断言（关键人物/日期/中立口径/YouTube id/互链齐全，猜测不得写成结论），新增 4 条故障注入（删页 / 删 YouTube 来源 / 猜测写成结论 / sitemap 删条目）。四语 README 文件结构同步加行。
+- 同批完成站长此前要求的「看韩剧板块外文页 YouTube 全换 Spotify」（27 首 OST，中文页仍走网易云/QQ）：改 `assets/i18n.js` 三语 BGM 值后跑 `build-i18n.mjs` 生成四语页；`BGM_PICKS` 登记同步换 Spotify id。太阳的后裔卡换歌：删 Talk Love，改挂 K.Will《이러지마 제발》（Part.3，网易云 song 26209620 / Spotify `5dh87xGcp4YqDFBc86Mh47`）与 CHEN《Everytime》（Part.2，网易云 404184562 / Spotify `1D6lK8qADoErTTLkY4YBfM`）。
+- 新建《鬼怪》剧卡（海报 `goblin-poster.jpg/.webp`）挂 CHANYEOL《Stay With Me》BGM；听 K-pop 区新增 10 张卡（YENA 캐치캐치、Narsha 삐리빠빠、Hari 귀요미송、K/DA POP/STARS、IU Blueming/BBIBBI/Celebrity、High4 봄 사랑 벚꽃 말고、랄랄 Square Eyes、ASMRZ 잘자요 아가씨），中文挂网易云/QQ、外文挂 YouTube 官方 MV，各卡配本地 jpg+webp 缩略图与四语文案；`SORT_RULES.music.order` 从 HTML 实际顺序同步，四语一致。
+- 同名文件内容变更按 README 规则 bump SW 缓存 `why-i-like-korea-v2` → `v3`，校验断言同步。修 3 条因 BGM 换 Spotify 而失效的故障注入：改为按 `data-i18n` key 定位 BGM 行替换链接（`replBgmLink`），不再硬编码会过期的 YouTube id。
+- 校验：`VERIFY OK 908 nodes / 122 attrs`；故障注入自检全判红（含 4 条新注入）；README 四语一致性 PASS。
+
 ## 2026-12-07 · 19a4010 · 《太阳的后裔》补挂 K.Will《말해! 뭐해?》（Talk Love）BGM
 
 - 站长给网易云单曲 `417859045`（K.Will《말해! 뭐해? / 说!干什么?》，《太阳的后裔》OST Part.6），指出「看韩剧」该卡下面没推这首歌。核对该剧卡片只有观看入口、无 BGM 行，确认遗漏。

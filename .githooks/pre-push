@@ -1,0 +1,14 @@
+#!/bin/sh
+# pre-push: 推送前全量校验全绿才放行（2026-12-07 站长定规）
+# 禁止 --no-verify 绕过；校验判红一律拒推，避免推完 CI 失败反复触发邮件告警
+# 注意：verify-i18n.mjs 跑完不自行退出，用 timeout 包裹并以输出中的 VERIFY OK 为判据
+cd "$(git rev-parse --show-toplevel)" || exit 1
+echo "[pre-push] 全量校验运行中……"
+node scripts/verify-friend-cards.mjs || { echo "[pre-push] friend-cards 判红，推送已拒绝"; exit 1; }
+node scripts/verify-readme-i18n.mjs || { echo "[pre-push] README i18n 判红，推送已拒绝"; exit 1; }
+VI_OUT=$(timeout 120 node scripts/verify-i18n.mjs 2>&1); VI_RC=$?
+case "$VI_OUT" in
+  *"VERIFY OK"*) echo "[pre-push] i18n 校验通过（脚本不自行退出，已超时回收 rc=$VI_RC）" ;;
+  *) echo "[pre-push] i18n 校验判红，推送已拒绝"; echo "$VI_OUT" | tail -20; exit 1 ;;
+esac
+echo "[pre-push] 校验全绿，放行推送"

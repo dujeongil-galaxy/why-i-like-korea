@@ -239,6 +239,8 @@ const KPOP_IMAGE = {
   aileenono: 'assets/mv-aileenono.jpg', apinknono: 'assets/mv-apinknono.jpg',
   losingmymind: 'assets/mv-losingmymind.jpg', twopmtiktok: 'assets/mv-twopmtiktok.jpg',
   notasingleday: 'assets/mv-notasingleday.jpg', imcoming: 'assets/mv-imcoming.jpg'
+,
+  yenacatchcatch: 'assets/mv-yena-catchcatch.jpg', lalalsquareeyes: 'assets/mv-lalal-squareeyes.jpg', ncelebrity: 'assets/mv-iu-celebrity.jpg', iublueming: 'assets/mv-iu-blueming.jpg', kdapopstars: 'assets/mv-kda-popstars.jpg', iubbibbi: 'assets/mv-iu-bbibbi.jpg', harigwiyomi: 'assets/mv-hari-gwiyomi.jpg', narshapiripapa: 'assets/mv-narsha-piripapa.jpg', high4spring: 'assets/mv-high4-spring.jpg', asmrzgoodnight: 'assets/mv-asmrz-goodnight.jpg'
 };
 const KPOP_ZH_LINK = {
   jangminho: 'music.163.com/#/mv?id=34822862',
@@ -269,6 +271,8 @@ const KPOP_ZH_LINK = {
   twopmtiktok: 'i.y.qq.com/v8/playsong.html?songid=106001351',
   notasingleday: 'i.y.qq.com/v8/playsong.html?songid=105788099',
   imcoming: 'y.qq.com/n/ryqq_v2/mv/9TmcPIYxyz9'
+,
+  yenacatchcatch: 'y.qq.com/n/m/detail/mv/index.html?vid=000GMxVt4QLuHu', lalalsquareeyes: 'music.163.com/song?id=2042841789', ncelebrity: 'music.163.com/song?id=1815389717', iublueming: 'music.163.com/mv?id=10903021', kdapopstars: 'music.163.com/mv?id=10785124', iubbibbi: 'music.163.com/mv?id=10799918', harigwiyomi: 'music.163.com/song?id=26418242', narshapiripapa: 'music.163.com/mv?id=33716', high4spring: 'music.163.com/song?id=28391219', asmrzgoodnight: 'music.163.com/mv?id=22601588'
 };
 const KPOP_YT_ID = {
   jisoo: 'Pksr9T8m_aA',
@@ -287,6 +291,8 @@ const KPOP_YT_ID = {
   aileenono: '6RXlK7x8eJc', apinknono: 'hspqQuuuGIw',
   losingmymind: 'NaoZ70RMjC8', twopmtiktok: '0TpU6zoLSfc',
   notasingleday: 'zlm7v_e8Mt8', imcoming: 'yguo9JtpP8w'
+,
+  yenacatchcatch: 'ItSKahBISg0', lalalsquareeyes: 'iyRpQZYsbEY', ncelebrity: '0-q1KafFCLU', iublueming: 'D1PvIWdJ8xo', kdapopstars: 'UOxkGD8qRB4', iubbibbi: 'nM0xDI5R50E', harigwiyomi: '7lZebFr-q1o', narshapiripapa: 'C52IdVUJ6OI', high4spring: 'ouR4nn1G9r4', asmrzgoodnight: 'FoO7Pmx0bE4'
 };
 
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
@@ -300,7 +306,7 @@ const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jiso
   catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
   psy:'2012-07-15', daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', waxsubway:'2002-07-04',
   aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
-  notasingleday:'2006-10-13', imcoming:'2006-09-21' };
+  notasingleday:'2006-10-13', imcoming:'2006-09-21', yenacatchcatch:'2026-03-11', lalalsquareeyes:'2023-04-29', ncelebrity:'2021-01-27', iublueming:'2019-11-18', kdapopstars:'2018-11-03', iubbibbi:'2018-10-10', harigwiyomi:'2013-02-18', narshapiripapa:'2010-07-08', high4spring:'2014-04-08', asmrzgoodnight:'2024-02-29' };
 const MUSIC_DISAMBIG = { zh:'不是李孝利', en:'not Lee Hyori',
   ja:'イ・ヒョリではありません', ko:'이효리가 아닙니다' };
 /* 站长红线：本站不推北韩相关资源，四语页面都不给这类线索。 */
@@ -353,10 +359,18 @@ const SORT_RULES = {
             parasite:2019, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015, drama3:2013,
             drama14:2013, drama4:2013, dakter:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
-    order: ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie','zicoanysong','nflyingrooftop','minty','sospecial','ussoboy','misskorea','jflaoshape','universe','catallena','fiestar','music1','aileenono','study','apinknono','crayonpop','jeonwondiary','fourminute','psy','daybyday','jjarappappa','troublemaker','losingmymind','kcm','twopmtiktok','nobody','ugogirl','notasingleday','imcoming','bulkot','milksong','waxsubway','leejunghyunwa'],
+    order: [
+      'jangminho', 'jisoo', 'youngtak', 'hangroove', 'yenacatchcatch', 'seoeve', 'asmrzgoodnight', 'girlcrush',
+      'minnie', 'lalalsquareeyes', 'ncelebrity', 'zicoanysong', 'nflyingrooftop', 'minty', 'iublueming', 'sospecial',
+      'kdapopstars', 'iubbibbi', 'ussoboy', 'misskorea', 'jflaoshape', 'universe', 'catallena', 'high4spring',
+      'fiestar', 'music1', 'aileenono', 'study', 'apinknono', 'crayonpop', 'jeonwondiary', 'fourminute',
+      'harigwiyomi', 'psy', 'daybyday', 'jjarappappa', 'troublemaker', 'losingmymind', 'kcm', 'twopmtiktok',
+      'narshapiripapa', 'nobody', 'ugogirl', 'notasingleday', 'imcoming', 'bulkot', 'milksong', 'waxsubway',
+      'leejunghyunwa'
+    ],
     end: '<article class="pick-card dokdo-card">',
     year: { jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, minnie:2023, seoeve:2024, zicoanysong:2020, nflyingrooftop:2019, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, jflaoshape:2017, universe:2016,
-            catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, losingmymind:2010, kcm:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2004, waxsubway:2002, leejunghyunwa:1999 },
+            catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, losingmymind:2010, kcm:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2004, waxsubway:2002, leejunghyunwa:1999, yenacatchcatch:2026, lalalsquareeyes:2023, ncelebrity:2021, iublueming:2019, kdapopstars:2018, iubbibbi:2018, harigwiyomi:2013, narshapiripapa:2010, high4spring:2014, asmrzgoodnight:2024 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games', end: 'picks-mobile-games',
     order: ['sololeveling','stellarblade','liesofp','rbeat','blessunleashed',
@@ -2586,11 +2600,12 @@ function verify(state) {
   /* 中文专题页只做中文不翻译：2026-11-25 report/minty/，
      2026-12-02 report/tara/（按站长要求把 T-ara 弹窗改成专题页）。 */
   const sitemapUrlCount = (sitemap.match(/<url>/g) || []).length;
-  if (sitemapUrlCount !== SEO_SITEMAP_URLS.length + 2) {
-    errors.push('sitemap: must contain ' + (SEO_SITEMAP_URLS.length + 2) + ' <url> entries (4 languages + 2 report pages)');
+  if (sitemapUrlCount !== SEO_SITEMAP_URLS.length + 3) {
+    errors.push('sitemap: must contain ' + (SEO_SITEMAP_URLS.length + 3) + ' <url> entries (4 languages + 3 report pages)');
   }
   if (!sitemap.includes('<loc>' + SITE + 'report/minty/</loc>')) errors.push('sitemap: missing report page loc -> ' + SITE + 'report/minty/');
   if (!sitemap.includes('<loc>' + SITE + 'report/tara/</loc>')) errors.push('sitemap: missing report page loc -> ' + SITE + 'report/tara/');
+  if (!sitemap.includes('<loc>' + SITE + 'report/bolbbalgan4/</loc>')) errors.push('sitemap: missing report page loc -> ' + SITE + 'report/bolbbalgan4/');
   for (const url of SEO_SITEMAP_URLS) {
     if (!sitemap.includes('<loc>' + url + '</loc>')) errors.push('sitemap: missing loc -> ' + url);
   }
@@ -2606,7 +2621,7 @@ function verify(state) {
   const OLD_SLUG = 'a-reason-for-korea';
   const slugSites = {
     source: [state.source, state.readme, sitemap, robots],
-    reports: [state.reportTara, fs.existsSync(path.join(ROOT, 'report/minty/index.html'))
+    reports: [state.reportTara, state.reportBol4, fs.existsSync(path.join(ROOT, 'report/minty/index.html'))
       ? fs.readFileSync(path.join(ROOT, 'report/minty/index.html'), 'utf8') : ''],
     generated: LANGS.map(l => state.pages[l] || '').concat([state.source])
   };
@@ -2719,97 +2734,97 @@ function verify(state) {
   const BGM_PICKS = {
     drama9: {
       zh: [{ id: '2738613686', song: '시간을 넘어 너에게로 — 道英', note: '《暴君的厨师》OST Part.1 · 网易云音乐（VIP 单曲）' }, { id: '2740922186', song: '있어줘요 — 许阁', note: '《暴君的厨师》OST Part.2 · 网易云音乐（VIP 单曲）' }],
-      en: [{ id: 'j2vcrm1oVJs', song: '시간을 넘어 너에게로 — 도영', note: 'Bon Appétit, Your Majesty (2025) OST Part.1 · YouTube' }, { id: '9DPKL8yizNM', song: '있어줘요 — 허각', note: 'Bon Appétit, Your Majesty (2025) OST Part.2 · YouTube' }],
-      ja: [{ id: 'j2vcrm1oVJs', song: '시간을 넘어 너에게로 — 도영', note: '暴君のシェフ（2025） OST Part.1 · YouTube' }, { id: '9DPKL8yizNM', song: '있어줘요 — 허각', note: '暴君のシェフ（2025） OST Part.2 · YouTube' }],
-      ko: [{ id: 'j2vcrm1oVJs', song: '시간을 넘어 너에게로 — 도영', note: '폭군의 셰프 (2025) OST Part.1 · YouTube' }, { id: '9DPKL8yizNM', song: '있어줘요 — 허각', note: '폭군의 셰프 (2025) OST Part.2 · YouTube' }]
+      en: [{ id: '6XToFAM5UTBdWBKqiTUOfT', song: '시간을 넘어 너에게로 — 도영', note: 'Bon Appétit, Your Majesty (2025) OST Part.1 · Spotify' }, { id: '3BFyF2M5Gh3A4X9m5PkKJ5', song: '있어줘요 — 허각', note: 'Bon Appétit, Your Majesty (2025) OST Part.2 · Spotify' }],
+      ja: [{ id: '6XToFAM5UTBdWBKqiTUOfT', song: '시간을 넘어 너에게로 — 도영', note: '暴君のシェフ（2025） OST Part.1 · Spotify' }, { id: '3BFyF2M5Gh3A4X9m5PkKJ5', song: '있어줘요 — 허각', note: '暴君のシェフ（2025） OST Part.2 · Spotify' }],
+      ko: [{ id: '6XToFAM5UTBdWBKqiTUOfT', song: '시간을 넘어 너에게로 — 도영', note: '폭군의 셰프 (2025) OST Part.1 · Spotify' }, { id: '3BFyF2M5Gh3A4X9m5PkKJ5', song: '있어줘요 — 허각', note: '폭군의 셰프 (2025) OST Part.2 · Spotify' }]
     },
     drama1: {
       zh: [{ id: '2043178599', song: '숨 — 郑承焕', note: '《车贞淑医生》OST Part.3 · 网易云音乐（VIP 单曲）' }, { id: '2047059099', song: '이 밤이 지나면 — 朴敏惠', note: '《车贞淑医生》OST Part.4 · 网易云音乐（VIP 单曲）' }],
-      en: [{ id: 'ExdYYs1yHGg', song: '숨 — 정승환', note: 'Doctor Cha (2023) OST Part.3 · YouTube' }, { id: 'Y-NI2TKnZww', song: '이 밤이 지나면 — 박민혜', note: 'Doctor Cha (2023) OST Part.4 · YouTube' }],
-      ja: [{ id: 'ExdYYs1yHGg', song: '숨 — 정승환', note: 'ドクター・チャ・ジョンスク（2023） OST Part.3 · YouTube' }, { id: 'Y-NI2TKnZww', song: '이 밤이 지나면 — 박민혜', note: 'ドクター・チャ・ジョンスク（2023） OST Part.4 · YouTube' }],
-      ko: [{ id: 'ExdYYs1yHGg', song: '숨 — 정승환', note: '닥터 차정숙 (2023) OST Part.3 · YouTube' }, { id: 'Y-NI2TKnZww', song: '이 밤이 지나면 — 박민혜', note: '닥터 차정숙 (2023) OST Part.4 · YouTube' }]
+      en: [{ id: '6XHM5qjDlcJVT1afJZXUId', song: '숨 — 정승환', note: 'Doctor Cha (2023) OST Part.3 · Spotify' }, { id: '3MAQWeovl3g5BGUiu7YJdj', song: '이 밤이 지나면 — 박민혜', note: 'Doctor Cha (2023) OST Part.4 · Spotify' }],
+      ja: [{ id: '6XHM5qjDlcJVT1afJZXUId', song: '숨 — 정승환', note: 'ドクター・チャ・ジョンスク（2023） OST Part.3 · Spotify' }, { id: '3MAQWeovl3g5BGUiu7YJdj', song: '이 밤이 지나면 — 박민혜', note: 'ドクター・チャ・ジョンスク（2023） OST Part.4 · Spotify' }],
+      ko: [{ id: '6XHM5qjDlcJVT1afJZXUId', song: '숨 — 정승환', note: '닥터 차정숙 (2023) OST Part.3 · Spotify' }, { id: '3MAQWeovl3g5BGUiu7YJdj', song: '이 밤이 지나면 — 박민혜', note: '닥터 차정숙 (2023) OST Part.4 · Spotify' }]
     },
     drama10: {
       zh: [{ id: '2108515847', song: '기적은 없어도 — 徐仁国', note: '《死期将至》OST Part.2 · 网易云音乐（单曲）' }, { id: '2103739607', song: '거짓말인데 — Sondia', note: '《死期将至》OST Part.1 · 网易云音乐（单曲）' }],
-      en: [{ id: '1gE7VxIhAeE', song: '기적은 없어도 — 서인국', note: 'Death’s Game (2023) OST Part.2 · YouTube' }, { id: '7lRaRtnlVWs', song: '거짓말인데 — Sondia', note: 'Death’s Game (2023) OST Part.1 · YouTube' }],
-      ja: [{ id: '1gE7VxIhAeE', song: '기적은 없어도 — 서인국', note: '死期将至（2023） OST Part.2 · YouTube' }, { id: '7lRaRtnlVWs', song: '거짓말인데 — Sondia', note: '死期将至（2023） OST Part.1 · YouTube' }],
-      ko: [{ id: '1gE7VxIhAeE', song: '기적은 없어도 — 서인국', note: '이제 내가 죽으면 된다 (2023) OST Part.2 · YouTube' }, { id: '7lRaRtnlVWs', song: '거짓말인데 — Sondia', note: '이제 내가 죽으면 된다 (2023) OST Part.1 · YouTube' }]
+      en: [{ id: '1wP0qFg0U9robagWPVZPBT', song: '기적은 없어도 — 서인국', note: 'Death’s Game (2023) OST Part.2 · Spotify' }, { id: '6eOMY5zM4QEaAWstgcs9aR', song: '거짓말인데 — Sondia', note: 'Death’s Game (2023) OST Part.1 · Spotify' }],
+      ja: [{ id: '1wP0qFg0U9robagWPVZPBT', song: '기적은 없어도 — 서인국', note: '死期将至（2023） OST Part.2 · Spotify' }, { id: '6eOMY5zM4QEaAWstgcs9aR', song: '거짓말인데 — Sondia', note: '死期将至（2023） OST Part.1 · Spotify' }],
+      ko: [{ id: '1wP0qFg0U9robagWPVZPBT', song: '기적은 없어도 — 서인국', note: '이제 내가 죽으면 된다 (2023) OST Part.2 · Spotify' }, { id: '6eOMY5zM4QEaAWstgcs9aR', song: '거짓말인데 — Sondia', note: '이제 내가 죽으면 된다 (2023) OST Part.1 · Spotify' }]
     },
     drama7: {
       zh: [{ id: '1501717991', song: '봉환아（奉焕啊） — Norazo', note: '《哲仁王后》OST Part.1 · 网易云音乐（VIP 单曲）' }, { id: '1806729608', song: '마음이 별이 되어 — 寒星', note: '《哲仁王后》OST Part.2 · 网易云音乐（VIP 单曲）' }],
-      en: [{ id: '8FS2pOOixSo', song: '봉환아 — 노라조 (Norazo)', note: 'Mr. Queen (2020) OST Part.1 · YouTube' }, { id: 'zfo7gb4OqnM', song: '마음이 별이 되어 — 장한별', note: 'Mr. Queen (2020) OST Part.2 · YouTube' }],
-      ja: [{ id: '8FS2pOOixSo', song: '봉환아 — 노라조 (Norazo)', note: '哲仁王后（2020） OST Part.1 · YouTube' }, { id: 'zfo7gb4OqnM', song: '마음이 별이 되어 — 장한별', note: '哲仁王后（2020） OST Part.2 · YouTube' }],
-      ko: [{ id: '8FS2pOOixSo', song: '봉환아 — 노라조 (Norazo)', note: '철인왕후 (2020) OST Part.1 · YouTube' }, { id: 'zfo7gb4OqnM', song: '마음이 별이 되어 — 장한별', note: '철인왕후 (2020) OST Part.2 · YouTube' }]
+      en: [{ id: '37ikff9Z8MQQGr9GPFbBer', song: '봉환아 — 노라조 (Norazo)', note: 'Mr. Queen (2020) OST Part.1 · Spotify' }, { id: '4IC79FirmwMzklSiYTzowY', song: '마음이 별이 되어 — 장한별', note: 'Mr. Queen (2020) OST Part.2 · Spotify' }],
+      ja: [{ id: '37ikff9Z8MQQGr9GPFbBer', song: '봉환아 — 노라조 (Norazo)', note: '哲仁王后（2020） OST Part.1 · Spotify' }, { id: '4IC79FirmwMzklSiYTzowY', song: '마음이 별이 되어 — 장한별', note: '哲仁王后（2020） OST Part.2 · Spotify' }],
+      ko: [{ id: '37ikff9Z8MQQGr9GPFbBer', song: '봉환아 — 노라조 (Norazo)', note: '철인왕후 (2020) OST Part.1 · Spotify' }, { id: '4IC79FirmwMzklSiYTzowY', song: '마음이 별이 되어 — 장한별', note: '철인왕후 (2020) OST Part.2 · Spotify' }]
     },
     drama8: {
       zh: [{ id: '1427705631', song: '별처럼 빛나는 시간 — JAMIE', note: '《你好妈妈，再见》OST Part.1 · 网易云音乐（VIP 单曲）' }, { id: '1429356004', song: 'Touch — 김영근', note: '《你好妈妈，再见》OST Part 2 · 网易云音乐（VIP 单曲）' }],
-      en: [{ id: 'EDXVhBn9RB4', song: '별처럼 빛나는 시간 — 제이미 (JAMIE)', note: 'Hi Bye, Mama! (2020) OST Part.1 · YouTube' }, { id: 'uEVUOY-Ct9c', song: 'Touch — 김영근', note: 'Hi Bye, Mama! (2020) OST Part 2 · YouTube' }],
-      ja: [{ id: 'EDXVhBn9RB4', song: '별처럼 빛나는 시간 — 제이미 (JAMIE)', note: 'ハイ バイ ママ！（2020） OST Part.1 · YouTube' }, { id: 'uEVUOY-Ct9c', song: 'Touch — 김영근', note: 'ハイ バイ ママ！（2020） OST Part 2 · YouTube' }],
-      ko: [{ id: 'EDXVhBn9RB4', song: '별처럼 빛나는 시간 — 제이미 (JAMIE)', note: '하이바이, 마마! (2020) OST Part.1 · YouTube' }, { id: 'uEVUOY-Ct9c', song: 'Touch — 김영근', note: '하이바이, 마마! (2020) OST Part 2 · YouTube' }]
+      en: [{ id: '0cZe3go7Y9Mo9g4I6Gt0vL', song: '별처럼 빛나는 시간 — 제이미 (JAMIE)', note: 'Hi Bye, Mama! (2020) OST Part.1 · Spotify' }, { id: '5AKbYRrOGh9hUnqJZuF8Yi', song: 'Touch — 김영근', note: 'Hi Bye, Mama! (2020) OST Part 2 · Spotify' }],
+      ja: [{ id: '0cZe3go7Y9Mo9g4I6Gt0vL', song: '별처럼 빛나는 시간 — 제이미 (JAMIE)', note: 'ハイ バイ ママ！（2020） OST Part.1 · Spotify' }, { id: '5AKbYRrOGh9hUnqJZuF8Yi', song: 'Touch — 김영근', note: 'ハイ バイ ママ！（2020） OST Part 2 · Spotify' }],
+      ko: [{ id: '0cZe3go7Y9Mo9g4I6Gt0vL', song: '별처럼 빛나는 시간 — 제이미 (JAMIE)', note: '하이바이, 마마! (2020) OST Part.1 · Spotify' }, { id: '5AKbYRrOGh9hUnqJZuF8Yi', song: 'Touch — 김영근', note: '하이바이, 마마! (2020) OST Part 2 · Spotify' }]
     },
     drama11: {
       zh: [{ id: '421423448', song: '너만 보여 — 柳智娴', note: '《打架吧鬼神》OST Part.1 · 网易云音乐（VIP 单曲）' }, { id: '423407596', song: '우연한 일들 — 金昭希 / 宋宥彬', note: '《打架吧鬼神》OST Part 3 · 网易云音乐（VIP 单曲）' }],
-      en: [{ id: '4lJy2AjqvQE', song: '너만 보여 — 류지현, 김민지', note: 'Let’s Fight, Ghost (2016) OST Part.1 · YouTube' }, { id: '1mUmECGzCGs', song: '우연한 일들 — 김소희, 송유빈', note: 'Let’s Fight, Ghost (2016) OST Part 3 · YouTube' }],
-      ja: [{ id: '4lJy2AjqvQE', song: '너만 보여 — 류지현, 김민지', note: '打架吧鬼神（2016） OST Part.1 · YouTube' }, { id: '1mUmECGzCGs', song: '우연한 일들 — 김소희, 송유빈', note: '打架吧鬼神（2016） OST Part 3 · YouTube' }],
-      ko: [{ id: '4lJy2AjqvQE', song: '너만 보여 — 류지현, 김민지', note: '싸우자 귀신아 (2016) OST Part.1 · YouTube' }, { id: '1mUmECGzCGs', song: '우연한 일들 — 김소희, 송유빈', note: '싸우자 귀신아 (2016) OST Part 3 · YouTube' }]
+      en: [{ id: '73oIUSqlf2VSdQqxyd7ulp', song: '너만 보여 — 류지현, 김민지', note: 'Let’s Fight, Ghost (2016) OST Part.1 · Spotify' }, { id: '3rsRfgtUKTzwes3qdZXLuI', song: '우연한 일들 — 김소희, 송유빈', note: 'Let’s Fight, Ghost (2016) OST Part 3 · Spotify' }],
+      ja: [{ id: '73oIUSqlf2VSdQqxyd7ulp', song: '너만 보여 — 류지현, 김민지', note: '打架吧鬼神（2016） OST Part.1 · Spotify' }, { id: '3rsRfgtUKTzwes3qdZXLuI', song: '우연한 일들 — 김소희, 송유빈', note: '打架吧鬼神（2016） OST Part 3 · Spotify' }],
+      ko: [{ id: '73oIUSqlf2VSdQqxyd7ulp', song: '너만 보여 — 류지현, 김민지', note: '싸우자 귀신아 (2016) OST Part.1 · Spotify' }, { id: '3rsRfgtUKTzwes3qdZXLuI', song: '우연한 일들 — 김소희, 송유빈', note: '싸우자 귀신아 (2016) OST Part 3 · Spotify' }]
     },
     drama13: {
       zh: [{ id: '412902448', song: 'Baby Blue — Kevin Oh', note: '《我亲爱的朋友们》OST Part.1 · 网易云音乐（VIP 单曲）' }, { id: '414979313', song: '바람에 머문다 — LYn', note: '《我亲爱的朋友们》OST Part.3 · 网易云音乐（VIP 单曲）' }],
-      en: [{ id: 'd3MoxJv6rMI', song: 'Baby Blue — 케빈오 (Kevin Oh)', note: 'Dear My Friends (2016) OST Part.1 · YouTube' }, { id: 'MJym9hB74C8', song: '바람에 머문다 — LYn', note: 'Dear My Friends (2016) OST Part.3 · YouTube' }],
-      ja: [{ id: 'd3MoxJv6rMI', song: 'Baby Blue — 케빈오 (Kevin Oh)', note: 'ディア マイ フレンズ（2016） OST Part.1 · YouTube' }, { id: 'MJym9hB74C8', song: '바람에 머문다 — LYn', note: 'ディア マイ フレンズ（2016） OST Part.3 · YouTube' }],
-      ko: [{ id: 'd3MoxJv6rMI', song: 'Baby Blue — 케빈오 (Kevin Oh)', note: '디어 마이 프렌즈 (2016) OST Part.1 · YouTube' }, { id: 'MJym9hB74C8', song: '바람에 머문다 — LYn', note: '디어 마이 프렌즈 (2016) OST Part.3 · YouTube' }]
+      en: [{ id: '5yvv5aWDHV0CwRuGrPScYc', song: 'Baby Blue — 케빈오 (Kevin Oh)', note: 'Dear My Friends (2016) OST Part.1 · Spotify' }, { id: '4CTIVPQYgopNVodsymEB9s', song: '바람에 머문다 — LYn', note: 'Dear My Friends (2016) OST Part.3 · Spotify' }],
+      ja: [{ id: '5yvv5aWDHV0CwRuGrPScYc', song: 'Baby Blue — 케빈오 (Kevin Oh)', note: 'ディア マイ フレンズ（2016） OST Part.1 · Spotify' }, { id: '4CTIVPQYgopNVodsymEB9s', song: '바람에 머문다 — LYn', note: 'ディア マイ フレンズ（2016） OST Part.3 · Spotify' }],
+      ko: [{ id: '5yvv5aWDHV0CwRuGrPScYc', song: 'Baby Blue — 케빈오 (Kevin Oh)', note: '디어 마이 프렌즈 (2016) OST Part.1 · Spotify' }, { id: '4CTIVPQYgopNVodsymEB9s', song: '바람에 머문다 — LYn', note: '디어 마이 프렌즈 (2016) OST Part.3 · Spotify' }]
     },
     taeyang: {
-      zh: [{ id: '417859045', song: '말해! 뭐해?（说!干什么?） — K.Will', note: '《太阳的后裔》OST Part.6 · 网易云音乐（单曲）' }],
-      en: [{ id: 'SdHQkkRc-hc', song: 'Talk Love (말해! 뭐해?) — K.Will', note: 'Descendants of the Sun (2016) OST Part.6 · YouTube' }],
-      ja: [{ id: 'SdHQkkRc-hc', song: 'Talk Love (말해! 뭐해?) — K.Will', note: '太陽の末裔（2016） OST Part.6 · YouTube' }],
-      ko: [{ id: 'SdHQkkRc-hc', song: '말해! 뭐해? — 케이윌 (K.Will)', note: '태양의 후예 (2016) OST Part.6 · YouTube' }]
+      zh: [{ id: '26209620', song: '이러지마 제발（请不要这样） — K.Will', note: '《太阳的后裔》OST Part.3 · 网易云音乐（单曲）' }, { id: '404184562', song: 'Everytime — CHEN / Punch', note: '《太阳的后裔》OST Part.2 · 网易云音乐（单曲）' }],
+      en: [{ id: '5dh87xGcp4YqDFBc86Mh47', song: 'Please Don’t… (이러지마 제발) — K.Will', note: 'Descendants of the Sun (2016) OST Part.3 · Spotify' }, { id: '1D6lK8qADoErTTLkY4YBfM', song: 'Everytime — CHEN, Punch', note: 'Descendants of the Sun (2016) OST Part.2 · Spotify' }],
+      ja: [{ id: '5dh87xGcp4YqDFBc86Mh47', song: '이러지마 제발 (Please Don’t…) — K.Will', note: '太陽の末裔（2016） OST Part.3 · Spotify' }, { id: '1D6lK8qADoErTTLkY4YBfM', song: 'Everytime — CHEN, Punch', note: '太陽の末裔（2016） OST Part.2 · Spotify' }],
+      ko: [{ id: '5dh87xGcp4YqDFBc86Mh47', song: '이러지마 제발 — 케이윌 (K.Will)', note: '태양의 후예 (2016) OST Part.3 · Spotify' }, { id: '1D6lK8qADoErTTLkY4YBfM', song: 'Everytime — 첸 (CHEN), 펀치 (Punch)', note: '태양의 후예 (2016) OST Part.2 · Spotify' }]
     },
     drama2: {
       zh: [{ id: '35345403', song: 'Shooting Star — 寒星', note: '《无理的前进》OST Part.2 · 网易云音乐（VIP 单曲）' }, { id: '35090939', song: '거북이 날다 — Jadu', note: '《无理的前进》OST Part.1 · 网易云音乐（VIP 单曲）' }],
-      en: [{ id: '-Sy-TP1ICXQ', song: 'Shooting Star — 장한별', note: 'Sassy Go Go (2015) OST Part.2 · YouTube' }, { id: 'fZKg1ZhqyGM', song: '거북이 날다 — Jadu', note: 'Sassy Go Go (2015) OST Part.1 · YouTube' }],
-      ja: [{ id: '-Sy-TP1ICXQ', song: 'Shooting Star — 장한별', note: 'チアアップ！（2015） OST Part.2 · YouTube' }, { id: 'fZKg1ZhqyGM', song: '거북이 날다 — Jadu', note: 'チアアップ！（2015） OST Part.1 · YouTube' }],
-      ko: [{ id: '-Sy-TP1ICXQ', song: 'Shooting Star — 장한별', note: '발칙하게 고고 (2015) OST Part.2 · YouTube' }, { id: 'fZKg1ZhqyGM', song: '거북이 날다 — Jadu', note: '발칙하게 고고 (2015) OST Part.1 · YouTube' }]
+      en: [{ id: '7ghSdshWczk0tV51cRCHYg', song: 'Shooting Star — 장한별', note: 'Sassy Go Go (2015) OST Part.2 · Spotify' }, { id: '2FdjldlMGPB2RhMosbxoH1', song: '거북이 날다 — Jadu', note: 'Sassy Go Go (2015) OST Part.1 · Spotify' }],
+      ja: [{ id: '7ghSdshWczk0tV51cRCHYg', song: 'Shooting Star — 장한별', note: 'チアアップ！（2015） OST Part.2 · Spotify' }, { id: '2FdjldlMGPB2RhMosbxoH1', song: '거북이 날다 — Jadu', note: 'チアアップ！（2015） OST Part.1 · Spotify' }],
+      ko: [{ id: '7ghSdshWczk0tV51cRCHYg', song: 'Shooting Star — 장한별', note: '발칙하게 고고 (2015) OST Part.2 · Spotify' }, { id: '2FdjldlMGPB2RhMosbxoH1', song: '거북이 날다 — Jadu', note: '발칙하게 고고 (2015) OST Part.1 · Spotify' }]
     },
     drama12: {
       zh: [{ id: '32451208', song: '내맘이 그래요 — 金泰贤', note: '《亲爱的恩东啊》OST Part.1 · 网易云音乐（VIP 单曲）' }],
-      en: [{ id: 'Tya5faAH9PQ', song: '내맘이 그래요 — 김태현', note: 'Beloved Eun-dong (2015) OST Part.1 · YouTube' }],
-      ja: [{ id: 'Tya5faAH9PQ', song: '내맘이 그래요 — 김태현', note: '愛するウンドンよ（2015） OST Part.1 · YouTube' }],
-      ko: [{ id: 'Tya5faAH9PQ', song: '내맘이 그래요 — 김태현', note: '사랑하는 은동아 (2015) OST Part.1 · YouTube' }]
+      en: [{ id: '44MGpqF5SKzc6DyKwxwLRs', song: '내맘이 그래요 — 김태현', note: 'Beloved Eun-dong (2015) OST Part.1 · Spotify' }],
+      ja: [{ id: '44MGpqF5SKzc6DyKwxwLRs', song: '내맘이 그래요 — 김태현', note: '愛するウンドンよ（2015） OST Part.1 · Spotify' }],
+      ko: [{ id: '44MGpqF5SKzc6DyKwxwLRs', song: '내맘이 그래요 — 김태현', note: '사랑하는 은동아 (2015) OST Part.1 · Spotify' }]
     },
     drama3: {
       zh: [{ id: '28228208', song: '안녕 — 孝琳', note: '《来自星星的你》OST Part.4 · 网易云音乐（VIP 单曲）' }, { id: '28242975', song: '너의 모든 순간 — 成始璄', note: '《来自星星的你》OST Part.7 · 网易云音乐（VIP 单曲）' }],
-      en: [{ id: 'CYyD1cQoIJY', song: '안녕 — 효린', note: 'My Love from the Star (2013) OST Part.4 · YouTube' }, { id: 'Dbxzh078jr4', song: '너의 모든 순간 — 성시cery', note: 'My Love from the Star (2013) OST Part.7 · YouTube' }],
-      ja: [{ id: 'CYyD1cQoIJY', song: '안녕 — 효린', note: '星から来たあなた（2013） OST Part.4 · YouTube' }, { id: 'Dbxzh078jr4', song: '너의 모든 순간 — 성시cery', note: '星から来たあなた（2013） OST Part.7 · YouTube' }],
-      ko: [{ id: 'CYyD1cQoIJY', song: '안녕 — 효린', note: '별에서 온 그대 (2013) OST Part.4 · YouTube' }, { id: 'Dbxzh078jr4', song: '너의 모든 순간 — 성시cery', note: '별에서 온 그대 (2013) OST Part.7 · YouTube' }]
+      en: [{ id: '6kleo1byVFf0ARMX6lgAmY', song: '안녕 — 효린', note: 'My Love from the Star (2013) OST Part.4 · Spotify' }, { id: '6piGysTzX1hCj2l0mygEl9', song: '너의 모든 순간 — 성시cery', note: 'My Love from the Star (2013) OST Part.7 · Spotify' }],
+      ja: [{ id: '6kleo1byVFf0ARMX6lgAmY', song: '안녕 — 효린', note: '星から来たあなた（2013） OST Part.4 · Spotify' }, { id: '6piGysTzX1hCj2l0mygEl9', song: '너의 모든 순간 — 성시cery', note: '星から来たあなた（2013） OST Part.7 · Spotify' }],
+      ko: [{ id: '6kleo1byVFf0ARMX6lgAmY', song: '안녕 — 효린', note: '별에서 온 그대 (2013) OST Part.4 · Spotify' }, { id: '6piGysTzX1hCj2l0mygEl9', song: '너의 모든 순간 — 성시cery', note: '별에서 온 그대 (2013) OST Part.7 · Spotify' }]
     },
     drama14: {
       zh: [{ id: '27901889', song: '가시사랑 — 4MEN', note: '《奇皇后》OST Part.1 · 网易云音乐（VIP 单曲）' }, { id: '28095030', song: '사랑합니다 — 金俊秀', note: '《奇皇后》OST Part.3 · 网易云音乐（VIP 单曲）' }],
-      en: [{ id: 'Cn5-d0EdDFU', song: '가시사랑 — 4MEN', note: 'Empress Ki (2013) OST Part.1 · YouTube' }, { id: 'olcpLZV7Lzg', song: '사랑합니다 — XIA (준수)', note: 'Empress Ki (2013) OST Part.3 · YouTube' }],
-      ja: [{ id: 'Cn5-d0EdDFU', song: '가시사랑 — 4MEN', note: '奇皇后（2013） OST Part.1 · YouTube' }, { id: 'olcpLZV7Lzg', song: '사랑합니다 — XIA (준수)', note: '奇皇后（2013） OST Part.3 · YouTube' }],
-      ko: [{ id: 'Cn5-d0EdDFU', song: '가시사랑 — 4MEN', note: '기황후 (2013) OST Part.1 · YouTube' }, { id: 'olcpLZV7Lzg', song: '사랑합니다 — XIA (준수)', note: '기황후 (2013) OST Part.3 · YouTube' }]
+      en: [{ id: '4MMaRACZcnpFwAwYB4ig1O', song: '가시사랑 — 4MEN', note: 'Empress Ki (2013) OST Part.1 · Spotify' }, { id: '1RAIv07o9lwcXdJ8PNvkwX', song: '사랑합니다 — XIA (준수)', note: 'Empress Ki (2013) OST Part.3 · Spotify' }],
+      ja: [{ id: '4MMaRACZcnpFwAwYB4ig1O', song: '가시사랑 — 4MEN', note: '奇皇后（2013） OST Part.1 · Spotify' }, { id: '1RAIv07o9lwcXdJ8PNvkwX', song: '사랑합니다 — XIA (준수)', note: '奇皇后（2013） OST Part.3 · Spotify' }],
+      ko: [{ id: '4MMaRACZcnpFwAwYB4ig1O', song: '가시사랑 — 4MEN', note: '기황후 (2013) OST Part.1 · Spotify' }, { id: '1RAIv07o9lwcXdJ8PNvkwX', song: '사랑합니다 — XIA (준수)', note: '기황후 (2013) OST Part.3 · Spotify' }]
     },
     drama4: {
       zh: [{ id: '1476000538', song: 'My Wish — 朴正炫', note: '《继承者们》OST Part.8 · 李敏镐×朴信惠 爱情主题曲 · 网易云音乐（VIP 单曲）' }, { id: '27906297', song: '아랫입술 물고 — eSNa', note: '《继承者们》OST Part 4 · 网易云音乐（单曲）' }],
-      en: [{ id: 'sOO9QuGKaCY', song: '마음으로만 — 박정현 (Lena Park)', note: 'The Heirs (2013) OST Part.8 · YouTube' }, { id: 'd-jxqm9JePk', song: '아랫입술 물고 — eSNa', note: 'The Heirs (2013) OST Part 4 · YouTube' }],
-      ja: [{ id: 'sOO9QuGKaCY', song: '마음으로만 — 박정현 (Lena Park)', note: '相続者たち（2013） OST Part.8 · YouTube' }, { id: 'd-jxqm9JePk', song: '아랫입술 물고 — eSNa', note: '相続者たち（2013） OST Part 4 · YouTube' }],
-      ko: [{ id: 'sOO9QuGKaCY', song: '마음으로만 — 박정현 (Lena Park)', note: '상속자들 (2013) OST Part.8 · YouTube' }, { id: 'd-jxqm9JePk', song: '아랫입술 물고 — eSNa', note: '상속자들 (2013) OST Part 4 · YouTube' }]
+      en: [{ id: '4J0mMAKK994EjxpcCVZvnk', song: '마음으로만 — 박정현 (Lena Park)', note: 'The Heirs (2013) OST Part.8 · Spotify' }, { id: '5GjLup2bAx63OXDNgdmaV4', song: '아랫입술 물고 — eSNa', note: 'The Heirs (2013) OST Part 4 · Spotify' }],
+      ja: [{ id: '4J0mMAKK994EjxpcCVZvnk', song: '마음으로만 — 박정현 (Lena Park)', note: '相続者たち（2013） OST Part.8 · Spotify' }, { id: '5GjLup2bAx63OXDNgdmaV4', song: '아랫입술 물고 — eSNa', note: '相続者たち（2013） OST Part 4 · Spotify' }],
+      ko: [{ id: '4J0mMAKK994EjxpcCVZvnk', song: '마음으로만 — 박정현 (Lena Park)', note: '상속자들 (2013) OST Part.8 · Spotify' }, { id: '5GjLup2bAx63OXDNgdmaV4', song: '아랫입술 물고 — eSNa', note: '상속자들 (2013) OST Part 4 · Spotify' }]
     },
     drama6: {
       zh: [{ id: '5350321', song: '시간을 거슬러 — LYn', note: '《拥抱太阳的月亮》OST Part.2 · 网易云音乐（单曲）' }, { id: '527806269', song: '달빛이 지고 — 임세주', note: '《拥抱太阳的月亮》OST Part 1 · 网易云音乐（单曲）' }],
-      en: [{ id: 'BgcRLIXw4dQ', song: '시간을 거슬러 — 린 (LYn)', note: 'The Moon Embracing the Sun (2011–2012) OST Part.2 · YouTube' }, { id: 'c4EsqYxRcsE', song: '달빛이 지고 — 해오라 (임세주)', note: 'The Moon Embracing the Sun (2011–2012) OST Part 1 · YouTube' }],
-      ja: [{ id: 'BgcRLIXw4dQ', song: '시간을 거슬러 — 린 (LYn)', note: '太陽を抱く月（2011–2012） OST Part.2 · YouTube' }, { id: 'c4EsqYxRcsE', song: '달빛이 지고 — 해오라 (임세주)', note: '太陽を抱く月（2011–2012） OST Part 1 · YouTube' }],
-      ko: [{ id: 'BgcRLIXw4dQ', song: '시간을 거슬러 — 린 (LYn)', note: '해를 품은 달 (2011–2012) OST Part.2 · YouTube' }, { id: 'c4EsqYxRcsE', song: '달빛이 지고 — 해오라 (임세주)', note: '해를 품은 달 (2011–2012) OST Part 1 · YouTube' }]
+      en: [{ id: '2EsS9BRINN9NjuhykzV69F', song: '시간을 거슬러 — 린 (LYn)', note: 'The Moon Embracing the Sun (2011–2012) OST Part.2 · Spotify' }, { id: '0Pyuesv3fs8SKImumeWhMV', song: '달빛이 지고 — 해오라 (임세주)', note: 'The Moon Embracing the Sun (2011–2012) OST Part 1 · Spotify' }],
+      ja: [{ id: '2EsS9BRINN9NjuhykzV69F', song: '시간을 거슬러 — 린 (LYn)', note: '太陽を抱く月（2011–2012） OST Part.2 · Spotify' }, { id: '0Pyuesv3fs8SKImumeWhMV', song: '달빛이 지고 — 해오라 (임세주)', note: '太陽を抱く月（2011–2012） OST Part 1 · Spotify' }],
+      ko: [{ id: '2EsS9BRINN9NjuhykzV69F', song: '시간을 거슬러 — 린 (LYn)', note: '해를 품은 달 (2011–2012) OST Part.2 · Spotify' }, { id: '0Pyuesv3fs8SKImumeWhMV', song: '달빛이 지고 — 해오라 (임세주)', note: '해를 품은 달 (2011–2012) OST Part 1 · Spotify' }]
     },
     drama5: {
       zh: [{ id: '5413443', song: '오나라 I（呼唤）— 김지현', note: '《大长今》OST 主题曲 · 网易云音乐（单曲）' },
             { id: '5413431', song: '하망연(何茫然) — Alessandro Safina', note: '《大长今》OST 原声配乐 · 网易云音乐（单曲）' }],
-      en: [{ id: 'NhHftA5JeAc', song: '오나라 I (Onara) — 김지현', note: 'Jewel in the Palace (2003) OST theme song · YouTube' },
-            { id: 'YrAUxK2SISU', song: 'Hamangyeon (何茫然) — Alessandro Safina', note: 'Jewel in the Palace (2003) OST score · YouTube' }],
-      ja: [{ id: 'NhHftA5JeAc', song: '오나라 I (Onara) — 김지현', note: '宮廷女官チャングムの誓い（2003）OST テーマソング · YouTube' },
-            { id: 'YrAUxK2SISU', song: 'Hamangyeon (何茫然) — Alessandro Safina', note: '宮廷女官チャングムの誓い（2003）OST スコア · YouTube' }],
-      ko: [{ id: 'NhHftA5JeAc', song: '오나라 I (Onara) — 김지현', note: '대장금 (2003) OST 테마송 · YouTube' },
-            { id: 'YrAUxK2SISU', song: 'Hamangyeon (何茫然) — Alessandro Safina', note: '대장금 (2003) OST 스코어 · YouTube' }]
+      en: [{ id: '1ApELK6QJE8mm4m0XEXa5T', song: '오나라 I (Onara) — 김지현', note: 'Jewel in the Palace (2003) OST theme song · Spotify' },
+            { id: '2atA68wX4Yi1UtbzMKxQNN', song: 'Hamangyeon (何茫然) — Alessandro Safina', note: 'Jewel in the Palace (2003) OST score · Spotify' }],
+      ja: [{ id: '1ApELK6QJE8mm4m0XEXa5T', song: '오나라 I (Onara) — 김지현', note: '宮廷女官チャングムの誓い（2003）OST テーマソング · Spotify' },
+            { id: '2atA68wX4Yi1UtbzMKxQNN', song: 'Hamangyeon (何茫然) — Alessandro Safina', note: '宮廷女官チャングムの誓い（2003）OST スコア · Spotify' }],
+      ko: [{ id: '1ApELK6QJE8mm4m0XEXa5T', song: '오나라 I (Onara) — 김지현', note: '대장금 (2003) OST 테마송 · Spotify' },
+            { id: '2atA68wX4Yi1UtbzMKxQNN', song: 'Hamangyeon (何茫然) — Alessandro Safina', note: '대장금 (2003) OST 스코어 · Spotify' }]
     }
   };
   const bgmSlugs = Object.keys(BGM_PICKS);
@@ -3725,6 +3740,26 @@ function verify(state) {
           errors.push('report/tara: 缺与 minty 专题页的互链');
       }
       if (!state.sitemap.includes('/report/tara/')) errors.push('sitemap 缺 report/tara/ 条目');
+      /* 2026-12-08 站长：脸红的思春期成员变动做成中文专题页 report/bolbbalgan4/，
+         引用 DenQ 的 YouTube 解说视频作来源；口径中立，只列可核实时间线，
+         区分当事人说法与网友猜测，不替当事人下结论。 */
+      {
+        const rep = state.reportBol4 || '';
+        if (!rep) errors.push('report/bolbbalgan4/index.html 缺失或为空');
+        else {
+          for (const token of ['脸红的思春期', '禹智润', '安智煐', '2019-04-02', '不替当事人下结论', '来源',
+                               's1dTRTi3qsI', 'report-hero', 'class="fact-table"'])
+            if (!rep.includes(token)) errors.push('report/bolbbalgan4: 缺关键内容 "' + token + '"');
+          if (/收入分配不均属实|人气差异属实|闹翻属实/.test(rep))
+            errors.push('report/bolbbalgan4: 不得把网友猜测写成结论');
+          if (!rep.includes('href="../minty/"') || !rep.includes('href="../tara/"'))
+            errors.push('report/bolbbalgan4: 缺与 minty/tara 专题页的互链');
+          if (!rep.includes('../../index.html#picks-kpop'))
+            errors.push('report/bolbbalgan4: 缺回到 K-pop 卡片的链接');
+          if (!state.sitemap.includes('/report/bolbbalgan4/'))
+            errors.push('sitemap 缺 report/bolbbalgan4/ 条目');
+        }
+      }
       /* 2026-12-05 死链：外文页专题入口必须回指中文专题页，不能留在 /en|ja|ko/report/ 下。 */
       for (const lang of LANGS) {
         const page = state.pages[lang] || '';
@@ -4106,7 +4141,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v2'",
+      "const CACHE = 'why-i-like-korea-v3'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -4488,6 +4523,7 @@ const state = {
   sw: fs.existsSync(path.join(ROOT, 'sw.js')) ? fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8') : '',
   swRegister: fs.existsSync(path.join(ROOT, 'assets/sw-register.js')) ? fs.readFileSync(path.join(ROOT, 'assets/sw-register.js'), 'utf8') : '',
   reportTara: fs.existsSync(path.join(ROOT, 'report/tara/index.html')) ? fs.readFileSync(path.join(ROOT, 'report/tara/index.html'), 'utf8') : '',
+  reportBol4: fs.existsSync(path.join(ROOT, 'report/bolbbalgan4/index.html')) ? fs.readFileSync(path.join(ROOT, 'report/bolbbalgan4/index.html'), 'utf8') : '',
   sitemap: fs.existsSync(path.join(ROOT, 'sitemap.xml')) ? fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8') : '',
   robots: fs.existsSync(path.join(ROOT, 'robots.txt')) ? fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8') : '',
   readme: fs.existsSync(path.join(ROOT, 'README.md')) ? fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8') : '',
@@ -4510,6 +4546,13 @@ console.log('VERIFY OK  ·  ' + Object.keys(extractNodes(state.source)).length +
 
 /* ---------- injected-fault self-test ---------- */
 const clone = (s) => JSON.parse(JSON.stringify(s));
+
+/* Fault injection helper: replace the href of one BGM row located by its data-i18n key.
+   Avoids hardcoding video ids that go stale when links are refreshed. */
+function replBgmLink(code, key, newUrl) {
+  const re = new RegExp('(<p class="pick-bgm" data-i18n="picks\\.' + key.replace(/\./g, '\\.') + '">[\\s\\S]*?href=")[^"]+(")');
+  return code.replace(re, (m, a, b) => a + newUrl + b);
+}
 const faults = [
   { name: 'missing translation key', mutate: s => { delete s.dict.ja.html['r3.title']; } },
   { name: 'Chinese leftover in translated page', mutate: s => {
@@ -5539,7 +5582,7 @@ const faults = [
     s.source = s.source.replace('https://music.163.com/song?id=2043178599', 'https://youtu.be/ExdYYs1yHGg');
   } },
   { name: 'foreign BGM line leaked a mainland channel', mutate: s => {
-    s.pages.en = s.pages.en.replace('https://youtu.be/ExdYYs1yHGg', 'https://music.163.com/song?id=2043178599');
+    s.pages.en = replBgmLink(s.pages.en, 'drama4.bgm', 'https://music.163.com/song?id=2043178599');
   } },
   { name: 'BGM song swapped for another track of the same drama', mutate: s => {
     s.source = s.source.replace('https://music.163.com/song?id=28228208', 'https://music.163.com/song?id=28190474');
@@ -5554,7 +5597,7 @@ const faults = [
     s.source = s.source.replace(/<p class="pick-bgm" data-i18n="picks\.drama4\.bgm2">[\s\S]*?<\/p>/, '');
   } },
   { name: 'second BGM row leaked a mainland channel into the Japanese page', mutate: s => {
-    s.pages.ja = s.pages.ja.replace('https://youtu.be/d-jxqm9JePk', 'https://music.163.com/song?id=27906297');
+    s.pages.ja = replBgmLink(s.pages.ja, 'drama4.bgm2', 'https://music.163.com/song?id=27906297');
   } },
   /* 2026-11-28 站长新增 한그루브《빈 수레》音乐卡：本曲网易云只有单曲页，无 MV */
   { name: 'HanGroove card pointed the Chinese page at a YouTube link', mutate: s => {
@@ -5570,8 +5613,8 @@ const faults = [
   { name: 'Mr. Queen first BGM row swapped to another track of the same drama', mutate: s => {
     s.source = s.source.replace('https://music.163.com/song?id=1501717991', 'https://music.163.com/song?id=1818581719');
   } },
-  { name: 'Mr. Queen foreign BGM row pointed at the 22-track compilation video', mutate: s => {
-    s.pages.en = s.pages.en.replace('https://youtu.be/8FS2pOOixSo', 'https://youtu.be/bho7F4Vm8Qg');
+  { name: 'Mr. Queen foreign BGM row pointed at the wrong track', mutate: s => {
+    s.pages.en = replBgmLink(s.pages.en, 'drama7.bgm', 'https://open.spotify.com/track/4IC79FirmwMzklSiYTzowY');
   } },
   /* 2026-12-01 站长最终口径：下拉必须 hover 展开 + 延迟关闭；以下故障注入验证断言会判红 */
   { name: 'nav dropdown hover auto-open removed', mutate: s => {
@@ -6062,6 +6105,10 @@ const faults = [
     s.dict.ja.html['picks.universe.reviewDone'] = 'Close';
     s.pages.ja = s.pages.ja.replace('data-i18n="picks.universe.reviewDone">閉じる', 'data-i18n="picks.universe.reviewDone">Close');
   } },
+  { name: 'bol4 report page removed', mutate: s => { s.reportBol4 = ''; } },
+  { name: 'bol4 report YouTube source dropped', mutate: s => { s.reportBol4 = s.reportBol4.split('s1dTRTi3qsI').join('REMOVED'); } },
+  { name: 'bol4 report guess turned into verdict', mutate: s => { s.reportBol4 = s.reportBol4.replace('不替当事人下结论', '收入分配不均属实'); } },
+  { name: 'bol4 report missing from sitemap', mutate: s => { s.sitemap = s.sitemap.replace(/<loc>[^<]*report\/bolbbalgan4\/<\/loc>\s*<lastmod>[^<]*<\/lastmod>\s*<changefreq>[^<]*<\/changefreq>\s*<priority>[^<]*<\/priority>\s*<\/url>/, ''); } },
   { name: 'tara report page removed', mutate: s => { s.reportTara = ''; } },
   { name: 'tara report claims bullying proven', mutate: s => {
     s.reportTara = s.reportTara.replace('不对当事人是非作判断', '霸凌属实');
@@ -6576,7 +6623,7 @@ const faults = [
     s.source = s.source.replace('https://youtu.be/Xs4nzxrSVgA', 'https://youtu.be/VLhBeXzLmM8');
   } },
   { name: 'GTA / AI card image shrink removed', mutate: s => {
-    s.css = s.css.replace('.gta-army-card .pick-image-poster,\n.ai-video-card .pick-image-poster { width: min(360px, 100%); }', '');
+    s.css = s.css.replace(/\.gta-army-card\s+\.pick-image-poster,\s*\.ai-video-card\s+\.pick-image-poster\s*\{[^}]*width:\s*min\(360px,\s*100%\)/, '');
   } },
   { name: 'AI video card moved back into mobile games area', mutate: s => {
     const move = (html) => {

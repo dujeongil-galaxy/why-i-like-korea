@@ -71,6 +71,7 @@ en/index.html                 英語の静的ページ（スクリプト生成�
 ja/index.html                 日本語の静的ページ（スクリプト生成、手動編集禁止）
 ko/index.html                 韓国語の静的ページ（スクリプト生成、手動編集禁止）
 report/minty/index.html       中国語の特集記事：Minty／『You Do』／年齢騒動（独立した単一ページ、当面は未翻訳）
+report/bolbbalgan4/index.html     中国語の特集記事：Bolbbalgan4／2019 年のメンバー変更（独立した単一ページ、当面は未翻訳、YouTube 出典を引用）
 .githooks/pre-commit          コミット時の身分チェック：旧アカウントのメール dujeongil@users.noreply.github.com をブロック
 HASH-MAP.md                   2026-11-26 の履歴書き換えにおける旧→新コミットの対応表
 README-细则.md               コンテンツの境界と推奨ルールの全文アーカイブ（README には要約のみ）

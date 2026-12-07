@@ -71,6 +71,7 @@ en/index.html                  영어 정적 페이지(스크립트 생성, 수�
 ja/index.html                  일본어 정적 페이지(스크립트 생성, 수동 수정 금지)
 ko/index.html                  한국어 정적 페이지(스크립트 생성, 수동 수정 금지)
 report/minty/index.html        중국어 특집 보도: Minty／'You Do'／나이 논란(독립 단일 페이지, 현재 미번역)
+report/bolbbalgan4/index.html     중국어 특집 보도: Bolbbalgan4／2019년 멤버 변동(독립 단일 페이지, 현재 미번역, YouTube 출처 인용)
 .githooks/pre-commit           커밋 신원 검사: 이전 계정 이메일 dujeongil@users.noreply.github.com 차단
 HASH-MAP.md                    2026-11-26 기록 재작성의 이전→새 커밋 대조
 README-细则.md                콘텐츠 경계와 추천 규칙 전문 보관(README에는 요약만)

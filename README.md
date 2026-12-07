@@ -71,6 +71,7 @@ en/index.html                 英文静态页（脚本生成，勿手改）
 ja/index.html                 日文静态页（脚本生成，勿手改）
 ko/index.html                 韩文静态页（脚本生成，勿手改）
 report/minty/index.html       中文专题报道：Minty／《You Do》／年龄风波（独立单页，暂不翻译）
+report/bolbbalgan4/index.html    中文专题报道：脸红的思春期／2019 年成员变动（独立单页，暂不翻译，引用 YouTube 来源）
 .githooks/pre-commit          提交身份检查：拦截旧号邮箱 dujeongil@users.noreply.github.com
 HASH-MAP.md                   2026-11-26 历史重写的旧→新提交对照
 README-细则.md               内容边界与推荐规则全文归档（README 只留摘要）
