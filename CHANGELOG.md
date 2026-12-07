@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 2026-12-08 · 脸红的思春期中文专题页（YouTube 来源）+ 看韩剧 BGM 全面换 Spotify + K-pop 新卡
+## 2026-12-08 · b5c55de · 脸红的思春期中文专题页（YouTube 来源）+ 看韩剧 BGM 全面换 Spotify + K-pop 新卡
 
 - 站长给 DenQ来了的 YouTube 解说视频 `s1dTRTi3qsI`（《曾经的好友，如今的误会..脸红的思春期 为什么只剩一个人了？》，2024-10-04），要求开专题页、暂时只做中文版，但中文版仍引用 YouTube 来源。新建 `report/bolbbalgan4/index.html`：复用 tara/minty 的专题页样式骨架，中立口径写 2019 年成员变动（只列可核实时间线、区分当事人说法与网友猜测、不替当事人下结论）；封面用该视频缩略图 `assets/report-bolbbalgan4-thumb.jpg`，header「专题视频」按钮与时间线来源均指向这个 YouTube 视频，并明确标注它是二手解说、事实以官方声明为准。页面与 minty/tara 互链、回指 K-pop 卡片。
 - sitemap 加 `report/bolbbalgan4/` 条目；`verify-i18n.mjs` 的专题页 URL 计数 2→3、加 sitemap loc 断言、`state.reportBol4` 加载与内容断言（关键人物/日期/中立口径/YouTube id/互链齐全，猜测不得写成结论），新增 4 条故障注入（删页 / 删 YouTube 来源 / 猜测写成结论 / sitemap 删条目）。四语 README 文件结构同步加行。
