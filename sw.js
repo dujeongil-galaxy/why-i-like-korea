@@ -3,8 +3,10 @@
      Previously stale-while-revalidate served the OLD app.js on first refresh, so shipped fixes appeared "not applied".
      Falls back to cache only when offline.
    Images: cache-first -> no repeated downloads on scroll or refresh.
-   Bump CACHE when deployed assets change. */
-const CACHE = 'why-i-like-korea-v6';
+   Bump CACHE when deployed assets change.
+   2026-12-09: v7 — all images re-encoded (long edge <=900, JPEG q82 / WebP q66);
+   filenames unchanged, so the cache version MUST bump or returning visitors keep the old large files. */
+const CACHE = 'why-i-like-korea-v7';
 const PRECACHE = [
   './', './en/', './ja/', './ko/',
   './assets/styles.css', './assets/app.js', './assets/i18n.js', './assets/pinyin.js',

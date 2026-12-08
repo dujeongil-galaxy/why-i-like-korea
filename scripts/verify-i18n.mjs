@@ -1401,6 +1401,22 @@ function verify(state) {
       const lAt = page.indexOf('data-i18n="picks.learn.intro"');
       if (cAt < 0 || !(aAt >= 0 && cAt > aAt && lAt > cAt))
         errors.push(lang + ': gtaarmy card position drifted');
+
+      /* 站长 2026-12-08：三一节（삼일절 / 1919 三一独立运动）写进备注，
+         并加第二个按钮指向 SNL Korea 的 GTA 국군；仍不锁单个视频。 */
+      const note = nodes['picks.gtaarmy.note'] || '';
+      const NOTE_TOKEN = {
+        zh: ['三一节', '삼일절', '1919', '独立宣言书', '临时政府', '1949', '2026'],
+        en: ['Samiljeol', '1919', 'Declaration of Independence', 'Provisional Government', '1949', '2026'],
+        ja: ['三一節', '1919', '独立宣言書', '臨時政府', '1949', '2026'],
+        ko: ['삼일절', '1919', '독립선언서', '임시정부', '1949', '2026']
+      };
+      for (const token of NOTE_TOKEN[lang])
+        if (!note.includes(token)) errors.push(lang + ': gtaarmy note lost Samiljeol token "' + token + '"');
+      const secondary = (act.match(/class="pick-link pick-link-secondary"/g) || []).length;
+      if (secondary !== 1) errors.push(lang + ': gtaarmy must have exactly one secondary button (SNL Korea)');
+      if (!/SNL Korea/.test(act)) errors.push(lang + ': gtaarmy secondary button lost "SNL Korea" label');
+      if (!act.includes(GTA_URL)) errors.push(lang + ': gtaarmy secondary button must use the same YouTube search URL');
     }
   }
 
@@ -2599,14 +2615,16 @@ function verify(state) {
 
   const sitemap = state.sitemap || '';
   /* 中文专题页只做中文不翻译：2026-11-25 report/minty/，
-     2026-12-02 report/tara/（按站长要求把 T-ara 弹窗改成专题页）。 */
+     2026-12-02 report/tara/（按站长要求把 T-ara 弹窗改成专题页），
+     2026-12-08 report/bolbbalgan4/，2026-12-08 report/stellar/。 */
   const sitemapUrlCount = (sitemap.match(/<url>/g) || []).length;
-  if (sitemapUrlCount !== SEO_SITEMAP_URLS.length + 3) {
-    errors.push('sitemap: must contain ' + (SEO_SITEMAP_URLS.length + 3) + ' <url> entries (4 languages + 3 report pages)');
+  if (sitemapUrlCount !== SEO_SITEMAP_URLS.length + 4) {
+    errors.push('sitemap: must contain ' + (SEO_SITEMAP_URLS.length + 4) + ' <url> entries (4 languages + 4 report pages)');
   }
   if (!sitemap.includes('<loc>' + SITE + 'report/minty/</loc>')) errors.push('sitemap: missing report page loc -> ' + SITE + 'report/minty/');
   if (!sitemap.includes('<loc>' + SITE + 'report/tara/</loc>')) errors.push('sitemap: missing report page loc -> ' + SITE + 'report/tara/');
   if (!sitemap.includes('<loc>' + SITE + 'report/bolbbalgan4/</loc>')) errors.push('sitemap: missing report page loc -> ' + SITE + 'report/bolbbalgan4/');
+  if (!sitemap.includes('<loc>' + SITE + 'report/stellar/</loc>')) errors.push('sitemap: missing report page loc -> ' + SITE + 'report/stellar/');
   for (const url of SEO_SITEMAP_URLS) {
     if (!sitemap.includes('<loc>' + url + '</loc>')) errors.push('sitemap: missing loc -> ' + url);
   }
@@ -2622,7 +2640,7 @@ function verify(state) {
   const OLD_SLUG = 'a-reason-for-korea';
   const slugSites = {
     source: [state.source, state.readme, sitemap, robots],
-    reports: [state.reportTara, state.reportBol4, fs.existsSync(path.join(ROOT, 'report/minty/index.html'))
+    reports: [state.reportTara, state.reportBol4, state.reportStellar, fs.existsSync(path.join(ROOT, 'report/minty/index.html'))
       ? fs.readFileSync(path.join(ROOT, 'report/minty/index.html'), 'utf8') : ''],
     generated: LANGS.map(l => state.pages[l] || '').concat([state.source])
   };
@@ -2948,6 +2966,11 @@ function verify(state) {
     errors.push('img: decoding=async missing on some images (' + asyncDecTotal + '/' + imgTotal + ')');
   if (state.webpImageCount < imgTotal)
     errors.push('assets: WebP files missing (' + state.webpImageCount + '/' + imgTotal + ')');
+  /* 2026-12-09 站长：大陆直连图片几乎不加载，整站图片重编码压缩（长边<=900 / JPG q82 / WebP q66）。
+     总量上限锁死，回潮到未压缩的 10MB+ 要判红（压缩后约 7.2MB，留余量设 9MB）。 */
+  if (state.imageTotalBytes > 9 * 1024 * 1024)
+    errors.push('assets: images too large (' + Math.round(state.imageTotalBytes / 1048576 * 100) / 100 +
+                'MB > 9MB) — mainland China direct connection will not load them; re-encode long-edge<=900');
   for (const lang of ['en', 'ja', 'ko']) {
     const page = state.pages[lang] || '';
     const pImg = (page.match(/<img\b/g) || []).length;
@@ -3769,6 +3792,76 @@ function verify(state) {
             errors.push('sitemap 缺 report/bolbbalgan4/ 条目');
         }
       }
+      /* 2026-12-08 站长：Stellar《공부하세요》专题页，讲清争议不在《学习吧》本身，
+         而在 2014 年《Marionette》后的路线；成员说法与公司反驳并列，不下结论。 */
+      {
+        const rep = state.reportStellar || '';
+        if (!rep) errors.push('report/stellar/index.html 缺失或为空');
+        else {
+          for (const token of ['Stellar', '스텔라', '공부하세요', '学习吧', 'Marionette',
+                               '19 禁', '佳英', '崔炳民', '不替任何一方定性', 'report-hero',
+                               'class="fact-table"', 'id="listen"'])
+            if (!rep.includes(token)) errors.push('report/stellar: 缺关键内容 "' + token + '"');
+          if (/공부하세요[^。]{0,40}引发争议/.test(rep))
+            errors.push('report/stellar: 不得把争议归因于《学习吧》本身');
+          if (!rep.includes('https://y.qq.com/n/m/detail/mv/index.html?vid=q0012sypyu1'))
+            errors.push('report/stellar: 缺 QQ 音乐 MV 按钮');
+          if (!rep.includes('href="../bolbbalgan4/"') || !rep.includes('href="../minty/"') || !rep.includes('href="../tara/"'))
+            errors.push('report/stellar: 缺与其他专题页的互链');
+          if (!rep.includes('../../index.html#picks-kpop')) errors.push('report/stellar: 缺回到 K-pop 卡片的链接');
+          if (!state.sitemap.includes('/report/stellar/')) errors.push('sitemap 缺 report/stellar/ 条目');
+        }
+      }
+      /* 四语 Stellar 卡都要挂中文专题页入口；外文页必须回指根目录，否则 404。 */
+      {
+        if (!state.source.includes('href="report/stellar/"')) errors.push('zh: Stellar 卡缺专题页入口');
+        for (const lang of LANGS) {
+          const page = state.pages[lang] || '';
+          if (page.includes('href="report/stellar/"'))
+            errors.push(lang + ': 专题入口相对路径未回指根目录（外文页会 404）');
+          if (!page.includes('href="../report/stellar/"'))
+            errors.push(lang + ': Stellar 卡缺专题页入口或前缀不对');
+        }
+      }
+      /* 2026-12-09 站长：「差点找不到的旧报」= report/bolbbalgan4/ 专题页原来没在主站挂入口。
+         四语 BOL4《给你宇宙》卡都要挂中文专题入口；外文页须回指根目录，否则 404。 */
+      {
+        if (!state.source.includes('href="report/bolbbalgan4/"'))
+          errors.push('zh: BOL4 卡缺 report/bolbbalgan4/ 专题入口（旧报 Again 找不到）');
+        for (const lang of LANGS) {
+          const page = state.pages[lang] || '';
+          if (page.includes('href="report/bolbbalgan4/"'))
+            errors.push(lang + ': BOL4 专题入口相对路径未回指根目录（外文页会 404）');
+          if (!page.includes('href="../report/bolbbalgan4/"'))
+            errors.push(lang + ': BOL4 卡缺 report/bolbbalgan4/ 专题入口');
+        }
+      }
+      /* 2026-12-08 站长截图：Hari《귀요미송》中文按钮原写「看 MV」却链到 song 页；
+         网易云该曲详情无 mv 字段（只有音源页）。按钮必须写「听歌」；
+         三语 YouTube 是官方音源视频，不能写 official MV / 公式 MV / 뮤직비디오。 */
+      {
+        const actionsOf = (html) => {
+          const m = (html || '').match(/data-i18n="picks\.harigwiyomi\.actions">([\s\S]*?)<\/div>/);
+          return m ? m[1] : '';
+        };
+        const zhActions = actionsOf(state.source);
+        if (!zhActions.includes('https://music.163.com/song?id=26418242'))
+          errors.push('zh: harigwiyomi 主按钮应链到网易云 song 页');
+        if (!zhActions.includes('在网易云听歌（大陆通道）') || zhActions.includes('看 MV'))
+          errors.push('zh: harigwiyomi 按钮必须写「听歌」，不得写「看 MV」');
+        const expected = {
+          en: 'Watch the official audio video on YouTube',
+          ja: 'YouTube で公式音源動画を視聴',
+          ko: 'YouTube에서 공식 음원 영상 보기'
+        };
+        for (const lang of LANGS) {
+          const actions = actionsOf(state.pages[lang]);
+          if (!actions.includes(expected[lang]))
+            errors.push(lang + ': harigwiyomi 按钮文案应为官方音源视频');
+          if (/official MV|公式 MV|뮤직비디오/.test(actions))
+            errors.push(lang + ': harigwiyomi 按钮不得写 MV');
+        }
+      }
       /* 2026-12-05 死链：外文页专题入口必须回指中文专题页，不能留在 /en|ja|ko/report/ 下。 */
       for (const lang of LANGS) {
         const page = state.pages[lang] || '';
@@ -4150,7 +4243,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v6'",
+      "const CACHE = 'why-i-like-korea-v7'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -4523,6 +4616,36 @@ function verify(state) {
     }
     if (!state.kpopImages[slug]) errors.push('kpop: parkhyemyeok 缩略图不在 assets/');
   }
+  /* 站长 2026-12-08：禁止自闭合 <a/> 与错误闭合 <//a>。
+     浏览器不认 <a/> 自闭合，会把后续兄弟节点吞进嵌套锚点，页面上表现为
+     「按钮下方多出两个空框」（朴慧京卡事故）。四语页与 i18n html 文案全覆盖。 */
+  {
+    const pages = [['zh', state.source]].concat(LANGS.map(l => [l, state.pages[l] || '']));
+    for (const [name, html] of pages) {
+      if (/<a\b[^>]*\/>/.test(html)) errors.push(name + ': 存在自闭合 <a/>，浏览器会生成嵌套空锚点');
+      if (html.includes('<//a>')) errors.push(name + ': 存在错误闭合 <//a>');
+      const nodes = extractNodes(html);
+      for (const key of Object.keys(nodes)) {
+        if (!key.endsWith('.actions')) continue;
+        const val = nodes[key] || '';
+        const opens = (val.match(/<a\b/g) || []).length;
+        const closes = (val.match(/<\/a>/g) || []).length;
+        if (opens !== closes)
+          errors.push(name + ': ' + key + ' 锚点开合不匹配(' + opens + '/' + closes + ')');
+      }
+    }
+    for (const lang of LANGS) {
+      const htmlMap = (state.dict[lang] && state.dict[lang].html) || {};
+      for (const key of Object.keys(htmlMap)) {
+        if (!key.endsWith('.actions')) continue;
+        const val = htmlMap[key] || '';
+        const opens = (val.match(/<a\b/g) || []).length;
+        const closes = (val.match(/<\/a>/g) || []).length;
+        if (opens !== closes)
+          errors.push('i18n ' + lang + ': ' + key + ' 锚点开合不匹配(' + opens + '/' + closes + ')');
+      }
+    }
+  }
   /* 站长 2026-12-08：IU 合并卡（iublueming）——主卡 + 三个独立附加按钮，
      照脸红的思春期（universe）样式；四首合一，不得再拆成多张卡。 */
   {
@@ -4575,6 +4698,9 @@ const state = {
   appJs: fs.readFileSync(path.join(ROOT, 'assets/app.js'), 'utf8'),
   assetExists: fs.existsSync(path.join(ROOT, 'assets/clipping-hkcd.jpg')),
   webpImageCount: fs.readdirSync(path.join(ROOT, 'assets')).filter(f => f.endsWith('.webp')).length,
+  imageTotalBytes: fs.readdirSync(path.join(ROOT, 'assets'))
+    .filter(f => /\.(?:jpg|jpeg|png|webp|gif)$/i.test(f))
+    .reduce((n, f) => n + fs.statSync(path.join(ROOT, 'assets', f)).size, 0),
   picksImageExists: fs.existsSync(path.join(ROOT, 'assets/oh-my-gran-poster.jpg')),
   musicImageExists: fs.existsSync(path.join(ROOT, MUSIC_IMAGE)),
   nflyingImageExists: fs.existsSync(path.join(ROOT, 'assets/mv-nflying-rooftop.jpg')) &&
@@ -4605,6 +4731,7 @@ const state = {
   swRegister: fs.existsSync(path.join(ROOT, 'assets/sw-register.js')) ? fs.readFileSync(path.join(ROOT, 'assets/sw-register.js'), 'utf8') : '',
   reportTara: fs.existsSync(path.join(ROOT, 'report/tara/index.html')) ? fs.readFileSync(path.join(ROOT, 'report/tara/index.html'), 'utf8') : '',
   reportBol4: fs.existsSync(path.join(ROOT, 'report/bolbbalgan4/index.html')) ? fs.readFileSync(path.join(ROOT, 'report/bolbbalgan4/index.html'), 'utf8') : '',
+  reportStellar: fs.existsSync(path.join(ROOT, 'report/stellar/index.html')) ? fs.readFileSync(path.join(ROOT, 'report/stellar/index.html'), 'utf8') : '',
   sitemap: fs.existsSync(path.join(ROOT, 'sitemap.xml')) ? fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8') : '',
   robots: fs.existsSync(path.join(ROOT, 'robots.txt')) ? fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8') : '',
   readme: fs.existsSync(path.join(ROOT, 'README.md')) ? fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8') : '',
@@ -4640,6 +4767,13 @@ const faults = [
   { name: 'parkhye main MV link dropped', mutate: s => { s.source = s.source.replace('music.163.com/mv?id=22613552', 'music.163.com/mv?id=00000000'); } },
   { name: 'parkhye extra song link dropped', mutate: s => { s.source = s.source.replace('music.163.com/song?id=26300126', 'music.163.com/song?id=00000000'); } },
   { name: 'parkhye extra YouTube id swapped', mutate: s => { s.pages.en = s.pages.en.replace('c7KXtINADRo', 'AAAAAAAAAAA'); } },
+  { name: 'parkhye self-closing anchor regression', mutate: s => {
+    s.source = s.source.replace('rel="noopener noreferrer">레몬트리（Lemon Tree）· 网易云（同一歌手另一曲，2013）</a>',
+                                'rel="noopener noreferrer"/>레몬트리（Lemon Tree）· 网易云（同一歌手另一曲，2013）<//a>');
+  } },
+  { name: 'i18n actions anchor left unclosed', mutate: s => {
+    s.dict.en.html['picks.parkhyemyeok.actions'] = s.dict.en.html['picks.parkhyemyeok.actions'].replace('</a>', '');
+  } },
   { name: 'missing translation key', mutate: s => { delete s.dict.ja.html['r3.title']; } },
   { name: 'Chinese leftover in translated page', mutate: s => {
     s.pages.en = s.pages.en.replace('Four reasons, one line I will not cross', '四个理由，一条底线');
@@ -5234,6 +5368,15 @@ const faults = [
   } },
   { name: 'gtaarmy thumbnail marked missing', mutate: s => {
     s.gtaArmyImage = false;
+  } },
+  { name: 'gtaarmy Samiljeol note stripped', mutate: s => {
+    s.source = s.source.replace(/补充背景：SNL Games 有一期[\s\S]*?这里的「국군」就是韩语「国军／军队」。/, '国内平台未见官方上架。');
+  } },
+  { name: 'gtaarmy SNL Korea secondary button removed', mutate: s => {
+    s.source = s.source.replace(/<a class="pick-link pick-link-secondary"[^>]*>SNL Korea — GTA 국군（GTA 国军）<\/a>/, '');
+  } },
+  { name: 'gtaarmy English note lost Samiljeol', mutate: s => {
+    s.dict.en.html['picks.gtaarmy.note'] = s.dict.en.html['picks.gtaarmy.note'].split('Samiljeol').join('this holiday');
   } },
   { name: 'accelerators anchor removed from Chinese source', mutate: s => {
     s.source = s.source.replace('id="picks-accelerators"', '');
@@ -6197,6 +6340,28 @@ const faults = [
   { name: 'bol4 report song buttons removed', mutate: s => {
     s.reportBol4 = s.reportBol4.replace(/<div class="pick-actions">[\s\S]*?<\/div>/, '');
   } },
+  { name: 'stellar report page removed', mutate: s => { s.reportStellar = ''; } },
+  { name: 'stellar report blames Study song for controversy', mutate: s => {
+    s.reportStellar = s.reportStellar.replace('争议不是这首歌引起的', '공부하세요引发争议');
+  } },
+  { name: 'stellar report CEO rebuttal dropped', mutate: s => {
+    s.reportStellar = s.reportStellar.split('崔炳民').join('REMOVED');
+  } },
+  { name: 'stellar report link removed from cards', mutate: s => {
+    s.source = s.source.replace('href="report/stellar/"', 'href="#"');
+    for (const l of LANGS) s.pages[l] = s.pages[l].replace('href="../report/stellar/"', 'href="#"');
+  } },
+  { name: 'stellar report missing from sitemap', mutate: s => {
+    s.sitemap = s.sitemap.replace(/<loc>[^<]*report\/stellar\/<\/loc>/, '');
+  } },
+  { name: 'harigwiyomi zh button says MV again', mutate: s => {
+    s.source = s.source.replace(/(data-i18n="picks\.harigwiyomi\.actions">)([\s\S]*?)在网易云听歌（大陆通道）/,
+      (m, a, b) => a + b + '在网易云看 MV（大陆通道）');
+  } },
+  { name: 'harigwiyomi en button says MV again', mutate: s => {
+    s.dict.en.html['picks.harigwiyomi.actions'] = s.dict.en.html['picks.harigwiyomi.actions'].replace('official audio video', 'official MV');
+    s.pages.en = s.pages.en.replace('Watch the official audio video on YouTube', 'Watch the official MV on YouTube');
+  } },
   { name: 'bol4 report missing from sitemap', mutate: s => { s.sitemap = s.sitemap.replace(/<loc>[^<]*report\/bolbbalgan4\/<\/loc>\s*<lastmod>[^<]*<\/lastmod>\s*<changefreq>[^<]*<\/changefreq>\s*<priority>[^<]*<\/priority>\s*<\/url>/, ''); } },
   { name: 'tara report page removed', mutate: s => { s.reportTara = ''; } },
   { name: 'tara report claims bullying proven', mutate: s => {
@@ -6412,6 +6577,17 @@ const faults = [
     s.source = s.source.replace(' decoding="async"', '');
   } },
   { name: 'WebP asset files removed', mutate: s => { s.webpImageCount = 0; } },
+  /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
+  { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
+  { name: 'SW cache bumped back to v6 (stale images)', mutate: s => {
+    s.sw = s.sw.replace('why-i-like-korea-v7', 'why-i-like-korea-v6');
+  } },
+  { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
+    s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
+  } },
+  { name: 'BOL4 report entry removed from English card', mutate: s => {
+    s.pages.en = s.pages.en.replace('href="../report/bolbbalgan4/"', 'href="#"');
+  } },
   /* 2026-12-04 FIESTAR 15+ 年龄门槛的故障注入 */
   { name: 'fiestar 15+ badge removed from Chinese source', mutate: s => {
     s.source = s.source.replace('<span class="age-badge">15+</span>', '');
