@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-08 · d427ae7 · 新增朴慧京《나 매력없니..》卡（双按钮：网易云 MV + 附加 Lemon Tree）
+
+- 用户给了网易云 MV 22613552（朴慧京《나 매력없니..》，2009-03-24，feat. 상추）与附加推荐 song 26300126（同一歌手《레몬트리 / Lemon Tree》，2013-05-14，专辑《Happiness Rewind》），要求「YouTube 你去找」。
+- YouTube 服务端搜索 + oembed 验证：主推 `oSN3DJBs2h4`（박혜경 - 나 매력 없니.. (feat. 상추) [Official Video]，频道 워너뮤직코리아 / Warner Music Korea）；附加 `c7KXtINADRo`（박혜경 - Lemon Tree (Official Video)，同频道）。两首均为官方频道视频。
+- 新增 K-pop 卡 `parkhyemyeok`，按发行时间降序插在 narshapiripapa（2010）与 nobody（2008）之间（2009）；四语同步：中文页双按钮均网易云（主 MV + 附加曲），其他三语双按钮均 YouTube（主 + 附加），note 四语写明「附加曲与主曲不是同一首歌」。缩略图 `assets/mv-parkhye-myeok.jpg/.webp`（YouTube 官方 MV 缩略图，署名华纳官方频道）。
+- 校验：`scripts/verify-i18n.mjs` 加 `parkhyemyeok` 到 KPOP_SLUGS / KPOP_IMAGE / KPOP_ZH_LINK / KPOP_YT_ID / MUSIC_DATE / MUSIC_DATE_TEXT / SORT_RULES.music.order+year，新增专用断言锁死双按钮四链接（中文禁 YouTube、外文禁大陆链接、secondary 样式、note 提附加曲名、图片署名华纳）+ 3 条故障注入。SW 缓存 v3→v4（页面与图片变更需强制刷新）。
+- 校验全绿：`VERIFY OK 915 nodes / 123 attrs`、friend-cards OK、README 四语一致性 PASS；故障注入实测（改坏附加曲链接 → `VERIFY FAILED: zh: parkhyemyeok 附加曲链接缺失`，恢复 → 全绿）。
+
 ## 2026-12-08 · 2bc2d24 · 修正四语 README 的 2 月闰年表述（平年 28 / 闰年 29）
 
 - 站长重申长期规则「2 月份要计算年份，不是每一年的 2 月都有 28 号」。全面排查确认：年龄弹窗代码逻辑、线上 `app.js`、四语 i18n 提示文案、校验脚本断言本就正确（Edge CDP 实测 2024-02=29 天、2025-02=28 天、2000 闰 / 1900 平，日下拉按年/月重建）；唯一错的是四语 README 写死「2 月不再出现 29/30/31」，把闰年的 29 号也排除了，与规则冲突。
