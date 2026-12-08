@@ -220,6 +220,9 @@ body.report-page { background: var(--bg); }
 .report-endlinks a:hover { color: var(--accent); border-color: var(--accent); }
 .report-endlinks a.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
+/* 专题页听歌按钮：沿用主站 .pick-link，只收紧与说明文字的间距 */
+.report-body .pick-actions { margin-block: 4px 18px; }
+
 .report-foot {
   padding-block: 40px; border-top: 1px solid var(--line); background: var(--bg-soft);
   font-size: 12px; line-height: 1.9; color: var(--ink-faint);
@@ -366,7 +369,8 @@ body.report-page { background: var(--bg); }
         <li><a href="#response"><span class="rnum">04</span>安智煐后来的回应</a></li>
         <li><a href="#rumor"><span class="rnum">05</span>「误会」与猜测</a></li>
         <li><a href="#after"><span class="rnum">06</span>后来</a></li>
-        <li><a href="#sources"><span class="rnum">07</span>来源</a></li>
+        <li><a href="#listen"><span class="rnum">07</span>想听歌：三首官方 MV</a></li>
+        <li><a href="#sources"><span class="rnum">08</span>来源</a></li>
       </ol>
     </div>
   </nav>
@@ -458,8 +462,19 @@ body.report-page { background: var(--bg); }
           <p>想回到作品本身，可以从这里回到 <a href="../../index.html#picks-kpop">听 K-pop 的那张卡</a>；本页也可以对照 <a href="../minty/">Minty 年龄风波</a> 与 <a href="../tara/">T-ara 事件始末</a>两篇专题的写法。</p>
         </section>
 
+        <section id="listen">
+          <div class="r-head"><span class="r-no">07</span><h2>想听歌：三首官方 MV</h2></div>
+          <p>这一页说的是人，歌还在。下面三个按钮沿用主站「听 K-pop」里《给你宇宙》卡的三条链接：第一首是 2016 年的《给你宇宙》，另两首是 2020 年《Filmlet》里的《Dancing Cartoon》和《Red Lipstick》。中文页走 QQ 音乐；其他地区请用主卡里的 YouTube 链接。</p>
+          <div class="pick-actions">
+            <a class="pick-link pick-link-featured" href="https://y.qq.com/n/ryqq_v2/mv/v0021s06nk5" target="_blank" rel="noopener noreferrer">《给你宇宙》（우주를 줄게）MV · QQ 音乐（2016）</a>
+            <a class="pick-link pick-link-secondary" href="https://y.qq.com/n/ryqq_v2/mv/b0034ldz2x2" target="_blank" rel="noopener noreferrer">Dancing Cartoon（댄싱카툰）MV · QQ 音乐（同一组合另一曲，2020）</a>
+            <a class="pick-link pick-link-secondary" href="https://y.qq.com/n/ryqq_v2/mv/s003434ui9k" target="_blank" rel="noopener noreferrer">Red Lipstick（빨간 립스틱）MV · QQ 音乐（同一组合另一曲，2020）</a>
+          </div>
+          <p class="fact-note">三个按钮不是新推荐，只是把主站卡片里已有的三条 MV 链放到本页，方便看完时间线直接回去听。YouTube 解说来源见本页顶部「专题视频」与文末来源 [4]。</p>
+        </section>
+
         <section id="sources">
-          <div class="r-head"><span class="r-no">07</span><h2>来源</h2></div>
+          <div class="r-head"><span class="r-no">08</span><h2>来源</h2></div>
           <p>本页是中文整理，来源以官方声明、当事人发言与媒体报道为主；引子视频为二手解说，单独列出并标明性质。</p>
           <ul class="sources">
             <li id="src-1"><span class="sn">[1]</span><span><a href="https://sports.ettoday.net/news/1713652" target="_blank" rel="noopener noreferrer">安智煐首谈禹智润退团真相！「有很多不实猜测」…罕见动怒：明明不认识我们</a><span class="smeta">ETtoday 星光云 · 2020-05-13 · 当事人节目发言报道</span></span></li>

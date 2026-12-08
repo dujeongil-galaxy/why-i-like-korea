@@ -3751,6 +3751,14 @@ function verify(state) {
           for (const token of ['脸红的思春期', '禹智润', '安智煐', '2019-04-02', '不替当事人下结论', '来源',
                                's1dTRTi3qsI', 'report-hero', 'class="fact-table"'])
             if (!rep.includes(token)) errors.push('report/bolbbalgan4: 缺关键内容 "' + token + '"');
+          /* 2026-12-08 站长追问专题页「没有加按钮？」：听歌按钮必须与主站《给你宇宙》卡同款，
+             三条 QQ 音乐链接不得缺，且主按钮 featured / 另两首 secondary 的层级要保留。 */
+          for (const token of ['id="listen"', '想听歌：三首官方 MV',
+                               'https://y.qq.com/n/ryqq_v2/mv/v0021s06nk5',
+                               'https://y.qq.com/n/ryqq_v2/mv/b0034ldz2x2',
+                               'https://y.qq.com/n/ryqq_v2/mv/s003434ui9k',
+                               'pick-link pick-link-featured', 'pick-link pick-link-secondary'])
+            if (!rep.includes(token)) errors.push('report/bolbbalgan4: 缺听歌按钮 "' + token + '"');
           if (/收入分配不均属实|人气差异属实|闹翻属实/.test(rep))
             errors.push('report/bolbbalgan4: 不得把网友猜测写成结论');
           if (!rep.includes('href="../minty/"') || !rep.includes('href="../tara/"'))
@@ -6186,6 +6194,9 @@ const faults = [
   { name: 'bol4 report page removed', mutate: s => { s.reportBol4 = ''; } },
   { name: 'bol4 report YouTube source dropped', mutate: s => { s.reportBol4 = s.reportBol4.split('s1dTRTi3qsI').join('REMOVED'); } },
   { name: 'bol4 report guess turned into verdict', mutate: s => { s.reportBol4 = s.reportBol4.replace('不替当事人下结论', '收入分配不均属实'); } },
+  { name: 'bol4 report song buttons removed', mutate: s => {
+    s.reportBol4 = s.reportBol4.replace(/<div class="pick-actions">[\s\S]*?<\/div>/, '');
+  } },
   { name: 'bol4 report missing from sitemap', mutate: s => { s.sitemap = s.sitemap.replace(/<loc>[^<]*report\/bolbbalgan4\/<\/loc>\s*<lastmod>[^<]*<\/lastmod>\s*<changefreq>[^<]*<\/changefreq>\s*<priority>[^<]*<\/priority>\s*<\/url>/, ''); } },
   { name: 'tara report page removed', mutate: s => { s.reportTara = ''; } },
   { name: 'tara report claims bullying proven', mutate: s => {
