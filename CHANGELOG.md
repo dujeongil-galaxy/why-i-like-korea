@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-08 · e0666ce · IU 四首合并为一张主卡（Blueming）+ 三个独立附加按钮
+
+- 用户看脸红的思春期（universe）卡的「主按钮 + 两个独立 secondary 按钮」样式后，指出 IU 那四首之前只做成了四张各自单按钮的卡，要求照同款「加按钮」。经确认：四首合成一张主卡 + 三个附加按钮，且朴慧京卡一起统一按钮文案。
+- 保留 `iublueming`（Blueming，2019-11-18，用户给的首个 IU 链接、代表作）作主卡，删除 `ncelebrity`/`iubbibbi`/`high4spring` 三张独立卡；主按钮挂本卡 MV，下方三个 secondary 按钮依次挂 Celebrity（2021-01-27）、BBIBBI（2018-10-10）、High4 与 IU 合作曲《봄 사랑 벚꽃 말고》（2014-04-08），按发行时间倒序。中文页四按钮全网易云（主 MV + 两 song + 一 MV），其他三语四按钮全 YouTube（1theK 官方）。四语 why/note 均写明「下方是同一歌手另外三首、非本卡同一首歌」。
+- 朴慧京卡英文附加按钮文案统一为 `Lemon Tree (레몬트리) - same singer, another song (2013)`（去掉 "Also by the same singer:" 前缀，与 IU/universe 格式一致）。
+- 校验：`scripts/verify-i18n.mjs` 从 KPOP_IMAGE / KPOP_ZH_LINK / KPOP_YT_ID / MUSIC_DATE / MUSIC_DATE_TEXT / SORT_RULES.music.order+year 删除三首旧卡条目，新增 `iublueming` 专项断言锁死四链接（中文四网易云禁 YouTube、外文四 YouTube 禁大陆链接、3 个 secondary 按钮、note 提附加曲名）+ 三首旧卡不得残留断言。SW 缓存 v4→v5。
+- 校验全绿：`VERIFY OK 894 nodes / 120 attrs`、friend-cards OK、README 四语一致性 PASS；故障注入实测（改坏 Celebrity 附加链接 → `VERIFY FAILED: zh: iublueming 附加 Celebrity 链接缺失`，恢复 → 全绿）。
+
 ## 2026-12-08 · d427ae7 · 新增朴慧京《나 매력없니..》卡（双按钮：网易云 MV + 附加 Lemon Tree）
 
 - 用户给了网易云 MV 22613552（朴慧京《나 매력없니..》，2009-03-24，feat. 상추）与附加推荐 song 26300126（同一歌手《레몬트리 / Lemon Tree》，2013-05-14，专辑《Happiness Rewind》），要求「YouTube 你去找」。
