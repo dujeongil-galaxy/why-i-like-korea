@@ -1,8 +1,10 @@
-/* Service Worker for why-i-like-korea (2026-12-07).
-   HTML/CSS/JS: stale-while-revalidate -> refresh serves cache instantly, updates in background.
+/* Service Worker for why-i-like-korea (2026-12-08).
+   HTML/CSS/JS: NETWORK-FIRST -> code fixes (e.g. leap-year age dropdown) reach visitors on the very next reload.
+     Previously stale-while-revalidate served the OLD app.js on first refresh, so shipped fixes appeared "not applied".
+     Falls back to cache only when offline.
    Images: cache-first -> no repeated downloads on scroll or refresh.
-   Bump CACHE to v2+ when a file keeps its name but its content changes and must be force-refreshed. */
-const CACHE = 'why-i-like-korea-v5';
+   Bump CACHE when deployed assets change. */
+const CACHE = 'why-i-like-korea-v6';
 const PRECACHE = [
   './', './en/', './ja/', './ko/',
   './assets/styles.css', './assets/app.js', './assets/i18n.js', './assets/pinyin.js',
@@ -43,11 +45,10 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.endsWith('/sw.js')) return;
 
   if (request.mode === 'navigate' || /\.(?:css|js)(?:\?|$)/i.test(url.pathname)) {
+    /* 2026-12-08 站长：改 network-first。先取网络最新版，失败才回缓存。
+       否则改过的 app.js（闰年日期等）会被旧缓存挡住，用户怎么刷新都看不到。 */
     event.respondWith(
-      caches.match(request).then((cached) => {
-        const network = revalidate(request);
-        return cached || network.then((res) => res || caches.match('./'));
-      })
+      revalidate(request).then((res) => res || caches.match(request) || caches.match('./'))
     );
     return;
   }

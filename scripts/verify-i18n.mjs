@@ -1819,7 +1819,9 @@ function verify(state) {
 
     const refs = assetRefs(page);
     for (const required of REQUIRED_ASSETS) {
-      if (!refs.includes(required)) errors.push(lang + ': missing asset -> ' + required);
+      /* 2026-12-08: app.js 带 ?v= 版本号防缓存；比路径时忽略 query，但仍须真实存在 */
+      if (!refs.some(ref => ref === required || ref.startsWith(required + '?')))
+        errors.push(lang + ': missing asset -> ' + required);
     }
     for (const ref of refs) {
       if (!ref.startsWith('../')) errors.push(lang + ': asset path not relativised -> ' + ref);
@@ -4140,15 +4142,25 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v5'",
+      "const CACHE = 'why-i-like-korea-v6'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
       "self.addEventListener('fetch'",
       "'./en/'", "'./ja/'", "'./ko/'",
-      'const network = revalidate(request)',
+      /* 2026-12-08 站长：JS/CSS/HTML 必须 network-first，否则改过的 app.js 被旧缓存挡住不生效 */
+      'revalidate(request).then((res) => res || caches.match(request) || caches.match(\'./\'))',
       'event.respondWith('
     ];
+    /* app.js 引用必须带版本号，否则同名文件改内容后浏览器/SW 仍拿旧版 */
+    for (const p of ['zh', ...LANGS]) {
+      const html = p === 'zh' ? state.source : (state.pages[p] || '');
+      const want = p === 'zh' ? 'src="assets/app.js?v=' : 'src="../assets/app.js?v=';
+      if (!html.includes(want)) errors.push(p + ': app.js script src must carry a ?v= cache-buster');
+    }
+    /* SW 绝不能退回 stale-while-revalidate（先给旧缓存），闰年修复已因此两次不生效 */
+    if (/cached \|\| network\.then/.test(state.sw))
+      errors.push('sw.js must be network-first for JS/CSS/HTML, not stale-while-revalidate');
     if (!state.sw) errors.push('sw.js missing from site root');
     for (const token of SW_TOKENS)
       if (!state.sw.includes(token)) errors.push('sw.js missing token "' + token + '"');
@@ -4616,6 +4628,7 @@ function replBgmLink(code, key, newUrl) {
 }
 const faults = [
 
+  { name: 'app.js cache-buster version dropped', mutate: s => { s.source = s.source.replace('src="assets/app.js?v=6"', 'src="assets/app.js"'); } },
   { name: 'parkhye main MV link dropped', mutate: s => { s.source = s.source.replace('music.163.com/mv?id=22613552', 'music.163.com/mv?id=00000000'); } },
   { name: 'parkhye extra song link dropped', mutate: s => { s.source = s.source.replace('music.163.com/song?id=26300126', 'music.163.com/song?id=00000000'); } },
   { name: 'parkhye extra YouTube id swapped', mutate: s => { s.pages.en = s.pages.en.replace('c7KXtINADRo', 'AAAAAAAAAAA'); } },
@@ -6721,8 +6734,8 @@ const faults = [
   { name: 'Service Worker fetch handler removed', mutate: s => {
     s.sw = s.sw.replace("self.addEventListener('fetch'", "self.addEventListener('xfetch'");
   } },
-  { name: 'stale-while-revalidate downgraded to cache-first', mutate: s => {
-    s.sw = s.sw.replace('const network = revalidate(request);', 'const network = null;');
+  { name: 'network-first downgraded to cache-first', mutate: s => {
+    s.sw = s.sw.replace("revalidate(request).then((res) => res || caches.match(request) || caches.match('./'))", 'caches.match(request)');
   } },
   { name: 'precache list lost foreign pages', mutate: s => {
     s.sw = s.sw.replace("'./en/', './ja/', './ko/',", "''");
