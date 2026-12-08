@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-08 · 7d4f88e · 脸红的思春期专题页补「听歌」按钮（主站三条 MV 链）
+
+- 站长追问「思春期的独立专题页，也没推送？没有加按钮？」：核查该页早在 b5c55de 已推送、当前也在 `origin/main`，但确实只有顶部 YouTube 专题视频与来源链接，没有像 IU / 朴慧京卡那样的可点歌曲按钮。
+- 在 `report/bolbbalgan4/index.html` 新增 `id="listen"` 段「想听歌：三首官方 MV」，沿用主站《给你宇宙》卡的三条 QQ 音乐链（主按钮《给你宇宙》2016，两个 secondary 为 2020《Filmlet》里的 Dancing Cartoon / Red Lipstick），并写明不是新推荐；目录加第 07 项，来源顺延为 08。中文版仍引用 YouTube 来源（顶部「专题视频」+ 来源 [4]）不变。
+- `scripts/verify-i18n.mjs` 在 bol4 专题页断言里锁死 `id="listen"`、三条 QQ 链接与 featured/secondary 层级，新增 1 条故障注入（删掉按钮块）。全量校验：`VERIFY OK 894 nodes / 120 attrs`、`SELF-TEST 617/617`、friend-cards / README 四语一致 PASS。本次未改 SW 缓存资源（只动专题页与校验脚本），无需 bump `CACHE`。
+
 ## 2026-12-08 · fc6b0d8 · 根治"闰年日期修复被旧缓存挡住不生效"
 
 - 用户第三次反馈年龄弹窗 2 月日期"还是没改"（截图 2001 年 2 月 28 日）。真实浏览器 CDP 实测：线上两个弹窗（FIESTAR / GIRLCRUSH）闰年算法其实一直正确——2024/2000 年 2 月 29 天、2001/2025 年 28 天、4 月 30、1 月 31，校验里 `yy % 400 === 0` 断言与故障注入也早已锁死。根因是**缓存**：HTML 里 `<script src="assets/app.js">` 无版本号，SW 又是 stale-while-revalidate（先给缓存、后台才更新），用户反复刷新拿到的还是旧脚本，修复根本没进浏览器。
