@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-08 · fc6b0d8 · 根治"闰年日期修复被旧缓存挡住不生效"
+
+- 用户第三次反馈年龄弹窗 2 月日期"还是没改"（截图 2001 年 2 月 28 日）。真实浏览器 CDP 实测：线上两个弹窗（FIESTAR / GIRLCRUSH）闰年算法其实一直正确——2024/2000 年 2 月 29 天、2001/2025 年 28 天、4 月 30、1 月 31，校验里 `yy % 400 === 0` 断言与故障注入也早已锁死。根因是**缓存**：HTML 里 `<script src="assets/app.js">` 无版本号，SW 又是 stale-while-revalidate（先给缓存、后台才更新），用户反复刷新拿到的还是旧脚本，修复根本没进浏览器。
+- 修复：四语页 app.js 引用加 `?v=6` 缓存破坏参数（全新 URL 必走网络）；`sw.js` 的 HTML/CSS/JS 从 stale-while-revalidate 改为 **network-first**（先取网络最新版、失败才回缓存），CACHE v5→v6。此后任何代码改动下次刷新即生效，不再被旧缓存挡住。
+- 校验：`verify-i18n.mjs` 新增两条断言（四语 app.js 必须带 `?v=` 版本号、SW 不得退回 stale-while-revalidate），并修 `REQUIRED_ASSETS` 比对忽略 query；更新 1 条过时 fault、新增 1 条缓存版本号 fault。主校验 `VERIFY OK 894 nodes / 120 attrs`，SELF-TEST 616/616 全判红。friend-cards、README 四语一致性全绿。
+
 ## 2026-12-08 · e0666ce · IU 四首合并为一张主卡（Blueming）+ 三个独立附加按钮
 
 - 用户看脸红的思春期（universe）卡的「主按钮 + 两个独立 secondary 按钮」样式后，指出 IU 那四首之前只做成了四张各自单按钮的卡，要求照同款「加按钮」。经确认：四首合成一张主卡 + 三个附加按钮，且朴慧京卡一起统一按钮文案。
