@@ -221,7 +221,7 @@ const AI_NOTE = {
 };
 
 const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minnie', 'minty', 'seoeve', 'zicoanysong', 'jflaoshape', 'ussoboy', 'sospecial', 'milksong', 'waxsubway', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'crayonpop', 'jeonwondiary', 'fourminute', 'psy', 'daybyday', 'ugogirl', 'nobody', 'bulkot',
-  'aileenono', 'apinknono', 'losingmymind', 'twopmtiktok', 'notasingleday', 'imcoming'];
+  'aileenono', 'apinknono', 'losingmymind', 'twopmtiktok', 'notasingleday', 'imcoming', 'parkhyemyeok'];
 const KPOP_IMAGE = {
   jisoo: 'assets/mv-jisoo-addicted.jpg',
   youngtak: 'assets/mv-youngtak-gogo.jpg',
@@ -240,7 +240,7 @@ const KPOP_IMAGE = {
   losingmymind: 'assets/mv-losingmymind.jpg', twopmtiktok: 'assets/mv-twopmtiktok.jpg',
   notasingleday: 'assets/mv-notasingleday.jpg', imcoming: 'assets/mv-imcoming.jpg'
 ,
-  yenacatchcatch: 'assets/mv-yena-catchcatch.jpg', lalalsquareeyes: 'assets/mv-lalal-squareeyes.jpg', ncelebrity: 'assets/mv-iu-celebrity.jpg', iublueming: 'assets/mv-iu-blueming.jpg', kdapopstars: 'assets/mv-kda-popstars.jpg', iubbibbi: 'assets/mv-iu-bbibbi.jpg', harigwiyomi: 'assets/mv-hari-gwiyomi.jpg', narshapiripapa: 'assets/mv-narsha-piripapa.jpg', high4spring: 'assets/mv-high4-spring.jpg', asmrzgoodnight: 'assets/mv-asmrz-goodnight.jpg'
+  yenacatchcatch: 'assets/mv-yena-catchcatch.jpg', lalalsquareeyes: 'assets/mv-lalal-squareeyes.jpg', ncelebrity: 'assets/mv-iu-celebrity.jpg', iublueming: 'assets/mv-iu-blueming.jpg', kdapopstars: 'assets/mv-kda-popstars.jpg', iubbibbi: 'assets/mv-iu-bbibbi.jpg', harigwiyomi: 'assets/mv-hari-gwiyomi.jpg', narshapiripapa: 'assets/mv-narsha-piripapa.jpg', high4spring: 'assets/mv-high4-spring.jpg', asmrzgoodnight: 'assets/mv-asmrz-goodnight.jpg', parkhyemyeok: 'assets/mv-parkhye-myeok.jpg'
 };
 const KPOP_ZH_LINK = {
   jangminho: 'music.163.com/#/mv?id=34822862',
@@ -272,7 +272,7 @@ const KPOP_ZH_LINK = {
   notasingleday: 'i.y.qq.com/v8/playsong.html?songid=105788099',
   imcoming: 'y.qq.com/n/ryqq_v2/mv/9TmcPIYxyz9'
 ,
-  yenacatchcatch: 'y.qq.com/n/m/detail/mv/index.html?vid=000GMxVt4QLuHu', lalalsquareeyes: 'music.163.com/song?id=2042841789', ncelebrity: 'music.163.com/song?id=1815389717', iublueming: 'music.163.com/mv?id=10903021', kdapopstars: 'music.163.com/mv?id=10785124', iubbibbi: 'music.163.com/mv?id=10799918', harigwiyomi: 'music.163.com/song?id=26418242', narshapiripapa: 'music.163.com/mv?id=33716', high4spring: 'music.163.com/song?id=28391219', asmrzgoodnight: 'music.163.com/mv?id=22601588'
+  yenacatchcatch: 'y.qq.com/n/m/detail/mv/index.html?vid=000GMxVt4QLuHu', lalalsquareeyes: 'music.163.com/song?id=2042841789', ncelebrity: 'music.163.com/song?id=1815389717', iublueming: 'music.163.com/mv?id=10903021', kdapopstars: 'music.163.com/mv?id=10785124', iubbibbi: 'music.163.com/mv?id=10799918', harigwiyomi: 'music.163.com/song?id=26418242', narshapiripapa: 'music.163.com/mv?id=33716', high4spring: 'music.163.com/song?id=28391219', asmrzgoodnight: 'music.163.com/mv?id=22601588', parkhyemyeok: 'music.163.com/mv?id=22613552'
 };
 const KPOP_YT_ID = {
   jisoo: 'Pksr9T8m_aA',
@@ -292,7 +292,7 @@ const KPOP_YT_ID = {
   losingmymind: 'NaoZ70RMjC8', twopmtiktok: '0TpU6zoLSfc',
   notasingleday: 'zlm7v_e8Mt8', imcoming: 'yguo9JtpP8w'
 ,
-  yenacatchcatch: 'ItSKahBISg0', lalalsquareeyes: 'iyRpQZYsbEY', ncelebrity: '0-q1KafFCLU', iublueming: 'D1PvIWdJ8xo', kdapopstars: 'UOxkGD8qRB4', iubbibbi: 'nM0xDI5R50E', harigwiyomi: '7lZebFr-q1o', narshapiripapa: 'C52IdVUJ6OI', high4spring: 'ouR4nn1G9r4', asmrzgoodnight: 'FoO7Pmx0bE4'
+  yenacatchcatch: 'ItSKahBISg0', lalalsquareeyes: 'iyRpQZYsbEY', ncelebrity: '0-q1KafFCLU', iublueming: 'D1PvIWdJ8xo', kdapopstars: 'UOxkGD8qRB4', iubbibbi: 'nM0xDI5R50E', harigwiyomi: '7lZebFr-q1o', narshapiripapa: 'C52IdVUJ6OI', high4spring: 'ouR4nn1G9r4', asmrzgoodnight: 'FoO7Pmx0bE4', parkhyemyeok: 'oSN3DJBs2h4'
 };
 
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
@@ -301,12 +301,12 @@ const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'20
   study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', psy:'2012-07-15', daybyday:'2012-07-03', jjarappappa:'2012',
   ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004', waxsubway:'2002-07-04',
   aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
-  notasingleday:'2006-10-13', imcoming:'2006-09-21' };
+  notasingleday:'2006-10-13', imcoming:'2006-09-21', parkhyemyeok:'2009-03-24' };
 const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunwa:'1999-10-02', misskorea:'2017-09-20',
   catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
   psy:'2012-07-15', daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', waxsubway:'2002-07-04',
   aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
-  notasingleday:'2006-10-13', imcoming:'2006-09-21', yenacatchcatch:'2026-03-11', lalalsquareeyes:'2023-04-29', ncelebrity:'2021-01-27', iublueming:'2019-11-18', kdapopstars:'2018-11-03', iubbibbi:'2018-10-10', harigwiyomi:'2013-02-18', narshapiripapa:'2010-07-08', high4spring:'2014-04-08', asmrzgoodnight:'2024-02-29' };
+  notasingleday:'2006-10-13', imcoming:'2006-09-21', yenacatchcatch:'2026-03-11', lalalsquareeyes:'2023-04-29', ncelebrity:'2021-01-27', iublueming:'2019-11-18', kdapopstars:'2018-11-03', iubbibbi:'2018-10-10', harigwiyomi:'2013-02-18', narshapiripapa:'2010-07-08', high4spring:'2014-04-08', asmrzgoodnight:'2024-02-29', parkhyemyeok:'2009-03-24' };
 const MUSIC_DISAMBIG = { zh:'不是李孝利', en:'not Lee Hyori',
   ja:'イ・ヒョリではありません', ko:'이효리가 아닙니다' };
 /* 站长红线：本站不推北韩相关资源，四语页面都不给这类线索。 */
@@ -365,12 +365,12 @@ const SORT_RULES = {
       'kdapopstars', 'iubbibbi', 'ussoboy', 'misskorea', 'jflaoshape', 'universe', 'catallena', 'high4spring',
       'fiestar', 'music1', 'aileenono', 'study', 'apinknono', 'crayonpop', 'jeonwondiary', 'fourminute',
       'harigwiyomi', 'psy', 'daybyday', 'jjarappappa', 'troublemaker', 'losingmymind', 'kcm', 'twopmtiktok',
-      'narshapiripapa', 'nobody', 'ugogirl', 'notasingleday', 'imcoming', 'bulkot', 'milksong', 'waxsubway',
+      'narshapiripapa', 'parkhyemyeok', 'nobody', 'ugogirl', 'notasingleday', 'imcoming', 'bulkot', 'milksong', 'waxsubway',
       'leejunghyunwa'
     ],
     end: '<article class="pick-card dokdo-card">',
     year: { jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, minnie:2023, seoeve:2024, zicoanysong:2020, nflyingrooftop:2019, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, jflaoshape:2017, universe:2016,
-            catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, losingmymind:2010, kcm:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2004, waxsubway:2002, leejunghyunwa:1999, yenacatchcatch:2026, lalalsquareeyes:2023, ncelebrity:2021, iublueming:2019, kdapopstars:2018, iubbibbi:2018, harigwiyomi:2013, narshapiripapa:2010, high4spring:2014, asmrzgoodnight:2024 },
+            catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, losingmymind:2010, kcm:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2004, waxsubway:2002, leejunghyunwa:1999, yenacatchcatch:2026, lalalsquareeyes:2023, ncelebrity:2021, iublueming:2019, kdapopstars:2018, iubbibbi:2018, harigwiyomi:2013, narshapiripapa:2010, parkhyemyeok:2009, high4spring:2014, asmrzgoodnight:2024 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games', end: 'picks-mobile-games',
     order: ['sololeveling','stellarblade','liesofp','rbeat','blessunleashed',
@@ -4141,7 +4141,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v3'",
+      "const CACHE = 'why-i-like-korea-v4'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -4480,6 +4480,30 @@ function verify(state) {
       }
     }
   }
+  /* 站长 2026-12-08：朴慧京卡（parkhyemyeok）双按钮：
+     中文页主按钮 = 网易云 MV 22613552，附加按钮 = 网易云 song 26300126（Lemon Tree）；
+     外文页四语两个按钮 = Warner Music Korea 官方 YouTube（oSN3DJBs2h4 / c7KXtINADRo）。
+     附加曲与主曲不是同一首，四语 note 均须写明。 */
+  {
+    const slug = 'parkhyemyeok';
+    const zhAct = extractNodes(state.source)['picks.' + slug + '.actions'] || '';
+    if (!zhAct.includes('music.163.com/mv?id=22613552')) errors.push('zh: parkhyemyeok 主 MV 链接缺失');
+    if (!zhAct.includes('music.163.com/song?id=26300126')) errors.push('zh: parkhyemyeok 附加曲（Lemon Tree）链接缺失');
+    if (!/pick-link-secondary/.test(zhAct)) errors.push('zh: parkhyemyeok 附加按钮须用 secondary 样式');
+    if (/youtu\.?be|youtube\.com/.test(zhAct)) errors.push('zh: parkhyemyeok 中文页禁挂 YouTube');
+    for (const lang of LANGS) {
+      const nodes = extractNodes(state.pages[lang] || '');
+      const act = nodes['picks.' + slug + '.actions'] || '';
+      if (!act.includes('https://youtu.be/oSN3DJBs2h4')) errors.push(lang + ': parkhyemyeok 主 MV YouTube 链接缺失');
+      if (!act.includes('https://youtu.be/c7KXtINADRo')) errors.push(lang + ': parkhyemyeok 附加曲 YouTube 链接缺失');
+      if (/y\.qq\.com|music\.163\.com/.test(act)) errors.push(lang + ': parkhyemyeok 大陆链接泄漏');
+      const note = nodes['picks.' + slug + '.note'] || '';
+      if (!/Lemon Tree|레몬트리/.test(note)) errors.push(lang + ': parkhyemyeok note 未提附加曲名');
+      const credit = nodes['picks.' + slug + '.imageCredit'] || '';
+      if (!/Warner|워너/.test(credit)) errors.push(lang + ': parkhyemyeok 图片署名未写华纳官方频道');
+    }
+    if (!state.kpopImages[slug]) errors.push('kpop: parkhyemyeok 缩略图不在 assets/');
+  }
   return errors;
 }
 
@@ -4554,6 +4578,10 @@ function replBgmLink(code, key, newUrl) {
   return code.replace(re, (m, a, b) => a + newUrl + b);
 }
 const faults = [
+
+  { name: 'parkhye main MV link dropped', mutate: s => { s.source = s.source.replace('music.163.com/mv?id=22613552', 'music.163.com/mv?id=00000000'); } },
+  { name: 'parkhye extra song link dropped', mutate: s => { s.source = s.source.replace('music.163.com/song?id=26300126', 'music.163.com/song?id=00000000'); } },
+  { name: 'parkhye extra YouTube id swapped', mutate: s => { s.pages.en = s.pages.en.replace('c7KXtINADRo', 'AAAAAAAAAAA'); } },
   { name: 'missing translation key', mutate: s => { delete s.dict.ja.html['r3.title']; } },
   { name: 'Chinese leftover in translated page', mutate: s => {
     s.pages.en = s.pages.en.replace('Four reasons, one line I will not cross', '四个理由，一条底线');

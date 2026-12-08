@@ -12,6 +12,7 @@
 window.SITE_I18N = {
   zh: {
     attr: {
+      'picks.parkhyemyeok.imageAlt': '朴慧京《나 매력없니..》官方 MV 缩略图',
       'picks.yenacatchcatch.imageAlt': 'YENA《캐치 캐치》官方 MV 缩略图',
       'picks.lalalsquareeyes.imageAlt': '랄랄《Square Eyes》官方 MV 缩略图',
       'picks.ncelebrity.imageAlt': 'IU《Celebrity》官方 MV 缩略图',
@@ -152,6 +153,13 @@ window.SITE_I18N = {
 
   en: {
     html: {
+      'picks.parkhyemyeok.label': 'Korean music · 2009',
+      'picks.parkhyemyeok.title': 'Park Hye-kyung（박혜경）— Do I Look Unattractive? (나 매력없니..)',
+      'picks.parkhyemyeok.desc': 'A 2009-03-24 single by Park Hye-kyung（박혜경）feat. Sangchu (상추); the official MV was published by Warner Music Korea.',
+      'picks.parkhyemyeok.why': '<strong>Why</strong>Turning the self-deprecating line "am I unattractive?" into a breezy, hooky tune — an easy oldie to loop.',
+      'picks.parkhyemyeok.actions': '<a class="pick-link pick-link-featured" href="https://youtu.be/oSN3DJBs2h4" target="_blank" rel="noopener noreferrer">Watch the official MV on YouTube</a><a class="pick-link pick-link-secondary" href="https://youtu.be/c7KXtINADRo" target="_blank" rel="noopener noreferrer">Also by the same singer: Lemon Tree (레몬트리) on YouTube (2013)</a>',
+      'picks.parkhyemyeok.note': 'The main button is this card’s MV "나 매력없니.." (2009-03-24). The button below is "Lemon Tree (레몬트리)" by the same singer (2013-05-14, album "Happiness Rewind") — a different song. Both official videos are on YouTube (Warner Music Korea).',
+      'picks.parkhyemyeok.imageCredit': 'Image: official MV thumbnail on YouTube (Warner Music Korea channel)',
       'picks.asmrzgoodnight.label': 'Korean music · 2024',
       'picks.asmrzgoodnight.title': 'ASMRZ — Good Night, Ojosama (Prod. Gwana)',
       'picks.asmrzgoodnight.desc': 'Good Night, Ojosama by ASMRZ, produced by Gwana, released 2024-02-29; the official MV is on their channel.',
@@ -1062,6 +1070,7 @@ window.SITE_I18N = {
       'picks.learn.sageuk.note': 'Examples from “Empress Ki” and “The Moon Embracing the Sun”; using these in everyday talk sounds like you time-travelled.',
     },
     attr: {
+      'picks.parkhyemyeok.imageAlt': 'Park Hye-kyung / 나 매력없니.. official MV thumbnail',
       'picks.asmrzgoodnight.imageAlt': 'ASMRZ Good Night Ojosama official MV thumbnail',
       'picks.high4spring.imageAlt': 'High4 IU Not Spring Love or Cherry Blossoms official MV thumbnail',
       'picks.narshapiripapa.imageAlt': 'Narsha Piripapa official MV thumbnail',
@@ -1202,6 +1211,13 @@ window.SITE_I18N = {
 
   ja: {
     html: {
+      'picks.parkhyemyeok.label': '韓国音楽 · 2009',
+      'picks.parkhyemyeok.title': 'パク・ヘギョン（박혜경）— 私って魅力ない？（나 매력없니..）',
+      'picks.parkhyemyeok.desc': 'パク・ヘギョン（박혜경）の 2009-03-24 発売シングル「나 매력없니..」（feat. 상추）。公式 MV はワーナーミュージック・コリアの公式チャンネルで公開。',
+      'picks.parkhyemyeok.why': '<strong>おすすめ理由</strong>「私って魅力ない？」という自虐的な一言を軽快な曲に。サビがすぐ口ずさめる、古い歌ながら繰り返し聴ける一首。',
+      'picks.parkhyemyeok.actions': '<a class="pick-link pick-link-featured" href="https://youtu.be/oSN3DJBs2h4" target="_blank" rel="noopener noreferrer">YouTube で公式 MV を視聴</a><a class="pick-link pick-link-secondary" href="https://youtu.be/c7KXtINADRo" target="_blank" rel="noopener noreferrer">同じ歌手の追加推薦：レモンツリー（레몬트리）を YouTube で（2013）</a>',
+      'picks.parkhyemyeok.note': 'メインボタンは本カードの MV「나 매력없니..」（2009-03-24）。下のボタンは同じ歌手の「レモンツリー（레몬트리）」（2013-05-14、アルバム「Happiness Rewind」）で、別の曲です。中国語ページでは両曲とも網易雲で視聴可、その他の地域は YouTube（ワーナーミュージック・コリア公式）で視聴できます。',
+      'picks.parkhyemyeok.imageCredit': '画像：YouTube 公式 MV サムネイル（Warner Music Korea ワーナーミュージック・コリア公式チャンネル）',
       'picks.asmrzgoodnight.label': '韓国音楽 · 2024',
       'picks.asmrzgoodnight.title': 'ASMRZ — おやすみなさい、お嬢さん（Prod. 과나）',
       'picks.asmrzgoodnight.desc': '韓国のグループ ASMRZ の「잘자요 아가씨（Prod. 과나）」は 2024-02-29 発売。公式チャンネルで MV を公開。',
@@ -2113,6 +2129,7 @@ window.SITE_I18N = {
       'picks.learn.sageuk.note': '例は『奇皇后』『太陽を抱く月』。日常会話で使うとタイムスリップしたように聞こえます。',
     },
     attr: {
+      'picks.parkhyemyeok.imageAlt': 'パク・ヘギョン「나 매력없니..」公式 MV サムネイル',
       'picks.asmrzgoodnight.imageAlt': 'ASMRZ「おやすみなさい、お嬢さん」公式 MV サムネイル',
       'picks.high4spring.imageAlt': 'High4・IU「春も恋も桜もいらない」公式 MV サムネイル',
       'picks.narshapiripapa.imageAlt': 'ナルシャ「ピリパパ」公式 MV サムネイル',
@@ -2253,6 +2270,13 @@ window.SITE_I18N = {
 
   ko: {
     html: {
+      'picks.parkhyemyeok.label': '한국 음악 · 2009',
+      'picks.parkhyemyeok.title': '박혜경 — 나 매력없니.. (내 매력 없니?)',
+      'picks.parkhyemyeok.desc': '박혜경이 2009-03-24에 발매한 싱글 「나 매력없니..」(feat. 상추). 공식 뮤직비디오는 워너뮤직코리아 공식 채널에서 공개됐다.',
+      'picks.parkhyemyeok.why': '<strong>추천 이유</strong>「내 매력 없니?」라는 자기조롱을 경쾌한 곡으로 만들었다. 후렴이 바로 따라 부르기 좋아, 오래된 노래지만 반복해서 듣기 좋다.',
+      'picks.parkhyemyeok.actions': '<a class="pick-link pick-link-featured" href="https://youtu.be/oSN3DJBs2h4" target="_blank" rel="noopener noreferrer">YouTube에서 공식 뮤직비디오 보기</a><a class="pick-link pick-link-secondary" href="https://youtu.be/c7KXtINADRo" target="_blank" rel="noopener noreferrer">같은 가수 추가 추천: 레몬트리 (Lemon Tree) YouTube에서 보기 (2013)</a>',
+      'picks.parkhyemyeok.note': '메인 버튼은 이 카드의 MV 「나 매력없니..」(2009-03-24)입니다. 아래 버튼은 같은 가수 박혜경의 「레몬트리 (Lemon Tree)」(2013-05-14, 앨범 「Happiness Rewind」)로, 이 카드와 다른 곡입니다. 중국어 페이지에서는 두 곡 모두 왕이이윈에서, 그 외 지역은 YouTube(워너뮤직코리아 공식)에서 볼 수 있습니다.',
+      'picks.parkhyemyeok.imageCredit': '이미지: YouTube 공식 MV 썸네일(워너뮤직코리아 공식 채널)',
       'picks.asmrzgoodnight.label': '한국 음악 · 2024',
       'picks.asmrzgoodnight.title': 'ASMRZ — 잘자요 아가씨 (Prod. 과나)',
       'picks.asmrzgoodnight.desc': '한국 그룹 ASMRZ의 「잘자요 아가씨 (Prod. 과나)」는 2024-02-29에 발매됐고, 공식 채널에서 MV를 공개했다.',
@@ -3164,6 +3188,7 @@ window.SITE_I18N = {
       'picks.learn.sageuk.note': '예시는 『기황후』『해를 품은 달』. 일상 대화에 쓰면 시간 여행이라도 한 것처럼 들립니다.',
     },
     attr: {
+      'picks.parkhyemyeok.imageAlt': '박혜경 「나 매력없니..」 공식 MV 썸네일',
       'picks.asmrzgoodnight.imageAlt': 'ASMRZ 「잘자요 아가씨」 공식 MV 썸네일',
       'picks.high4spring.imageAlt': 'High4, IU 「봄 사랑 벚꽃 말고」 공식 MV 썸네일',
       'picks.narshapiripapa.imageAlt': '나르샤 「삐리빠빠」 공식 MV 썸네일',
