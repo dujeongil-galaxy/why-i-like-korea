@@ -134,3 +134,26 @@ python -m http.server 8000
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
 最近一笔：四语页面接入 Service Worker 缓存（HTML/CSS/JS stale-while-revalidate、图片 cache-first），刷新直接读缓存、断网也能开；注册路径与版本号写进校验。 完整说明见 [CHANGELOG.md](./CHANGELOG.md)。
+
+<!-- FLN:START -->
+## 友链
+
+同一账号下的其他项目，内容各自独立，按兴趣自取：
+
+- [12321 投诉骚扰电话指南](https://dujeongil-galaxy.github.io/12321-complaint-guide/)
+- [Git 与 GitHub 中文教程](https://github.com/dujeongil-galaxy/git-github-tutorial)
+- [隧道火灾逃生模拟](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
+- [戒网瘾学校之后](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
+- [隧道火灾逃生指南](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
+- [Q 宠游戏收藏](https://qpetlover.cn/QPetGamesWeb/)
+- [投资理财五个公式](https://github.com/dujeongil-galaxy/investment-formulas)
+- [两起恶性事件记录](https://dujeongil-galaxy.github.io/jp-attacks/)
+- [关于疼痛的观察笔记](https://dujeongil-galaxy.github.io/crab-pain/)
+- [双休购 · 查公司双休评级](https://dujeongil-galaxy.github.io/shuangxiugou/)
+- [成都地铁 16 年](https://dujeongil-galaxy.github.io/chengdu-metro-16-years/)
+- [车载 ETC 与 NOA 收费对比](https://dujeongil-galaxy.github.io/etc-fee-comparison/)
+- [站点首页](https://dujeongil-galaxy.github.io/)
+- [婚恋数据溯源核查](https://dujeongil-galaxy.github.io/dating-data-factcheck/)
+- [莆田系医院名单](https://dujeongil-galaxy.github.io/putian-hospital-list/)
+
+<!-- FLN:END -->
