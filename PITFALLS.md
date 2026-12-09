@@ -1255,3 +1255,9 @@
 - **缓存策略**：HTML/CSS/JS 走 stale-while-revalidate（刷新立即读缓存，后台更新），图片 cache-first。注意 `cached || revalidate(request)` 是纯 cache-first；必须先把 `const network = revalidate(request)` 单独算出来再 `return cached || network...`，才是真正的后台更新。
 - **机器强制**：校验锁定注册路径、四语预缓存、后台更新语句与缓存版本；6 条故障注入覆盖删文件/删监听/降级策略/删外文预缓存/路径回退/丢相对 URL。四语 README 写死「同名文件内容变更必须 bump `CACHE` 版本并同步校验断言」。
 - **坑**：README「内容边界」段有 14 行硬上限，新规则要合并进已有条目，不能另起一行，否则 `verify-i18n.mjs` 判红。
+
+## 161. `GTA / AI card image shrink removed` 注入长期空操作
+
+- **现象**：`verify-i18n.mjs` 打印 `VERIFY OK` 却退出码 1，自检报 `! self-test missed: GTA / AI card image shrink removed`（604/605）。老注入用 JS 字符串拼 `',\n'`，Windows CRLF 副本里匹配不到 `',\r\n'`，`replace()` 什么都没删；即使改成 `\r?\n`，漏写 `min(360px, 100%);` 的分号仍是空操作。
+- **规则**：跨行注入一律用正则并显式兼容 `\r?\n`，改完单独验证「mutate 前 check=true、mutate 后 check=false」；不能因为注入名字还在就默认它有效。远端已有 `\s*` 跨行写法更稳，优先复用。
+- **验收**：`SELF-TEST 605/605 injected faults rejected`、`VERIFY OK 848 nodes / 114 attrs`，退出码 0。

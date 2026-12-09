@@ -119,7 +119,12 @@ const NETFLIX_TITLE_ID = {
   /* 2026-11-30 站长新规：「港澳台有就挂，没有不挂」。中文页按台区实查：
      《拥抱太阳的月亮》台湾 Netflix 在架（JustWatch TW 第 1 季页标 Netflix），条目 80031790；
      《奇皇后》台湾 Netflix 在架，条目 80093324。两片港区均未见条目，红字如实写明，港区观众走 Viu。 */
-  'zh/drama6': '80031790', 'zh/drama14': '80093324'
+  'zh/drama6': '80031790', 'zh/drama14': '80093324',
+  /* 2026-12-10 站长要求把《出租车司机》《辩护人》挂进看韩剧并标政治：
+     Netflix title ID 跨区通用，实际在架地区按区实查——出租车司机日/韩有，
+     辩护人仅韩区有；港台美日查不到的一律不挂深链，只写红字说明。 */
+  'ja/taxidriver': '80200945', 'ko/taxidriver': '80200945',
+  'ko/theattorney': '70300787'
 };
 const NETFLIX_LABEL = {
   zh: '在 Netflix 观看（订阅）', en: 'Watch on Netflix (subscription)',
@@ -353,11 +358,11 @@ const PC_GAME_DATE = { lineage2: '2003-10-01', bnb: '2003-04-01' };
    每区按 label 节点在 DOM 出现顺序比对年份，缺年/倒序/串位一律判红。 */
 const SORT_RULES = {
   drama: { grid: 'picks-dramas', end: 'picks-kpop',
-    order: ['drama9','drama1','drama10','kingtheland','film','drama7','drama8','parasite','drama11','drama13','taeyang',
-            'drama2','drama12','drama3','drama14','drama4','dakter','drama6','drama5'],
+    order: ['drama9','drama1','drama10','kingtheland','film','drama7','drama8','parasite','taxidriver','drama11','drama13','taeyang',
+            'drama2','drama12','drama3','drama14','drama4','dakter','theattorney','drama6','drama5'],
     year: { drama9:2025, drama1:2023, drama10:2023, kingtheland:2023, film:2020, drama7:2020, drama8:2020,
-            parasite:2019, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015, drama3:2013,
-            drama14:2013, drama4:2013, dakter:2013, drama6:2012, drama5:2003 } },
+            parasite:2019, taxidriver:2017, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015, drama3:2013,
+            drama14:2013, drama4:2013, dakter:2013, theattorney:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
     order: [
       'jangminho', 'jisoo', 'youngtak', 'hangroove', 'yenacatchcatch', 'seoeve', 'asmrzgoodnight', 'girlcrush',
@@ -855,6 +860,53 @@ function checkOfficialPCGames(state, errors) {
     }
   }
 }
+/* 2026-12-10 站长：两部政治题材电影挂进「看韩剧」，按区挂 Netflix，不挂盗版站。
+   新增规则必须机器强制：卡片位置、政治标签四语、海报、按区红字、盗版域名。 */
+const POLITICAL_FILMS = [
+  { slug: 'taxidriver', year: '2017', img: 'assets/taxidriver-poster.jpg', webp: 'assets/taxidriver-poster.webp' },
+  { slug: 'theattorney', year: '2013', img: 'assets/theattorney-poster.jpg', webp: 'assets/theattorney-poster.webp' }
+];
+const POLITICAL_TAG = { zh: '政治', en: 'Politics', ja: '政治', ko: '정치' };
+function checkPoliticalFilmCards(state, errors) {
+  const { source, pages } = state;
+  const start = source.indexOf('id="picks-dramas"');
+  const end = source.indexOf('id="picks-kpop"', start + 1);
+  if (start < 0 || end < 0) { errors.push('zh: drama grid boundary missing for political films'); return; }
+  const grid = source.slice(start, end);
+  const zhNodes = extractNodes(source);
+  const zhAttrs = extractAttrs(source);
+  let cursor = -1;
+  for (const cfg of POLITICAL_FILMS) {
+    const key = 'picks.' + cfg.slug + '.label';
+    const at = grid.indexOf('data-i18n="' + key + '"');
+    if (at < 0) { errors.push('zh: ' + cfg.slug + ' missing from 看韩剧 grid'); continue; }
+    if (at <= cursor) errors.push('zh: political film cards out of year order');
+    cursor = at;
+    const label = zhNodes[key] || '';
+    if (!label.includes(cfg.year) || !label.includes('政治'))
+      errors.push('zh: ' + cfg.slug + ' label must carry year and 政治 tag');
+    const refs = assetRefs(source);
+    if (!refs.includes(cfg.img) || !source.includes('srcset="' + cfg.webp + '"'))
+      errors.push('zh: ' + cfg.slug + ' poster jpg/webp not referenced');
+    if ((zhAttrs['picks.' + cfg.slug + '.imageAlt'] || '').length < 8)
+      errors.push('zh: ' + cfg.slug + ' imageAlt missing');
+    for (const lang of LANGS) {
+      const page = pages[lang] || '';
+      if (!page.includes('../' + cfg.img) || !page.includes('../' + cfg.webp))
+        errors.push(lang + ': ' + cfg.slug + ' poster path not rewritten');
+      const nodes = extractNodes(page);
+      if (!(nodes['picks.' + cfg.slug + '.label'] || '').includes(POLITICAL_TAG[lang]))
+        errors.push(lang + ': ' + cfg.slug + ' 政治 tag not translated');
+      const actions = nodes['picks.' + cfg.slug + '.actions'] || '';
+      if (!actions.includes('pick-netflix-note'))
+        errors.push(lang + ': ' + cfg.slug + ' Netflix region note missing');
+      for (const dom of FORBIDDEN_PIRATE_DOMAINS) {
+        if (page.includes(dom)) errors.push(lang + ': ' + cfg.slug + ' pirate domain forbidden');
+      }
+    }
+  }
+}
+
 function verify(state) {
   const errors = [];
   const { source, pages, dict } = state;
@@ -4684,6 +4736,7 @@ function verify(state) {
       }
     }
   }
+  checkPoliticalFilmCards(state, errors);
   return errors;
 }
 
@@ -6914,6 +6967,20 @@ const faults = [
   { name: 'Japanese why key deleted from dictionary and page', mutate: s => {
     delete s.dict.ja.html['picks.melon.why'];
     s.pages.ja = s.pages.ja.replace(/<p class="pick-why" data-i18n="picks\.melon\.why">[\s\S]*?<\/p>/, '');
+  } },
+  /* 2026-12-10 两部政治题材电影卡：标签 / Netflix 地区 / 盗版链接三条注入必须判红。 */
+  { name: 'political film label lost its 政治 tag', mutate: s => {
+    s.source = s.source.replace('<p class="pick-card-label" data-i18n="picks.taxidriver.label">电影 · 2017 · 政治</p>',
+      '<p class="pick-card-label" data-i18n="picks.taxidriver.label">电影 · 2017</p>');
+    s.dict.en.html['picks.taxidriver.label'] = 'Film · 2017';
+    s.pages.en = s.pages.en.replace('Film · 2017 · Politics', 'Film · 2017');
+  } },
+  { name: 'A Taxi Driver Japanese Netflix title drifted', mutate: s => {
+    mutateCardNote(s, 'ja', 'taxidriver', '80200945', '80200946');
+  } },
+  { name: 'The Attorney Chinese card reintroduced ncat30 pirate link', mutate: s => {
+    s.source = s.source.replace('data-i18n="picks.theattorney.actions">',
+      'data-i18n="picks.theattorney.actions"><a href="https://www.ncat30.com/detail/28192.html">盗版</a>');
   } },
 
   /* 2026-12-07 Service Worker 四语缓存 */
