@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-10 · 9cbb577 · 看韩剧新增《出租车司机》《辩护人》政治题材卡
+
+- 站长给两条 ncat30 详情页（240070《出租车司机》、28192《辩护人》），要求「挂看韩剧那个板块，打上政治标签即可。奈飞应该是有这个电影的。同步推一下」。《出租车司机》此前只在底部「影片档案」附页，看韩剧网格里确实找不到；本次两片都按年份插进 `#picks-dramas`（2017 卡在《寄生虫》之后，2013 卡在《医生》之后），四语卡片标签分别写 `电影 · 2017 · 政治` / `Film · 2017 · Politics` / `映画 · 2017 · 政治` / `영화 · 2017 · 정치`。
+- ncat30 只当线索、不当事实源：该站有 cdndefend SHA-1 Cookie 挑战，解出 Cookie 后抓到原文把《出租车司机》写成普通「韩国剧情片」、首映日错写 2017-09-21（韩国实为 08-02），对光州事件只字不提。外网交叉核对 TMDB 条目 437068 / 242452 与 findmyvideos 后写四语文案；海报从 TMDB CDN 落地为本地 `assets/taxidriver-poster.jpg/webp`、`assets/theattorney-poster.jpg/webp`，来源写明经 TMDB 收录，页面与字典一律不出现 ncat30 域名。
+- 正版渠道按区实查：《出租车司机》Netflix title **80200945** 只在日/韩在架，中文源不挂 Netflix 深链，挂台湾 Catchplay + 美国 Prime Video 并写红字说明；日/韩页挂 Netflix 按钮。《辩护人》Netflix title **70300787** 仅韩区在架（2026-12-10 核查），只有韩文页挂 Netflix 按钮，其余三语只写红字地区说明。title ID 跨区通用，是否可看由地区与账号决定，文案逐语写明。
+- 校验改造：`SORT_RULES.drama` 的 order/year 补两个 slug，`NETFLIX_TITLE_ID` 按区补 `ja/taxidriver`、`ko/taxidriver`、`ko/theattorney`，按钮文案走 `NETFLIX_LABEL` 逐语锁定；新增 `checkPoliticalFilmCards` 锁卡片位置、四语政治标签、本地 jpg/webp、红字地区说明与盗版域名，补 3 组故障注入（删政治标签 / Netflix ID 漂移 / ncat30 链接回潮）。
+- 变基到 `origin/main`（16b49f9）时处理了 README / CHANGELOG / PITFALLS / verify 脚本冲突，保留远端 12-08、12-09 全部改动；远端「四语 2 月平年 28 / 闰年 29」表述与 `LEAP_RULE` 原样保留，不再重复改。清掉旧批量操作留下的中文 README「友链」段（四语链接数 20 vs 5、行数 159 > 140 导致 CI 判红），HTML 里的 `nav.fln-net` 改标 `data-zh-only`，外文页不再带中文友链 nav。
+- 验收：`VERIFY OK 906 nodes / 122 attrs`、`SELF-TEST 636/636 injected faults rejected`、README `fault injection: 5/5`、友链校验 OK；PITFALLS §161 记下 CRLF 故障注入静默失效的坑。
+
 ## 2026-12-09 · 22d1ba2 · 整站图片压缩 + 旧报入口 + 收尾积压改动
 
 - 站长反馈「整站图片都需要优化，特别是玩游戏区域，以及一页差点找不到的旧报，大陆 IP 直连几乎不加载；先优化一次，再不行就要全站强推 VPN」。诊断：图片全是本地资源、无外链、SW 对图片已是 cache-first，真正问题是体积（原 10.4MB，单张最高 241KB、多张海报 1100px+、MV 1280px，游戏区 12 张海报集中加载）。
