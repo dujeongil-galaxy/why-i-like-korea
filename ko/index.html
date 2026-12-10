@@ -2406,32 +2406,6 @@
 <script src="../assets/sw-register.js" defer></script>
 
 <!-- Friend links (2026-11-29: all self-owned sites except this one; no qpet / root domain / company-list duplicates) -->
-<style id="friend-links-cards">
-#friend-links{max-width:920px;margin:36px auto 16px;padding-top:22px;border-top:1px solid #e2e8f0}
-#friend-links .fl-head{font-size:12px;letter-spacing:.18em;color:#64748b;margin:0 0 14px;font-weight:600}
-#friend-links .fl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-#friend-links .fl-card{display:block;padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;text-decoration:none;transition:.18s}
-#friend-links .fl-card:hover{border-color:#94a3b8;background:#f8fafc;transform:translateY(-1px)}
-#friend-links .fl-card b{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:#059669}
-#friend-links .fl-card span{display:block;font-size:11.5px;color:#64748b;line-height:1.6}
-@media(max-width:640px){#friend-links .fl-grid{grid-template-columns:1fr}}
-</style>
-<section id="friend-links">
-  <h3 class="fl-head" data-i18n="friendLinks.heading">친구 링크</h3>
-  <div class="fl-grid">
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/shuangxiugou/" target="_blank" rel="noopener"><b data-i18n="friendLinks.sxg.name">ShuangxiuGo(쌍휴구)</b><span data-i18n="friendLinks.sxg.desc">— 주 2일 휴무 기업 명단 및 브랜드 평가</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/putian-hospital-list/" target="_blank" rel="noopener"><b data-i18n="friendLinks.putian.name">푸톤계 병원 명단 조회</b><span data-i18n="friendLinks.putian.desc">— 공개 데이터로 정리한 푸톤계 병원 명단</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/etc-fee-comparison/" target="_blank" rel="noopener"><b data-i18n="friendLinks.etc.name">자동차 브랜드 ETC 요금 비교</b><span data-i18n="friendLinks.etc.desc">— 브랜드별 ETC 및 주행보조 구독 요금 비교</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/dating-data-factcheck/" target="_blank" rel="noopener"><b data-i18n="friendLinks.dating.name">데이트 데이터 출처 검증</b><span data-i18n="friendLinks.dating.desc">— 데이트 데이터 검증 및 사기 예방 가이드</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/crab-pain/" target="_blank" rel="noopener"><b data-i18n="friendLinks.crab.name">게에게 통각이 있을까?</b><span data-i18n="friendLinks.crab.desc">—— 갑각류 통증 관찰 노트</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/chengdu-metro-16-years/" target="_blank" rel="noopener"><b data-i18n="friendLinks.metro.name">청두 지하철 16년</b><span data-i18n="friendLinks.metro.desc">— 청두 지하철 노선망 16년 성장 시각화</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/jp-attacks/" target="_blank" rel="noopener"><b data-i18n="friendLinks.incidents.name">일본 중대 사건 기록</b><span data-i18n="friendLinks.incidents.desc">—— 도쿄 역 밀치기·선전 초등학생 흉기 사건 공개 기록</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/tunnel-fire-escape/" target="_blank" rel="noopener"><b data-i18n="friendLinks.tunnel.name">터널 화재 대피 방법</b><span data-i18n="friendLinks.tunnel.desc">—— 터널 화재 자구 가이드: 3초 판단 + 1분 체크리스트</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/internet-addiction-camps/" target="_blank" rel="noopener"><b data-i18n="friendLinks.camps.name">넷중독 학교 이후</b><span data-i18n="friendLinks.camps.desc">—— 2016 자오둥 모친 살해 사건 기록과 타임라인</span></a>
-  <a class="fl-card" href="https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/" target="_blank" rel="noopener"><b data-i18n="friendLinks.sim.name">터널 · 90초</b><span data-i18n="friendLinks.sim.desc">— 90초 탈출 시뮬: 돌발 상황이 본선을 분기, 4개 언어</span></a>
-  <a class="fl-card" href="https://github.com/dujeongil-galaxy/investment-formulas/blob/main/formulas.md" target="_blank" rel="noopener"><b data-i18n="friendLinks.formulas.name">투자·재테크 다섯 공식 노트</b></a>
-  </div>
-</section>
 
 <!-- 《给你宇宙》译名说明：半屏弹窗，点击按钮才打开 -->
 <div class="review-modal" id="universe-review-modal" hidden>
@@ -2515,13 +2489,39 @@
   </section>
 </div>
 
-<!-- FLN:START -->
-<style>
-.fln-net{border-top:1px solid rgba(128,128,128,.35);margin:56px 0 0;padding:22px 6vw 28px;font-size:13px;line-height:2;opacity:.85;}
-.fln-net .fln-t{display:block;font-size:12px;letter-spacing:.18em;opacity:.7;margin-bottom:10px;}
-.fln-net a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(128,128,128,.4);margin:0 14px 6px 0;display:inline-block;}
-.fln-net a:hover{opacity:.72;}
+<!-- FLN-CARDS:START -->
+<style id="friend-links-cards">
+#friend-links{max-width:920px;margin:36px auto 16px;padding-top:22px;border-top:1px solid #e2e8f0}
+#friend-links .fl-head{font-size:12px;letter-spacing:.18em;color:#64748b;margin:0 0 14px;font-weight:600}
+#friend-links .fl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+#friend-links .fl-card{display:block;padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;text-decoration:none;transition:.18s}
+#friend-links .fl-card:hover{border-color:#94a3b8;background:#f8fafc;transform:translateY(-1px)}
+#friend-links .fl-card b{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:#059669}
+#friend-links .fl-card span{display:block;font-size:11.5px;color:#64748b;line-height:1.6}
+@media(max-width:640px){#friend-links .fl-grid{grid-template-columns:1fr}}
 </style>
-<!-- FLN:END -->
+<section id="friend-links">
+  <h3 class="fl-head" data-i18n="friendLinks.heading">친구 링크</h3>
+  <div class="fl-grid">
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/12321-complaint-guide/" target="_blank" rel="noopener"><b data-i18n="friendLinks.12321.name">12321 스팸전화 신고 가이드</b><span data-i18n="friendLinks.12321.desc">— 스팸전화 신고 절차와 작성 요령</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/shuangxiugou/" target="_blank" rel="noopener"><b data-i18n="friendLinks.sxg.name">ShuangxiuGo(쌍휴구)</b><span data-i18n="friendLinks.sxg.desc">— 주 2일 휴무 기업 명단 및 브랜드 평가</span></a>
+  <a class="fl-card" href="https://github.com/dujeongil-galaxy/git-github-tutorial" target="_blank" rel="noopener"><b data-i18n="friendLinks.git.name">Git·GitHub 튜토리얼</b><span data-i18n="friendLinks.git.desc">— Git과 GitHub를 기초부터 설명 (4개 언어)</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/" target="_blank" rel="noopener"><b data-i18n="friendLinks.sim.name">터널 · 90초</b><span data-i18n="friendLinks.sim.desc">— 90초 탈출 시뮬: 돌발 상황이 본선을 분기, 4개 언어</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/internet-addiction-camps/" target="_blank" rel="noopener"><b data-i18n="friendLinks.camps.name">넷중독 학교 이후</b><span data-i18n="friendLinks.camps.desc">— 2016 자오둥 모친 살해 사건 기록과 타임라인</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/tunnel-fire-escape/" target="_blank" rel="noopener"><b data-i18n="friendLinks.tunnel.name">터널 화재 대피 방법</b><span data-i18n="friendLinks.tunnel.desc">— 터널 화재 자구 가이드: 3초 판단 + 1분 체크리스트</span></a>
+  <a class="fl-card" href="https://github.com/dujeongil-galaxy/investment-formulas/blob/main/formulas.md" target="_blank" rel="noopener"><b data-i18n="friendLinks.formulas.name">투자·재테크 다섯 공식 노트</b></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/jp-attacks/" target="_blank" rel="noopener"><b data-i18n="friendLinks.incidents.name">일본 중대 사건 기록</b><span data-i18n="friendLinks.incidents.desc">—— 도쿄 역 밀치기·선전 초등학생 흉기 사건 공개 기록</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/crab-pain/" target="_blank" rel="noopener"><b data-i18n="friendLinks.crab.name">게에게 통각이 있을까?</b><span data-i18n="friendLinks.crab.desc">—— 갑각류 통증 관찰 노트</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/why-i-like-korea/" target="_blank" rel="noopener"><b data-i18n="friendLinks.why.name">한국을 좋아하는 이유</b><span data-i18n="friendLinks.why.desc">— 고양이, 선의, 그리고 맑은 취향</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/chengdu-metro-16-years/" target="_blank" rel="noopener"><b data-i18n="friendLinks.metro.name">청두 지하철 16년</b><span data-i18n="friendLinks.metro.desc">— 청두 지하철 노선망 16년 성장 시각화</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/etc-fee-comparison/" target="_blank" rel="noopener"><b data-i18n="friendLinks.etc.name">자동차 브랜드 ETC 요금 비교</b><span data-i18n="friendLinks.etc.desc">— 브랜드별 ETC 및 주행보조 구독 요금 비교</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/" target="_blank" rel="noopener"><b data-i18n="friendLinks.home.name">프로젝트 홈페이지</b><span data-i18n="friendLinks.home.desc">— 같은 계정의 모든 프로젝트入口</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/dating-data-factcheck/" target="_blank" rel="noopener"><b data-i18n="friendLinks.dating.name">데이트 데이터 출처 검증</b><span data-i18n="friendLinks.dating.desc">— 데이트 데이터 검증 및 사기 예방 가이드</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/putian-hospital-list/" target="_blank" rel="noopener"><b data-i18n="friendLinks.putian.name">푸톤계 병원 명단 조회</b><span data-i18n="friendLinks.putian.desc">— 공개 데이터로 정리한 푸톤계 병원 명단</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/nanjing-223-highrise-fire/" target="_blank" rel="noopener"><b data-i18n="friendLinks.nanjing.name">난징 2·23 고층 화재 분석</b><span data-i18n="friendLinks.nanjing.desc">— 34층 고층 EV 화재, 굴뚝 효과와 책임 구조</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/baoli-nianjian-weiquan/" target="_blank" rel="noopener"><b data-i18n="friendLinks.baoli.name">자동차 검사 권리 보호 가이드</b><span data-i18n="friendLinks.baoli.desc">— 현장 대응, 증거 확보와 신고 경로</span></a>
+  </div>
+</section>
+<!-- FLN-CARDS:END -->
 </body>
 </html>
