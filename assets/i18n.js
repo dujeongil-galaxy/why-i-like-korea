@@ -12,6 +12,7 @@
 window.SITE_I18N = {
   zh: {
     attr: {
+      'srcBtn.aria': '在 GitHub 查看本站源码（新窗口打开）',
       'picks.parkhyemyeok.imageAlt': '朴慧京《나 매력없니..》官方 MV 缩略图',
       'picks.yenacatchcatch.imageAlt': 'YENA《캐치 캐치》官方 MV 缩略图',
       'picks.lalalsquareeyes.imageAlt': '랄랄《Square Eyes》官方 MV 缩略图',
@@ -152,6 +153,7 @@ window.SITE_I18N = {
 
   en: {
     html: {
+      'srcBtn.label': 'Source code ↗',
       'picks.parkhyemyeok.label': 'Korean music · 2009',
       'picks.parkhyemyeok.title': 'Park Hye-kyung（박혜경）— Do I Look Unattractive? (나 매력없니..)',
       'picks.parkhyemyeok.desc': 'A 2009-03-24 single by Park Hye-kyung（박혜경）feat. Sangchu (상추); the official MV was published by Warner Music Korea.',
@@ -1072,6 +1074,7 @@ window.SITE_I18N = {
       'picks.learn.sageuk.note': 'Examples from “Empress Ki” and “The Moon Embracing the Sun”; using these in everyday talk sounds like you time-travelled.',
     },
     attr: {
+      'srcBtn.aria': 'View this site source on GitHub (opens in a new tab)',
       'picks.parkhyemyeok.imageAlt': 'Park Hye-kyung / 나 매력없니.. official MV thumbnail',
       'picks.asmrzgoodnight.imageAlt': 'ASMRZ Good Night Ojosama official MV thumbnail',
       'picks.narshapiripapa.imageAlt': 'Narsha Piripapa official MV thumbnail',
@@ -1212,6 +1215,7 @@ window.SITE_I18N = {
 
   ja: {
     html: {
+      'srcBtn.label': 'ソースを見る ↗',
       'picks.parkhyemyeok.label': '韓国音楽 · 2009',
       'picks.parkhyemyeok.title': 'パク・ヘギョン（박혜경）— 私って魅力ない？（나 매력없니..）',
       'picks.parkhyemyeok.desc': 'パク・ヘギョン（박혜경）の 2009-03-24 発売シングル「나 매력없니..」（feat. 상추）。公式 MV はワーナーミュージック・コリアの公式チャンネルで公開。',
@@ -2133,6 +2137,7 @@ window.SITE_I18N = {
       'picks.learn.sageuk.note': '例は『奇皇后』『太陽を抱く月』。日常会話で使うとタイムスリップしたように聞こえます。',
     },
     attr: {
+      'srcBtn.aria': 'GitHub で当サイトのソースを見る（新しいタブで開く）',
       'picks.parkhyemyeok.imageAlt': 'パク・ヘギョン「나 매력없니..」公式 MV サムネイル',
       'picks.asmrzgoodnight.imageAlt': 'ASMRZ「おやすみなさい、お嬢さん」公式 MV サムネイル',
       'picks.narshapiripapa.imageAlt': 'ナルシャ「ピリパパ」公式 MV サムネイル',
@@ -2273,6 +2278,7 @@ window.SITE_I18N = {
 
   ko: {
     html: {
+      'srcBtn.label': '소스 보기 ↗',
       'picks.parkhyemyeok.label': '한국 음악 · 2009',
       'picks.parkhyemyeok.title': '박혜경 — 나 매력없니.. (내 매력 없니?)',
       'picks.parkhyemyeok.desc': '박혜경이 2009-03-24에 발매한 싱글 「나 매력없니..」(feat. 상추). 공식 뮤직비디오는 워너뮤직코리아 공식 채널에서 공개됐다.',
@@ -3194,6 +3200,7 @@ window.SITE_I18N = {
       'picks.learn.sageuk.note': '예시는 『기황후』『해를 품은 달』. 일상 대화에 쓰면 시간 여행이라도 한 것처럼 들립니다.',
     },
     attr: {
+      'srcBtn.aria': 'GitHub에서 이 사이트 소스 보기 (새 탭에서 열림)',
       'picks.parkhyemyeok.imageAlt': '박혜경 「나 매력없니..」 공식 MV 썸네일',
       'picks.asmrzgoodnight.imageAlt': 'ASMRZ 「잘자요 아가씨」 공식 MV 썸네일',
       'picks.narshapiripapa.imageAlt': '나르샤 「삐리빠빠」 공식 MV 썸네일',
