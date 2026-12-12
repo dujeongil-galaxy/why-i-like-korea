@@ -1,3 +1,10 @@
+## 2026-12-12 · c40a1d0 · GTA 국군卡片撤掉重复按钮
+
+- 站长截图反馈「两个按钮重复了」：SNL Korea — GTA 국군卡片同时挂「在 YouTube 搜 GTA国军（自选版本）」与「SNL Korea — GTA 국군（GTA 国军）」，两者指向同一个 YouTube 搜索 URL，文案还与卡片标题重复。中文源页、en/ja/ko 字典与四语生成页全部撤掉第二个 `pick-link-secondary`，只保留一个搜索入口；三一节背景备注原样保留。
+- 校验改造：`verify-i18n.mjs` 原断言「必须恰好一个 SNL Korea secondary 按钮」改为「必须恰好一个按钮且 secondary 不得回潮」，故障注入同步换成「重复按钮回潮」；`VERIFY OK 919 nodes / 123 attrs`、`SELF-TEST 636/636 injected faults rejected`。HTML/i18n 改内容，`sw.js` 缓存 v7→v8，校验断言与故障注入同步。
+- 副作用规避：`build-i18n.mjs` 重建时会把 12-10 新增的两条友链（Visa/Mastercard、Android 打卡）外文文案回退成中文——远端加友链时未同步字典的遗留问题；本次对生成页只精确删除重复按钮，未把该回退带进提交。
+- 本机 `verify-friendlinks.mjs` 判红是假红：脚本用本地目录名推导仓库地址，目录叫 `a-reason-for-korea` 而 GitHub 已改名 `why-i-like-korea`；与本次改动无关，CI 与 pre-push 均不跑该脚本。
+
 ## 2026-12-10 · 新增 Android 每日打卡提醒友链
 
 - 全站友链区新增 https://github.com/dujeongil-galaxy/android-daily-checkin-reminder，与账号下其他仓库相互挂链；多语页面按语种显示卡片文案。

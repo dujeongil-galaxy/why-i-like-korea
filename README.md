@@ -133,5 +133,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：四语页面接入 Service Worker 缓存（HTML/CSS/JS stale-while-revalidate、图片 cache-first），刷新直接读缓存、断网也能开；注册路径与版本号写进校验。 完整说明见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔：GTA 국군卡片撤掉与首个按钮同址的重复入口，四语只留一个 YouTube 搜索按钮；缓存 v7→v8 让回访用户立即拿到新页面。 完整说明见 [CHANGELOG.md](./CHANGELOG.md)。
 
