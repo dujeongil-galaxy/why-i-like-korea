@@ -1454,8 +1454,9 @@ function verify(state) {
       if (cAt < 0 || !(aAt >= 0 && cAt > aAt && lAt > cAt))
         errors.push(lang + ': gtaarmy card position drifted');
 
-      /* 站长 2026-12-08：三一节（삼일절 / 1919 三一独立运动）写进备注，
-         并加第二个按钮指向 SNL Korea 的 GTA 국군；仍不锁单个视频。 */
+      /* 站长 2026-12-08：三一节（삼일절 / 1919 三一独立运动）写进备注。
+         站长 2026-12-12：原先第二个按钮与第一个指向同一个 YouTube 搜索页，
+         属于重复入口；撤掉第二按钮，四语只保留一个搜索按钮，仍不锁单个视频。 */
       const note = nodes['picks.gtaarmy.note'] || '';
       const NOTE_TOKEN = {
         zh: ['三一节', '삼일절', '1919', '独立宣言书', '临时政府', '1949', '2026'],
@@ -1465,10 +1466,9 @@ function verify(state) {
       };
       for (const token of NOTE_TOKEN[lang])
         if (!note.includes(token)) errors.push(lang + ': gtaarmy note lost Samiljeol token "' + token + '"');
-      const secondary = (act.match(/class="pick-link pick-link-secondary"/g) || []).length;
-      if (secondary !== 1) errors.push(lang + ': gtaarmy must have exactly one secondary button (SNL Korea)');
-      if (!/SNL Korea/.test(act)) errors.push(lang + ': gtaarmy secondary button lost "SNL Korea" label');
-      if (!act.includes(GTA_URL)) errors.push(lang + ': gtaarmy secondary button must use the same YouTube search URL');
+      const buttons = (act.match(/<a\s/g) || []).length;
+      if (buttons !== 1) errors.push(lang + ': gtaarmy must have exactly one button (duplicate removed)');
+      if (/pick-link-secondary/.test(act)) errors.push(lang + ': gtaarmy duplicate secondary button must not come back');
     }
   }
 
@@ -4295,7 +4295,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v7'",
+      "const CACHE = 'why-i-like-korea-v8'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -5425,8 +5425,10 @@ const faults = [
   { name: 'gtaarmy Samiljeol note stripped', mutate: s => {
     s.source = s.source.replace(/补充背景：SNL Games 有一期[\s\S]*?这里的「국군」就是韩语「国军／军队」。/, '国内平台未见官方上架。');
   } },
-  { name: 'gtaarmy SNL Korea secondary button removed', mutate: s => {
-    s.source = s.source.replace(/<a class="pick-link pick-link-secondary"[^>]*>SNL Korea — GTA 국군（GTA 国军）<\/a>/, '');
+  { name: 'gtaarmy duplicate secondary button reintroduced', mutate: s => {
+    const good = '<div class="pick-actions" data-i18n="picks.gtaarmy.actions"><a class="pick-link pick-link-featured" href="https://www.youtube.com/results?search_query=GTA%E5%9B%BD%E5%86%9B" target="_blank" rel="noopener noreferrer">在 YouTube 搜 GTA国军（自选版本）</a></div>';
+    const bad = good.replace('</a></div>', '</a><a class="pick-link pick-link-secondary" href="https://www.youtube.com/results?search_query=GTA%E5%9B%BD%E5%86%9B" target="_blank" rel="noopener noreferrer">SNL Korea — GTA 국군（GTA 国军）</a></div>');
+    s.source = s.source.replace(good, bad);
   } },
   { name: 'gtaarmy English note lost Samiljeol', mutate: s => {
     s.dict.en.html['picks.gtaarmy.note'] = s.dict.en.html['picks.gtaarmy.note'].split('Samiljeol').join('this holiday');
@@ -6632,8 +6634,8 @@ const faults = [
   { name: 'WebP asset files removed', mutate: s => { s.webpImageCount = 0; } },
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
-  { name: 'SW cache bumped back to v6 (stale images)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v7', 'why-i-like-korea-v6');
+  { name: 'SW cache bumped back to v7 (stale pages)', mutate: s => {
+    s.sw = s.sw.replace('why-i-like-korea-v8', 'why-i-like-korea-v7');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');

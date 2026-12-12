@@ -5,8 +5,10 @@
    Images: cache-first -> no repeated downloads on scroll or refresh.
    Bump CACHE when deployed assets change.
    2026-12-09: v7 — all images re-encoded (long edge <=900, JPEG q82 / WebP q66);
-   filenames unchanged, so the cache version MUST bump or returning visitors keep the old large files. */
-const CACHE = 'why-i-like-korea-v7';
+   filenames unchanged, so the cache version MUST bump or returning visitors keep the old large files.
+   2026-12-12: v8 — GTA 국군 card had two buttons pointing to the same YouTube search
+   URL; removing the duplicate changes HTML/i18n, so bump to clear stale pages. */
+const CACHE = 'why-i-like-korea-v8';
 const PRECACHE = [
   './', './en/', './ja/', './ko/',
   './assets/styles.css', './assets/app.js', './assets/i18n.js', './assets/pinyin.js',
