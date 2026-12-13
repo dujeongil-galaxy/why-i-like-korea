@@ -7,8 +7,9 @@
    2026-12-09: v7 — all images re-encoded (long edge <=900, JPEG q82 / WebP q66);
    filenames unchanged, so the cache version MUST bump or returning visitors keep the old large files.
    2026-12-12: v8 — GTA 국군 card had two buttons pointing to the same YouTube search
-   URL; removing the duplicate changes HTML/i18n, so bump to clear stale pages. */
-const CACHE = 'why-i-like-korea-v8';
+   URL; removing the duplicate changes HTML/i18n, so bump to clear stale pages.
+   2026-12-13: v9 — 中文首页新增 game-modal.js 文章弹窗，HTML 内容变更，bump 清旧页。 */
+const CACHE = 'why-i-like-korea-v9';
 const PRECACHE = [
   './', './en/', './ja/', './ko/',
   './assets/styles.css', './assets/app.js', './assets/i18n.js', './assets/pinyin.js',

@@ -4295,7 +4295,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v8'",
+      "const CACHE = 'why-i-like-korea-v9'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -6634,8 +6634,8 @@ const faults = [
   { name: 'WebP asset files removed', mutate: s => { s.webpImageCount = 0; } },
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
-  { name: 'SW cache bumped back to v7 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v8', 'why-i-like-korea-v7');
+  { name: 'SW cache bumped back to v8 (stale pages)', mutate: s => {
+    s.sw = s.sw.replace('why-i-like-korea-v9', 'why-i-like-korea-v8');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
