@@ -1,3 +1,11 @@
+## 2026-12-13 · 461d9e0 · 中文首页新增文章弹窗
+
+- 站长指令：仿照 dating-data-factcheck 首页 `notice-modal.js`，在本站中文首页加一个弹窗，贴出《别让游戏变成女性玩家的社交游乐场》全文（引 / 正文 / 后记共 23 段，按原文照贴、不改写），并注明「本文由 ChatGPT 撰写，站长原文照贴」。
+- 新增 `assets/game-modal.js`：零依赖，样式与 DOM 全部自注入，不改页面原有 CSS / 结构；`lang` 不以 zh 开头即静默跳过，所以只挂中文页。进首页即弹，无锁定 / 冷却 / localStorage 记忆；× / 按钮 / 遮罩 / Esc 均可关；z-index 1300 高于站内原有 modal 的 1000。
+- 中文源页只加一行 `<script defer src="assets/game-modal.js" data-zh-only></script>`。`build-i18n.mjs` 重建会把 `data-zh-only` 元素从 en/ja/ko 剥掉，因此三张生成页保持不动（重建后已 `git checkout` 还原，连带避开 12-10 友链译文被回退的老坑）。
+- `sw.js` 缓存 v8→v9，`verify-i18n.mjs` 的 SW_TOKENS 断言与「缓存回退到旧版」故障注入同步改 v9→v8；`VERIFY OK 919 nodes / 123 attrs · 4 languages`。
+- 无头 Edge 实测中文首页：弹窗居中、正文可滚动、关闭与确认按钮可见，字段齐全。
+
 ## 2026-12-12 · c40a1d0 · GTA 국군卡片撤掉重复按钮
 
 - 站长截图反馈「两个按钮重复了」：SNL Korea — GTA 국군卡片同时挂「在 YouTube 搜 GTA国军（自选版本）」与「SNL Korea — GTA 국군（GTA 国军）」，两者指向同一个 YouTube 搜索 URL，文案还与卡片标题重复。中文源页、en/ja/ko 字典与四语生成页全部撤掉第二个 `pick-link-secondary`，只保留一个搜索入口；三一节背景备注原样保留。
