@@ -133,5 +133,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：中文首页新增文章弹窗《别让游戏变成女性玩家的社交游乐场》，全文 23 段原文照贴并注明 ChatGPT 撰写；零依赖独立脚本，只挂中文页，缓存 v8→v9。 完整说明见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔：中文首页文章弹窗换成站长优化版（全文 28 段，保留后记最后两句），缓存 v9→v10。 完整说明见 [CHANGELOG.md](./CHANGELOG.md)。
 
