@@ -1,3 +1,10 @@
+## 2026-12-14 · 7347420 · 音乐区新增 JANGDAN AI 歌曲卡
+
+- 站长发来网易云单曲 `2745012404` 与 YouTube `Eak_EI58_MI`，点明「这是 AI 歌曲」：JANGDAN（장단）《토끼띠 노래（Rabbit is Coming / Song of the Rabbit）》，十二生肖系列。官方频道写明音乐与影像都由创作者借助 AI 工具亲自制作；视频 2025-08-14 首发、4 分 00 秒，网易云所属专辑《12간지 노래 모음집》2025-09-16 上架。两个日期都写进四语简介与注释，排序键取首发日 2025-08-14。
+- 按发行日倒序插在 yenacatchcatch（2026-03-11）与 seoeve（2024）之间；四语 `data-i18n` 节点齐全（label / imageAlt / imageCredit / badgeText / title / desc / why / actions / note），中文主按钮挂网易云单曲页、外文挂 YouTube，封面取同一支视频的官方缩略图（900px JPG + WebP）。醒目 AI 药丸按站内规则四语都挂。
+- 校验同步：`KPOP_SLUGS` / `KPOP_IMAGE` / `KPOP_ZH_LINK` / `KPOP_YT_ID` / `MUSIC_DATE` / `MUSIC_DATE_TEXT` / `SORT_RULES.music.order+year` / `WHY_SLUGS` 全补；AI 徽章最低数 3→4，新增「AI 声明缺失」「徽章被删」两项故障注入（636→638 项）。`sw.js` 缓存 v10→v11，SW_TOKENS 断言与故障注入同步。
+- 校验结果：`node scripts/build-i18n.mjs` 重建四语页；`VERIFY OK · 927 nodes · 124 attrs · 4 languages`、`SELF-TEST 638/638 injected faults rejected`；friendlinks / friend-cards / readme-i18n 全绿。四语 README「最近一笔」同步更新。
+
 ## 2026-12-13 · 1575546 · 弹窗文章换成站长优化版
 
 - 站长随后发来优化版，明确「优化之后这个版本更好」，并要求后记最后两句「留下来」：`assets/game-modal.js` 全文替换为优化版（引 3 段 / 正文 20 段 / 后记 5 段，共 28 段）。只去掉原文的 markdown `**` 加粗标记与 `【…】` 批注，句子本身一字未改；后记最后两句按指示保留。
