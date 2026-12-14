@@ -133,4 +133,4 @@ python -m http.server 8000
 
 変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。
 
-直近の1件：4言語ページに Service Worker キャッシュを導入（HTML/CSS/JS は stale-while-revalidate、画像は cache-first）。更新時はキャッシュを即返し、オフラインでも開ける。登録パスとバージョンを検証に固定しました。 完全な説明は [CHANGELOG.md](./CHANGELOG.md) を参照。
+直近の1件：K-pop おすすめに JANGDAN「토끼띠 노래（Rabbit is Coming）」の AI 楽曲カードを追加（2025-08-14 初公開、中国語は NetEase、他言語は YouTube）。発売日順に挿入し、4言語翻訳・AI 表示・検証リストを揃え、キャッシュ v10→v11 に更新。 完全な説明は [CHANGELOG.md](./CHANGELOG.md) を参照。

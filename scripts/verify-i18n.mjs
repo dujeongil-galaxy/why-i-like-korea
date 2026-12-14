@@ -226,11 +226,11 @@ const AI_NOTE = {
 };
 
 const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minnie', 'minty', 'seoeve', 'zicoanysong', 'jflaoshape', 'ussoboy', 'sospecial', 'milksong', 'waxsubway', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'crayonpop', 'jeonwondiary', 'fourminute', 'psy', 'daybyday', 'ugogirl', 'nobody', 'bulkot',
-  'aileenono', 'apinknono', 'losingmymind', 'twopmtiktok', 'notasingleday', 'imcoming', 'parkhyemyeok'];
+  'aileenono', 'apinknono', 'losingmymind', 'twopmtiktok', 'notasingleday', 'imcoming', 'parkhyemyeok', 'jangdanrabbit'];
 const KPOP_IMAGE = {
   jisoo: 'assets/mv-jisoo-addicted.jpg',
   youngtak: 'assets/mv-youngtak-gogo.jpg',
-  jangminho: 'assets/mv-jangminho.jpg', hangroove: 'assets/mv-hangroove.jpg',
+  jangminho: 'assets/mv-jangminho.jpg', hangroove: 'assets/mv-hangroove.jpg', jangdanrabbit: 'assets/mv-jangdan-rabbit.jpg',
   minty: 'assets/mv-minty.jpg', seoeve: 'assets/mv-seoeve.jpg', zicoanysong: 'assets/mv-zico-any-song.jpg', jflaoshape: 'assets/mv-jfla-shape-of-you.jpg', ussoboy: 'assets/mv-ussoboy.jpg',
   sospecial: 'assets/mv-soSpecial.jpg', milksong: 'assets/mv-milksong.jpg', waxsubway: 'assets/mv-wax-subway.jpg', jjarappappa: 'assets/mv-jjarappappa.jpg',
   misskorea: 'assets/mv-misskorea.jpg', study: 'assets/mv-study.jpg',
@@ -249,7 +249,7 @@ const KPOP_IMAGE = {
 };
 const KPOP_ZH_LINK = {
   jangminho: 'music.163.com/#/mv?id=34822862',
-  hangroove: 'music.163.com/song?id=3367203039',
+  hangroove: 'music.163.com/song?id=3367203039', jangdanrabbit: 'music.163.com/song?id=2745012404',
   minty: 'music.163.com/#/mv?id=10894437',
   seoeve: 'y.qq.com/n/m/detail/mv/index.html?vid=004AWNv33sYmI4',
   zicoanysong: 'y.qq.com/n/ryqq_v2/mv/u00335a4u2j',
@@ -283,7 +283,7 @@ const KPOP_YT_ID = {
   jisoo: 'Pksr9T8m_aA',
   youngtak: 'bKQ-3FzfEAg',
   jangminho: 'eSZiBdwbDH4',
-  hangroove: 'VWzL61kyuF0',
+  hangroove: 'VWzL61kyuF0', jangdanrabbit: 'Eak_EI58_MI',
   minty: '6rzemizJoNQ', seoeve: 'dd9yeNZXWXg', zicoanysong: 'UuV2BmJ1p_I', jflaoshape: 'MhQKe-aERsU', ussoboy: 'CD7J5oCKH2Q',
   sospecial: 'pzP_w8rpxHA', milksong: 'bpGZSJPq3pk', waxsubway: '4WvJBIyG-zk', jjarappappa: 'clgGG_qWFww',
   misskorea: 'iB0FLshLbLk', study: 'rS_k1DhhDy4',
@@ -301,13 +301,13 @@ const KPOP_YT_ID = {
 };
 
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
-const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunwa:'1999-10-02', nflyingrooftop:'2019-01-02', kcm:'2010-06', minty:'2019', sospecial:'2018',
+const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', jangdanrabbit:'2025-08-14', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunwa:'1999-10-02', nflyingrooftop:'2019-01-02', kcm:'2010-06', minty:'2019', sospecial:'2018',
   ussoboy:'2017-11-16', misskorea:'2017-09-20', catallena:'2014-03-12', fiestar:'2013-11-01', music1:'2013-10-30',
   study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', psy:'2012-07-15', daybyday:'2012-07-03', jjarappappa:'2012',
   ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004', waxsubway:'2002-07-04',
   aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
   notasingleday:'2006-10-13', imcoming:'2006-09-21', parkhyemyeok:'2009-03-24' };
-const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', girlcrush:'2023-02-05', minnie:'2023-01-26', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunwa:'1999-10-02', misskorea:'2017-09-20',
+const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', jangdanrabbit:'2025-08-14', girlcrush:'2023-02-05', minnie:'2023-01-26', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunwa:'1999-10-02', misskorea:'2017-09-20',
   catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
   psy:'2012-07-15', daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', waxsubway:'2002-07-04',
   aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
@@ -365,7 +365,7 @@ const SORT_RULES = {
             drama14:2013, drama4:2013, dakter:2013, theattorney:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
     order: [
-      'jangminho', 'jisoo', 'youngtak', 'hangroove', 'yenacatchcatch', 'seoeve', 'asmrzgoodnight', 'girlcrush',
+      'jangminho', 'jisoo', 'youngtak', 'hangroove', 'yenacatchcatch', 'jangdanrabbit', 'seoeve', 'asmrzgoodnight', 'girlcrush',
       'minnie', 'lalalsquareeyes', 'zicoanysong', 'nflyingrooftop', 'minty', 'iublueming', 'sospecial',
       'kdapopstars', 'ussoboy', 'misskorea', 'jflaoshape', 'universe', 'catallena', 'fiestar', 'music1', 'aileenono', 'study', 'apinknono', 'crayonpop', 'jeonwondiary', 'fourminute',
       'harigwiyomi', 'psy', 'daybyday', 'jjarappappa', 'troublemaker', 'losingmymind', 'kcm', 'twopmtiktok',
@@ -374,7 +374,7 @@ const SORT_RULES = {
     ],
     end: '<article class="pick-card dokdo-card">',
     year: { jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, minnie:2023, seoeve:2024, zicoanysong:2020, nflyingrooftop:2019, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, jflaoshape:2017, universe:2016,
-            catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, losingmymind:2010, kcm:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2004, waxsubway:2002, leejunghyunwa:1999, yenacatchcatch:2026, lalalsquareeyes:2023, iublueming:2019, kdapopstars:2018, harigwiyomi:2013, narshapiripapa:2010, parkhyemyeok:2009, asmrzgoodnight:2024 },
+            catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, losingmymind:2010, kcm:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2004, waxsubway:2002, leejunghyunwa:1999, yenacatchcatch:2026, lalalsquareeyes:2023, iublueming:2019, kdapopstars:2018, harigwiyomi:2013, narshapiripapa:2010, parkhyemyeok:2009, asmrzgoodnight:2024, jangdanrabbit:2025 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games', end: 'picks-mobile-games',
     order: ['sololeveling','stellarblade','liesofp','rbeat','blessunleashed',
@@ -999,7 +999,7 @@ function verify(state) {
   for (const lang of ['zh', ...LANGS]) {
     const p = lang === 'zh' ? source : (pages[lang] || '');
     const n = (p.match(/<span class="ai-badge">AI<\/span>/g) || []).length;
-    const need = 3;   // 2026-12-04：独岛卡转四语，四语各有 AI 视频卡 + hangroove + 独岛卡
+    const need = 4;   // 2026-12-14：四语各有 AI 视频卡 + hangroove + jangdanrabbit + 独岛卡
     if (n < need) errors.push(lang + ': 醒目 AI 标记不足 ' + need + ' 处（实际 ' + n + '）');
     if (!p.includes('picks-chain-ai-badge')) errors.push(lang + ': 链游声明缺 AI 生成标记');
   }
@@ -2746,6 +2746,16 @@ function verify(state) {
       if (!descHG.includes(AI_PHRASE[lang])) errors.push(lang + ': hangroove 简介缺少 AI 制作声明');
       if (!noteHG.includes(AI_NOTE[lang])) errors.push(lang + ': hangroove 注释缺少 AI 制作声明');
     }
+    /* 2026-12-14：JANGDAN《토끼띠 노래》同为 AI 歌曲，官方频道明示音乐与影像均借助 AI 工具制作，
+       四语简介与注释都必须写明，防止被当成普通 K-pop 卡。 */
+    for (const lang of ['zh', ...LANGS]) {
+      const page = lang === 'zh' ? state.source : (state.pages[lang] || '');
+      const nodesJR = extractNodes(page);
+      const descJR = nodesJR['picks.jangdanrabbit.desc'] || '';
+      const noteJR = nodesJR['picks.jangdanrabbit.note'] || '';
+      if (!descJR.includes(AI_PHRASE[lang])) errors.push(lang + ': jangdanrabbit 简介缺少 AI 制作声明');
+      if (!noteJR.includes(AI_NOTE[lang])) errors.push(lang + ': jangdanrabbit 注释缺少 AI 制作声明');
+    }
   }
 
   /* ---------- 补齐原仅中文卡（2026-11-24）：10 张卡现四语齐全、均有海报 ----------
@@ -4295,7 +4305,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v10'",
+      "const CACHE = 'why-i-like-korea-v11'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -4613,7 +4623,7 @@ function verify(state) {
       'universe','catallena','fiestar','music1','aileenono','study','apinknono','crayonpop',
       'jeonwondiary','fourminute','psy','daybyday','jjarappappa','troublemaker','losingmymind',
       'kcm','twopmtiktok','nobody','ugogirl','notasingleday','imcoming','bulkot','milksong',
-      'waxsubway','leejunghyunwa','dokdo','aivideo','1thek','melon'];
+      'waxsubway','leejunghyunwa','jangdanrabbit','dokdo','aivideo','1thek','melon'];
     const WHY_LABEL = { en: '<strong>Why I recommend it</strong>',
       ja: '<strong>おすすめする理由</strong>', ko: '<strong>추천하는 이유</strong>' };
     const kStart = source.indexOf('id="picks-kpop"');
@@ -6584,6 +6594,12 @@ const faults = [
   { name: 'hangroove AI badge removed', mutate: s => {
     s.source = s.source.replace('<span class="ai-badge">AI</span><span class="ai-badge-text" data-i18n="picks.hangroove.badgeText">', '<span class="ai-badge-text" data-i18n="picks.hangroove.badgeText">');
   } },
+  { name: 'jangdanrabbit AI badge removed', mutate: s => {
+    s.source = s.source.replace('<span class="ai-badge">AI</span><span class="ai-badge-text" data-i18n="picks.jangdanrabbit.badgeText">', '<span class="ai-badge-text" data-i18n="picks.jangdanrabbit.badgeText">');
+  } },
+  { name: 'jangdanrabbit AI note stripped from Chinese source', mutate: s => {
+    mutateNodeText(s, 'zh', 'jangdanrabbit', 'note', '制作过程使用了 AI', '制作过程未使用 AI');
+  } },
   { name: 'chain credit AI badge removed', mutate: s => {
     s.source = s.source.replace('<span class="picks-chain-ai-badge" data-i18n="picks.chain.aiBadge">AI 生成</span> ', '');
   } },
@@ -6635,7 +6651,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v8 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v10', 'why-i-like-korea-v9');
+    s.sw = s.sw.replace('why-i-like-korea-v11', 'why-i-like-korea-v10');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
