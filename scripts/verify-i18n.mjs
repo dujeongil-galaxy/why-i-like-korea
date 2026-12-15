@@ -3925,6 +3925,25 @@ function verify(state) {
             errors.push(lang + ': harigwiyomi 按钮不得写 MV');
         }
       }
+      /* 2026-12-15 站长截图：Lalal《Square Eyes》中文按钮原写「看 MV」却链到网易云 song 页；
+         网易云该曲详情无 mv 字段（只有音源页）。按钮必须写「听歌」；
+         三语 YouTube 是本人频道的低预算自制 MV（视频标题含「저예산 MV」），写官方 MV 属实保留。 */
+      {
+        const actionsOf = (html) => {
+          const m = (html || '').match(/data-i18n="picks\.lalalsquareeyes\.actions">([\s\S]*?)<\/div>/);
+          return m ? m[1] : '';
+        };
+        const zhActions = actionsOf(state.source);
+        if (!zhActions.includes('https://music.163.com/song?id=2042841789'))
+          errors.push('zh: lalalsquareeyes 主按钮应链到网易云 song 页');
+        if (!zhActions.includes('在网易云听歌（大陆通道）') || zhActions.includes('看 MV'))
+          errors.push('zh: lalalsquareeyes 按钮必须写「听歌」，不得写「看 MV」');
+        for (const lang of LANGS) {
+          const actions = actionsOf(state.pages[lang]);
+          if (!actions.includes('https://youtu.be/iyRpQZYsbEY'))
+            errors.push(lang + ': lalalsquareeyes 按钮应链到本人频道 YouTube MV');
+        }
+      }
       /* 2026-12-05 死链：外文页专题入口必须回指中文专题页，不能留在 /en|ja|ko/report/ 下。 */
       for (const lang of LANGS) {
         const page = state.pages[lang] || '';
