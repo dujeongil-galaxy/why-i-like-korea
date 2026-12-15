@@ -133,4 +133,4 @@ python -m http.server 8000
 
 変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。
 
-直近の1件：K-pop おすすめに DREAMCATCHER「Jazz Bar」の楽曲カードを追加（2020-02-18 発売、中国語は NetEase、他言語は YouTube 公式音源）。発売日順に挿入し、4言語翻訳・検証リストを揃え、キャッシュ v11→v12 に更新。友链の i18n 逆行も併せて修正。 完全な説明は [CHANGELOG.md](./CHANGELOG.md) を参照。
+直近の1件：Lalal「Square Eyes」の中国語ボタンの MV 誤表示を修正（NetEase は MV なしの曲ページなので「視聴」→「試聴」に変更）。三語の YouTube は自作 MV で事実のため維持し、回帰防止アサーションを追加。 完全な説明は [CHANGELOG.md](./CHANGELOG.md) を参照。

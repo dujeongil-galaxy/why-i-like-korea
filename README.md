@@ -133,5 +133,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：听K-pop 区新增 DREAMCATCHER《Jazz Bar》歌曲卡（2020-02-18 发行，中文网易云 / 外文 YouTube 官方音源），按日期插队、四语同步、校验白名单齐备，缓存 v11→v12；附带修复友链 i18n 回归。 完整说明见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔：修正 Lalal《Square Eyes》中文按钮 MV 误标（网易云 song 页无 MV，按钮改为「在网易云听歌」），三语 YouTube 自制 MV 文案属实保留，加防回归断言。 完整说明见 [CHANGELOG.md](./CHANGELOG.md)。
 

@@ -133,4 +133,4 @@ python -m http.server 8000
 
 변경 사항과 실제 커밋 번호는 [CHANGELOG.md](CHANGELOG.md)를, 겪은 문제는 [PITFALLS.md](PITFALLS.md)를 참조하세요.
 
-가장 최근 항목: K-pop 추천에 DREAMCATCHER의 「Jazz Bar」 곡 카드를 추가했습니다(2020-02-18 발매, 중국어는 NetEase, 나머지는 YouTube 공식 음원). 발매일 순으로 배치하고 4개 언어 번역·검증 화이트리스트를 맞췄으며 캐시를 v11→v12로 올렸습니다.友链 i18n 회귀도 함께 수정했습니다. 완전한 설명은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.
+가장 최근 항목: Lalal「Square Eyes」중국어 버튼의 MV 오기재를 수정했습니다(NetEase는 MV 없는 곡 페이지라 「보기」→「듣기」로 변경). 세 언어의 YouTube는 실제 저예산 자작 MV라 유지했고 회귀 방지 단언을 추가했습니다. 완전한 설명은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.

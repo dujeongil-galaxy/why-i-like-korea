@@ -1,3 +1,10 @@
+## 2026-12-15 · f1ab624 · 修正 Lalal《Square Eyes》中文按钮 MV 误标
+
+- 站长截图指出：Lalal《Square Eyes》中文按钮写「在网易云看 MV（大陆通道）」，但链接 `music.163.com/song?id=2042841789` 是**歌曲页**——该曲网易云详情 `mv` 字段为 `None`，根本没有 MV；卡片自身 note 又写「中文页在网易云听歌」，自相矛盾。属复制 MV 卡模板残留（同类：Hari《귀요미송》曾犯同样错误，见 verify-i18n 3902 行）。
+- 全站排查：中文主按钮挂 `/song?id=` 的 5 张卡（hangroove / jangdanrabbit / harigwiyomi / dreamcatcherjazzbar / lalalsquareeyes）中，前 4 张均正确写「听歌」，仅 lalalsquareeyes 误标，故只改这一处：`index.html` 中文按钮「看 MV」→「在网易云听歌（大陆通道）」。
+- 三语（en/ja/ko）YouTube 链接 `iyRpQZYsbEY` 视频标题为「신곡 ”Square Eyes“ 랄랄 눈 네모나게 떠 저예산 MV」，确为本人频道低预算自制 MV，写「官方 MV」属实，**保留不动**；desc / why / imageCredit 一并属实，不动。
+- `verify-i18n.mjs` 仿 harigwiyomi 先例加防回归断言块：中文按钮必须链到 song 页且写「听歌」、不得含「看 MV」；四语按钮须链到 `youtu.be/iyRpQZYsbEY`。
+- 校验结果：`node scripts/build-i18n.mjs` 重建四语页（932 节点不变，三语本就正确）；`VERIFY OK · 932 nodes · 125 attrs · 4 languages`、自检故障注入全过；friend-cards（8 pages）、readme-i18n（4 READMEs / 13 sections / 5 urls）全绿。
 ## 2026-12-15 · b19e5cd · 音乐区新增 DREAMCATCHER《Jazz Bar》歌曲卡
 
 - 站长发来网易云单曲 `1424260080` 并注明「其他语言走 YouTube，推」：DREAMCATCHER（드림캐쳐）首张正规专辑《Dystopia: The Tree of Language》第六首《Jazz Bar》，2020-02-18 发行、约 3 分 35 秒；LEEZ / Ollounder 作曲编曲，JiU / Siyeon / Yoohyeon / Dami 参与作词。中文主按钮挂网易云单曲页，外文三语挂官方 Topic 频道音源 `Fo64mNT5GOA`（oembed 实测有效），封面取该视频官方缩略图（1280×720 JPG + WebP）。这不是 AI 歌曲，按普通 K-pop 卡处理，不挂 AI 标记。

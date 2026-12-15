@@ -133,4 +133,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent: added DREAMCATCHER's "Jazz Bar" to the K-pop picks (released 2020-02-18; NetEase for Chinese, official YouTube audio elsewhere) — date-sorted, translated in all four languages, verification whitelist in place, cache v11→v12; also fixed a friend-link i18n regression. See [CHANGELOG.md](./CHANGELOG.md) for the full description.
+Most recent: fixed Lalal's "Square Eyes" Chinese button: the NetEase link is a song page with no MV, so the label now says "listen" instead of "watch MV"; the three YouTube MV labels stay (genuine low-budget MV); added a regression assertion. See [CHANGELOG.md](./CHANGELOG.md) for the full description.
