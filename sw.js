@@ -10,8 +10,9 @@
    URL; removing the duplicate changes HTML/i18n, so bump to clear stale pages.
    2026-12-13: v9 — 中文首页新增 game-modal.js 文章弹窗，HTML 内容变更，bump 清旧页。
    2026-12-13: v10 — 弹窗文章换成站长优化版（全文内容变更），再 bump 清旧页。
-   2026-12-14: v11 — 音乐区新增 JANGDAN AI 歌曲卡（四语页面与字典变更），bump 清旧页。 */
-const CACHE = 'why-i-like-korea-v11';
+   2026-12-14: v11 — 音乐区新增 JANGDAN AI 歌曲卡（四语页面与字典变更），bump 清旧页。
+   2026-12-15: v12 — 音乐区新增 DREAMCATCHER《Jazz Bar》歌曲卡（四语页面与字典变更），bump 清旧页。 */
+const CACHE = 'why-i-like-korea-v12';
 const PRECACHE = [
   './', './en/', './ja/', './ko/',
   './assets/styles.css', './assets/app.js', './assets/i18n.js', './assets/pinyin.js',
