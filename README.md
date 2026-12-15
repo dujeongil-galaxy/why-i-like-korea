@@ -133,5 +133,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：修正 Lalal《Square Eyes》中文按钮 MV 误标（网易云 song 页无 MV，按钮改为「在网易云听歌」），三语 YouTube 自制 MV 文案属实保留，加防回归断言。 完整说明见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔：音乐区批量新增 14 张歌曲卡（同歌手合卡、按发行日插入），Six Bomb 独立 18+/韩 19+ 年龄门槛，Minty 补《Rat Chat》副链接；四语同步、缓存 v13，全量校验全绿。 完整说明见 [CHANGELOG.md](./CHANGELOG.md)。
 

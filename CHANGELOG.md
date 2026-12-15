@@ -1,3 +1,12 @@
+## 2026-12-15 · c0d9c26 · 音乐区批量新增 14 张歌曲卡（含合并、年龄门槛与 Minty 补链）
+
+- 站长一次性给出 19 条网易云 song/mv 链接，按「同一个人合卡、`（分隔符）` 及四逗号 `，，，，` 分组」整理为 14 张卡：蔡妍（MV《最美的期待》+《空空如也》韩文版 song）、J.Y. Park（Honey song）、洪真英（《산다는 건》+《부기맨》两条 MV）、Uzi (KOR)、SISTAR（《바빠》song +《SHAKE IT》MV）、BJ엣지、We Are the Night、풍뎅이、HELLOVENUS、白智英、Six Bomb、KiiiKiii、한나、K.Will。每条按网易云实际字段决定中文按钮：MV 页写「看 MV」，song 页写「听歌」，不复制 MV 模板（Lalal 误标已在本站立过规矩）。
+- 外文三语均由助手自行检索可访问 YouTube 音源／MV（个别只有音源，按钮写 Watch/Listen 按视频本体如实标注）；封面取对应视频缩略图，16:9 补边后出 1280×720 JPG + WebP 共 28 个资产。按发行日降序插入音乐区，63 张卡的 `SORT_RULES.music.order / year / date`、`KPOP_SLUGS / IMAGE / ZH_LINK / YT_ID / MUSIC_DATE / MUSIC_DATE_TEXT / WHY_SLUGS` 全部同步。
+- Six Bomb《10년만 기다려 베이베》MV `5289047` 按站长要求标 18 禁、韩国 19 禁：独立 `sixbomb` gate + `sixbomb-age-modal`，中文过门后开网易云，三语过门后开 YouTube；`app.js` 按 `data-lang=ko` 取 19 / 其余 18，不联网、不存储。因 `girlcrush` 钩子有「恰好一处」约束，未复用其 gate。新增四语年龄弹窗键、js 提示键与徽章文案，三个弹窗的年/月/日下拉数量断言 2→3。
+- Minty 补 `song?id=1347672947`《Rat Chat》（大陆无 MV）；中文按钮写「听」，四语 YouTube 补同一歌手副链接 `Ch2-Je3ELbY`，并统一用有样式的 `pick-link-sub`。
+- `sw.js` 缓存 v12→v13、中文页 `app.js?v=6`→`v=7`；校验同步新卡数据表、SW_TOKENS、Minty/Rat Chat 与 Six Bomb 独立门槛断言；修正 `gcJs` 断言作用域，避免 sixbomb 的同款 18/19 表达式掩盖 girlcrush 阈值回归。
+- 校验结果：`VERIFY OK · 1047 nodes · 140 attrs · 4 languages`、`SELF-TEST 638/638 injected faults rejected`；friend-cards（8 pages）、readme-i18n（4 READMEs / 13 sections / 5 urls）全绿。四语 README「最近一笔」同步更新。
+
 ## 2026-12-15 · 36d7823 · 友链区套用根仓库分类模板
 
 - 站长统一模板：把本站友链区从旧平铺网格换成根仓库的四分类卡片模板——教程·工具·理财 / 安全·维权·应急 / 社会事件·公共议题 / 数据·观察·随笔，左侧 sticky 分类导航（手机端横排），组内按加入时间从旧到新。

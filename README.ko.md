@@ -133,4 +133,4 @@ python -m http.server 8000
 
 변경 사항과 실제 커밋 번호는 [CHANGELOG.md](CHANGELOG.md)를, 겪은 문제는 [PITFALLS.md](PITFALLS.md)를 참조하세요.
 
-가장 최근 항목: Lalal「Square Eyes」중국어 버튼의 MV 오기재를 수정했습니다(NetEase는 MV 없는 곡 페이지라 「보기」→「듣기」로 변경). 세 언어의 YouTube는 실제 저예산 자작 MV라 유지했고 회귀 방지 단언을 추가했습니다. 완전한 설명은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.
+가장 최근 항목: 음악 영역에 곡 카드 14장을 일괄 추가했습니다(같은 가수는 한 장으로 합치고 발매일 순서). Six Bomb에는 독립된 18+/한국 19+ 연령 확인을, Minty에는 4개 언어에 「Rat Chat」 부 링크를 추가했습니다. 캐시 v13으로 올리고 전체 검증 통과. 완전한 설명은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.
