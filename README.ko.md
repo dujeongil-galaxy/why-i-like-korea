@@ -133,4 +133,4 @@ python -m http.server 8000
 
 변경 사항과 실제 커밋 번호는 [CHANGELOG.md](CHANGELOG.md)를, 겪은 문제는 [PITFALLS.md](PITFALLS.md)를 참조하세요.
 
-가장 최근 항목: K-pop 추천에 JANGDAN의 AI 곡 「토끼띠 노래 (Rabbit is Coming)」 카드를 추가했습니다(2025-08-14 첫 공개, 중국어는 NetEase, 나머지는 YouTube). 발매일 순으로 배치하고 4개 언어 번역·AI 표기·검증 화이트리스트를 맞췄으며 캐시를 v10→v11로 올렸습니다. 완전한 설명은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.
+가장 최근 항목: K-pop 추천에 DREAMCATCHER의 「Jazz Bar」 곡 카드를 추가했습니다(2020-02-18 발매, 중국어는 NetEase, 나머지는 YouTube 공식 음원). 발매일 순으로 배치하고 4개 언어 번역·검증 화이트리스트를 맞췄으며 캐시를 v11→v12로 올렸습니다.友链 i18n 회귀도 함께 수정했습니다. 완전한 설명은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.

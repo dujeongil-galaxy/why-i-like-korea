@@ -133,4 +133,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent: added JANGDAN's AI song "토끼띠 노래 (Rabbit is Coming)" to the K-pop picks (first published 2025-08-14; NetEase for Chinese, YouTube elsewhere) — date-sorted, translated in all four languages, with AI disclosure and verification whitelist in place; cache v10→v11. See [CHANGELOG.md](./CHANGELOG.md) for the full description.
+Most recent: added DREAMCATCHER's "Jazz Bar" to the K-pop picks (released 2020-02-18; NetEase for Chinese, official YouTube audio elsewhere) — date-sorted, translated in all four languages, verification whitelist in place, cache v11→v12; also fixed a friend-link i18n regression. See [CHANGELOG.md](./CHANGELOG.md) for the full description.

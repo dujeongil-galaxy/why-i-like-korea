@@ -1,3 +1,9 @@
+## 2026-12-15 · b19e5cd · 音乐区新增 DREAMCATCHER《Jazz Bar》歌曲卡
+
+- 站长发来网易云单曲 `1424260080` 并注明「其他语言走 YouTube，推」：DREAMCATCHER（드림캐쳐）首张正规专辑《Dystopia: The Tree of Language》第六首《Jazz Bar》，2020-02-18 发行、约 3 分 35 秒；LEEZ / Ollounder 作曲编曲，JiU / Siyeon / Yoohyeon / Dami 参与作词。中文主按钮挂网易云单曲页，外文三语挂官方 Topic 频道音源 `Fo64mNT5GOA`（oembed 实测有效），封面取该视频官方缩略图（1280×720 JPG + WebP）。这不是 AI 歌曲，按普通 K-pop 卡处理，不挂 AI 标记。
+- 按发行日倒序插在 zicoanysong（2020-01-13）之前；四语 `data-i18n` 节点齐全（label / imageAlt / imageCredit / title / desc / why / actions / note）。校验同步：`KPOP_SLUGS` / `KPOP_IMAGE` / `KPOP_ZH_LINK` / `KPOP_YT_ID` / `MUSIC_DATE` / `MUSIC_DATE_TEXT` / `SORT_RULES.music.order+year` / `WHY_SLUGS` 全补；`sw.js` 缓存 v11→v12，SW_TOKENS 断言与故障注入同步。
+- 附带修复既有回归：此前 `chore(friendlinks)` 一批提交（ca4aa23 等，只跑了 friendlinks 校验、漏跑 i18n 校验）把中文源页友链区的 `data-i18n` 属性剥掉，导致 `verify-i18n.mjs` 在 HEAD 基线即报 123 个「友链未翻译」错误、pre-push 钩子必然拒推。本次按 7347420 时的正确结构给 16 张有字典 key 的友链卡 + heading + src-btn 补回属性；「剔除自引用」后字典残留的 `friendLinks.why.name/desc` 六个 key 同步删除，使四语字典 key 集合与源页节点集合一致。新增友链（计算机网络 / Visa / Android / 手机被盗等）字典无 key，按设计保持静态中文，不动。
+- 校验结果：`node scripts/build-i18n.mjs` 重建四语页；`VERIFY OK · 932 nodes · 125 attrs · 4 languages`、`SELF-TEST 638/638 injected faults rejected`；friend-cards（8 pages）、readme-i18n（4 READMEs / 13 sections）全绿。推送前远端最近一次 Pages 部署 #260 SUCCESS、无自定义 CI workflow。
 ## 2026-12-14 · 7347420 · 音乐区新增 JANGDAN AI 歌曲卡
 
 - 站长发来网易云单曲 `2745012404` 与 YouTube `Eak_EI58_MI`，点明「这是 AI 歌曲」：JANGDAN（장단）《토끼띠 노래（Rabbit is Coming / Song of the Rabbit）》，十二生肖系列。官方频道写明音乐与影像都由创作者借助 AI 工具亲自制作；视频 2025-08-14 首发、4 分 00 秒，网易云所属专辑《12간지 노래 모음집》2025-09-16 上架。两个日期都写进四语简介与注释，排序键取首发日 2025-08-14。

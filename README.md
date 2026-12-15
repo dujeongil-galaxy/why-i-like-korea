@@ -133,5 +133,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：听K-pop 区新增 JANGDAN《토끼띠 노래（Rabbit is Coming）》AI 歌曲卡（2025-08-14 首发，中文网易云 / 外文 YouTube），按日期插队、四语同步、AI 标记与校验白名单齐备，缓存 v10→v11。 完整说明见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔：听K-pop 区新增 DREAMCATCHER《Jazz Bar》歌曲卡（2020-02-18 发行，中文网易云 / 外文 YouTube 官方音源），按日期插队、四语同步、校验白名单齐备，缓存 v11→v12；附带修复友链 i18n 回归。 完整说明见 [CHANGELOG.md](./CHANGELOG.md)。
 
