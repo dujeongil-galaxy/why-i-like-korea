@@ -226,7 +226,8 @@ const AI_NOTE = {
 };
 
 const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minnie', 'minty', 'seoeve', 'zicoanysong', 'jflaoshape', 'ussoboy', 'sospecial', 'milksong', 'waxsubway', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'crayonpop', 'jeonwondiary', 'fourminute', 'psy', 'daybyday', 'ugogirl', 'nobody', 'bulkot',
-  'aileenono', 'apinknono', 'losingmymind', 'twopmtiktok', 'notasingleday', 'imcoming', 'parkhyemyeok', 'jangdanrabbit', 'dreamcatcherjazzbar'];
+  'aileenono', 'apinknono', 'losingmymind', 'twopmtiktok', 'notasingleday', 'imcoming', 'parkhyemyeok', 'jangdanrabbit', 'dreamcatcherjazzbar',
+  'chaeyeon', 'jyphoney', 'hongjinyoung', 'uzikoppa', 'sistar', 'bjedg', 'tiramisu', 'somtang', 'wiggle', 'chong', 'sixbomb', 'delulu', 'luxury', 'kwill'];
 const KPOP_IMAGE = {
   jisoo: 'assets/mv-jisoo-addicted.jpg', dreamcatcherjazzbar: 'assets/mv-dreamcatcher-jazzbar.jpg',
   youngtak: 'assets/mv-youngtak-gogo.jpg',
@@ -245,6 +246,20 @@ const KPOP_IMAGE = {
   losingmymind: 'assets/mv-losingmymind.jpg', twopmtiktok: 'assets/mv-twopmtiktok.jpg',
   notasingleday: 'assets/mv-notasingleday.jpg', imcoming: 'assets/mv-imcoming.jpg'
 ,
+  chaeyeon: 'assets/mv-chaeyeon.jpg',
+  jyphoney: 'assets/mv-jyphoney.jpg',
+  hongjinyoung: 'assets/mv-hongjinyoung.jpg',
+  uzikoppa: 'assets/mv-uzikoppa.jpg',
+  sistar: 'assets/mv-sistar.jpg',
+  bjedg: 'assets/mv-bjedg.jpg',
+  tiramisu: 'assets/mv-tiramisu.jpg',
+  somtang: 'assets/mv-somtang.jpg',
+  wiggle: 'assets/mv-wiggle.jpg',
+  chong: 'assets/mv-chong.jpg',
+  sixbomb: 'assets/mv-sixbomb.jpg',
+  delulu: 'assets/mv-delulu.jpg',
+  luxury: 'assets/mv-luxury.jpg',
+  kwill: 'assets/mv-kwill.jpg',
   yenacatchcatch: 'assets/mv-yena-catchcatch.jpg', lalalsquareeyes: 'assets/mv-lalal-squareeyes.jpg', iublueming: 'assets/mv-iu-blueming.jpg', kdapopstars: 'assets/mv-kda-popstars.jpg', harigwiyomi: 'assets/mv-hari-gwiyomi.jpg', narshapiripapa: 'assets/mv-narsha-piripapa.jpg', asmrzgoodnight: 'assets/mv-asmrz-goodnight.jpg', parkhyemyeok: 'assets/mv-parkhye-myeok.jpg'
 };
 const KPOP_ZH_LINK = {
@@ -278,6 +293,20 @@ const KPOP_ZH_LINK = {
   notasingleday: 'i.y.qq.com/v8/playsong.html?songid=105788099',
   imcoming: 'y.qq.com/n/ryqq_v2/mv/9TmcPIYxyz9'
 ,
+  chaeyeon: 'music.163.com/#/mv?id=10808878',
+  jyphoney: 'music.163.com/song?id=5323726',
+  hongjinyoung: 'music.163.com/mv?id=358267',
+  uzikoppa: 'music.163.com/song?id=2053891068',
+  sistar: 'music.163.com/song?id=26512614',
+  bjedg: 'music.163.com/song?id=1387103692',
+  tiramisu: 'music.163.com/mv?id=523287',
+  somtang: 'music.163.com/song?id=28242212',
+  wiggle: 'music.163.com/mv?id=14711440',
+  chong: 'music.163.com/mv?id=34102',
+  sixbomb: 'music.163.com/mv?id=5289047',
+  delulu: 'music.163.com/song?id=3341445520',
+  luxury: 'music.163.com/song?id=2678565386',
+  kwill: 'music.163.com/mv?id=22667930',
   yenacatchcatch: 'y.qq.com/n/m/detail/mv/index.html?vid=000GMxVt4QLuHu', lalalsquareeyes: 'music.163.com/song?id=2042841789', iublueming: 'music.163.com/mv?id=10903021', kdapopstars: 'music.163.com/mv?id=10785124', harigwiyomi: 'music.163.com/song?id=26418242', narshapiripapa: 'music.163.com/mv?id=33716', asmrzgoodnight: 'music.163.com/mv?id=22601588', parkhyemyeok: 'music.163.com/mv?id=22613552'
 };
 const KPOP_YT_ID = {
@@ -298,6 +327,20 @@ const KPOP_YT_ID = {
   losingmymind: 'NaoZ70RMjC8', twopmtiktok: '0TpU6zoLSfc',
   notasingleday: 'zlm7v_e8Mt8', imcoming: 'yguo9JtpP8w'
 ,
+  chaeyeon: '6bk07g5rcNM',
+  jyphoney: 'BrsXEt0Kv6A',
+  hongjinyoung: 'RYV1s0ylNFM',
+  uzikoppa: 'p-W9FyFqwJA',
+  sistar: 'TJznyplY1Yc',
+  bjedg: 'BnsKxzSM1D0',
+  tiramisu: '3pb0tXvhBhs',
+  somtang: 'hH5lZXm_XMs',
+  wiggle: 'SkRSXFQerZs',
+  chong: 'uSdlduWm4HM',
+  sixbomb: 'nTWzGlowF80',
+  delulu: 'BTlj6Sls7KE',
+  luxury: 'Vkx7634NW3w',
+  kwill: 'PdUiCJnRptk',
   yenacatchcatch: 'ItSKahBISg0', lalalsquareeyes: 'iyRpQZYsbEY', iublueming: 'D1PvIWdJ8xo', kdapopstars: 'UOxkGD8qRB4', harigwiyomi: '7lZebFr-q1o', narshapiripapa: 'C52IdVUJ6OI', asmrzgoodnight: 'FoO7Pmx0bE4', parkhyemyeok: 'oSN3DJBs2h4'
 };
 
@@ -307,12 +350,14 @@ const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'20
   study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', psy:'2012-07-15', daybyday:'2012-07-03', jjarappappa:'2012',
   ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004', waxsubway:'2002-07-04',
   aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
-  notasingleday:'2006-10-13', imcoming:'2006-09-21', parkhyemyeok:'2009-03-24' };
+  notasingleday:'2006-10-13', imcoming:'2006-09-21', parkhyemyeok:'2009-03-24',
+  chaeyeon:'2019-08-20', jyphoney:'2001-06-07', hongjinyoung:'2014-11-06', uzikoppa:'2023-06-10', sistar:'2015-06-22', bjedg:'2019-08-27', tiramisu:'2015-04-29', somtang:'2014-02-05', wiggle:'2015-01-05', chong:'2008-11-13', sixbomb:'2016-02-19', delulu:'2026-01-26', luxury:'2006-02-28', kwill:'2012-10-11' };
 const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', jangdanrabbit:'2025-08-14', dreamcatcherjazzbar:'2020-02-18', girlcrush:'2023-02-05', minnie:'2023-01-26', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunwa:'1999-10-02', misskorea:'2017-09-20',
   catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
   psy:'2012-07-15', daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', waxsubway:'2002-07-04',
   aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
-  notasingleday:'2006-10-13', imcoming:'2006-09-21', yenacatchcatch:'2026-03-11', lalalsquareeyes:'2023-04-29', iublueming:'2019-11-18', kdapopstars:'2018-11-03', harigwiyomi:'2013-02-18', narshapiripapa:'2010-07-08', asmrzgoodnight:'2024-02-29', parkhyemyeok:'2009-03-24' };
+  notasingleday:'2006-10-13', imcoming:'2006-09-21', yenacatchcatch:'2026-03-11', lalalsquareeyes:'2023-04-29', iublueming:'2019-11-18', kdapopstars:'2018-11-03', harigwiyomi:'2013-02-18', narshapiripapa:'2010-07-08', asmrzgoodnight:'2024-02-29', parkhyemyeok:'2009-03-24',
+  chaeyeon:'2019-08-20', jyphoney:'2001-06-07', hongjinyoung:'2014-11-06', uzikoppa:'2023-06-10', sistar:'2015-06-22', bjedg:'2019-08-27', tiramisu:'2015-04-29', somtang:'2014-02-05', wiggle:'2015-01-05', chong:'2008-11-13', sixbomb:'2016-02-19', delulu:'2026-01-26', luxury:'2006-02-28', kwill:'2012-10-11' };
 const MUSIC_DISAMBIG = { zh:'不是李孝利', en:'not Lee Hyori',
   ja:'イ・ヒョリではありません', ko:'이효리가 아닙니다' };
 /* 站长红线：本站不推北韩相关资源，四语页面都不给这类线索。 */
@@ -366,16 +411,22 @@ const SORT_RULES = {
             drama14:2013, drama4:2013, dakter:2013, theattorney:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
     order: [
-      'jangminho', 'jisoo', 'youngtak', 'hangroove', 'yenacatchcatch', 'jangdanrabbit', 'seoeve', 'asmrzgoodnight', 'girlcrush',
-      'minnie', 'lalalsquareeyes', 'dreamcatcherjazzbar', 'zicoanysong', 'nflyingrooftop', 'minty', 'iublueming', 'sospecial',
-      'kdapopstars', 'ussoboy', 'misskorea', 'jflaoshape', 'universe', 'catallena', 'fiestar', 'music1', 'aileenono', 'study', 'apinknono', 'crayonpop', 'jeonwondiary', 'fourminute',
-      'harigwiyomi', 'psy', 'daybyday', 'jjarappappa', 'troublemaker', 'losingmymind', 'kcm', 'twopmtiktok',
-      'narshapiripapa', 'parkhyemyeok', 'nobody', 'ugogirl', 'notasingleday', 'imcoming', 'bulkot', 'milksong', 'waxsubway',
-      'leejunghyunwa'
+      'jangminho', 'jisoo', 'youngtak', 'hangroove', 'yenacatchcatch', 'delulu',
+      'jangdanrabbit', 'seoeve', 'asmrzgoodnight', 'uzikoppa', 'girlcrush', 'minnie',
+      'lalalsquareeyes', 'dreamcatcherjazzbar', 'zicoanysong', 'bjedg', 'chaeyeon', 'nflyingrooftop',
+      'minty', 'iublueming', 'sospecial', 'kdapopstars', 'ussoboy', 'misskorea',
+      'jflaoshape', 'universe', 'sixbomb', 'sistar', 'tiramisu', 'wiggle',
+      'hongjinyoung', 'catallena', 'somtang', 'fiestar', 'music1', 'aileenono',
+      'study', 'apinknono', 'crayonpop', 'jeonwondiary', 'fourminute', 'harigwiyomi',
+      'kwill', 'psy', 'daybyday', 'jjarappappa', 'troublemaker', 'losingmymind',
+      'kcm', 'twopmtiktok', 'narshapiripapa', 'parkhyemyeok', 'chong', 'nobody',
+      'ugogirl', 'notasingleday', 'imcoming', 'luxury', 'bulkot', 'milksong',
+      'waxsubway', 'jyphoney', 'leejunghyunwa'
     ],
     end: '<article class="pick-card dokdo-card">',
     year: { jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, minnie:2023, seoeve:2024, zicoanysong:2020, nflyingrooftop:2019, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, jflaoshape:2017, universe:2016,
-            catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, losingmymind:2010, kcm:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2004, waxsubway:2002, leejunghyunwa:1999, yenacatchcatch:2026, lalalsquareeyes:2023, iublueming:2019, kdapopstars:2018, harigwiyomi:2013, narshapiripapa:2010, parkhyemyeok:2009, asmrzgoodnight:2024, jangdanrabbit:2025, dreamcatcherjazzbar:2020 },
+            catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, losingmymind:2010, kcm:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2004, waxsubway:2002, leejunghyunwa:1999, yenacatchcatch:2026, lalalsquareeyes:2023, iublueming:2019, kdapopstars:2018, harigwiyomi:2013, narshapiripapa:2010, parkhyemyeok:2009, asmrzgoodnight:2024, jangdanrabbit:2025, dreamcatcherjazzbar:2020,
+            chaeyeon:2019, jyphoney:2001, hongjinyoung:2014, uzikoppa:2023, sistar:2015, bjedg:2019, tiramisu:2015, somtang:2014, wiggle:2015, chong:2008, sixbomb:2016, delulu:2026, luxury:2006, kwill:2012 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games', end: 'picks-mobile-games',
     order: ['sololeveling','stellarblade','liesofp','rbeat','blessunleashed',
@@ -3944,6 +3995,26 @@ function verify(state) {
             errors.push(lang + ': lalalsquareeyes 按钮应链到本人频道 YouTube MV');
         }
       }
+      /* 2026-12-15 站长：Minty 大陆无《Rat Chat》MV，中文补网易云单曲页；
+         四语都要带同一歌手的 YouTube Rat Chat 副链接，且用有样式的 pick-link-sub。 */
+      {
+        const actionsOf = (html) => {
+          const m = (html || '').match(/data-i18n="picks\.minty\.actions">([\s\S]*?)<\/div>/);
+          return m ? m[1] : '';
+        };
+        const zhActions = actionsOf(state.source);
+        if (!zhActions.includes('https://music.163.com/song?id=1347672947'))
+          errors.push('zh: minty 缺《Rat Chat》网易云单曲副链接');
+        if (!/在网易云听《Rat Chat》/.test(zhActions))
+          errors.push('zh: minty Rat Chat 副链接须写「听」，不得写「看 MV」');
+        for (const lang of LANGS) {
+          const actions = actionsOf(state.pages[lang]);
+          if (!actions.includes('https://youtu.be/Ch2-Je3ELbY'))
+            errors.push(lang + ': minty 缺 YouTube Rat Chat 副链接');
+          if (!/class="pick-link pick-link-sub"/.test(actions))
+            errors.push(lang + ': minty Rat Chat 副链接须用 pick-link-sub 样式');
+        }
+      }
       /* 2026-12-05 死链：外文页专题入口必须回指中文专题页，不能留在 /en|ja|ko/report/ 下。 */
       for (const lang of LANGS) {
         const page = state.pages[lang] || '';
@@ -4076,8 +4147,8 @@ function verify(state) {
       if (!/15\+/.test(nodes['picks.fiestar.note'] || ''))
         errors.push(lang + ': FIESTAR note 须写明 15+ 自评');
       if (!page.includes('id="fiestar-age-modal"')) errors.push(lang + ': 缺年龄确认弹窗');
-      if ((page.match(/data-age-form/g) || []).length !== 2)
-        errors.push(lang + ': 两个年龄弹窗各须一个表单钩子');
+      if ((page.match(/data-age-form/g) || []).length !== 3)
+        errors.push(lang + ': 三个年龄弹窗各须一个表单钩子');
       for (const h of ['data-age-year','data-age-month','data-age-day'])
         if (!page.includes(h)) errors.push(lang + ': 年龄弹窗缺输入 ' + h);
       if (!page.includes('data-age-error')) errors.push(lang + ': 年龄弹窗缺错误提示位');
@@ -4111,7 +4182,7 @@ function verify(state) {
   }
 
   /* 2026-12-04 站长：GIRLCRUSH 歌词含成人向暗示，四语统一「+」格式：中/英/日 18+、韩文 19+。
-     门槛按 body data-lang 取 18/19；两个弹窗的月/日一律下拉；不核验、不联网、不存储。 */
+     门槛按 body data-lang 取 18/19；三个弹窗的月/日一律下拉；不核验、不联网、不存储。 */
   {
     const pageOf = (lang) => lang === 'zh' ? state.source : (state.pages[lang] || '');
     const GC_KEYS = ['ageModalTitle','ageModalDesc','ageModalYear','ageModalMonth',
@@ -4153,8 +4224,8 @@ function verify(state) {
         errors.push(lang + ': girlcrush note 须保留 18+/19+ 年龄标注');
       const months = page.match(/<select name="month" data-age-month required>[\s\S]*?<\/select>/g) || [];
       const days = page.match(/<select name="day" data-age-day required>[\s\S]*?<\/select>/g) || [];
-      if (months.length !== 2) errors.push(lang + ': 月下拉须两个弹窗各一处，实际 ' + months.length);
-      if (days.length !== 2) errors.push(lang + ': 日下拉须两个弹窗各一处，实际 ' + days.length);
+      if (months.length !== 3) errors.push(lang + ': 月下拉须三个弹窗各一处，实际 ' + months.length);
+      if (days.length !== 3) errors.push(lang + ': 日下拉须三个弹窗各一处，实际 ' + days.length);
       for (const m of months)
         if ((m.match(/<option /g) || []).length !== 12) errors.push(lang + ': 月下拉须 12 个选项');
       for (const d of days)
@@ -4165,7 +4236,13 @@ function verify(state) {
       for (const k of ['ageDenied','ageInvalid','ageFuture'])
         if (!js['picks.girlcrush.' + k]) errors.push(lang + ': girlcrush js 缺键 ' + k);
     }
-    const gcJs = state.appJs.slice(state.appJs.indexOf("var AGE_MIN = (document.body.getAttribute('data-lang')"));
+    /* 第三个门槛(sixbomb)也用了同款 18/19 表达式，断言必须只看 girlcrush 段，
+       否则把 girlcrush 改成 15:15 仍会被 sixbomb 的表达式蒙混过关。 */
+    const gcStart = state.appJs.indexOf("var AGE_MIN = (document.body.getAttribute('data-lang')");
+    /* 截到第二个 AGE_MIN 之前（sixbomb 门槛的起点），不能截到 gate 字符串——
+       那样会把 sixbomb 自己的 18/19 表达式也包进来。 */
+    const gcEnd = state.appJs.indexOf("var AGE_MIN = (document.body.getAttribute('data-lang')", gcStart + 1);
+    const gcJs = state.appJs.slice(gcStart, gcEnd);
     if (!/data-lang'\)\s*===\s*'ko'\)\s*\?\s*19\s*:\s*18/.test(gcJs))
       errors.push('app.js: girlcrush 阈值须按语言取 18/19');
     if (!/var gate = el\.closest\('\[data-age-gate="girlcrush"\]'\);\s*if \(gate\) \{\s*e\.preventDefault\(\)/.test(gcJs))
@@ -4182,7 +4259,66 @@ function verify(state) {
       errors.push('css: 下拉菜单须与输入框共用样式');
   }
 
-  /* 2026-12-04 站长：两个年龄弹窗的年月日一律下拉；年份从 1971 起，
+  /* 2026-12-15 站长：SIX BOMB《10년만 기다려 베이베》MV 18禁（韩国 19禁）独立门槛。
+     girlcrush 钩子有「恰好一处」约束，不能复用，所以另建 sixbomb gate / modal。 */
+  {
+    const pageOf = (lang) => lang === 'zh' ? state.source : (state.pages[lang] || '');
+    const SB_KEYS = ['ageModalTitle','ageModalDesc','ageModalYear','ageModalMonth',
+      'ageModalDay','ageYearBefore','ageModalCancel','ageModalSubmit'];
+    for (const lang of ['zh', ...LANGS]) {
+      const page = pageOf(lang);
+      const nodes = extractNodes(page);
+      const acts = nodes['picks.sixbomb.actions'] || '';
+      if (!/class="pick-link pick-link-featured age-gated-link"/.test(acts))
+        errors.push(lang + ': SIX BOMB 按钮缺 age-gated-link');
+      if (!/data-age-gate="sixbomb"/.test(acts))
+        errors.push(lang + ': SIX BOMB 按钮缺 data-age-gate 钩子');
+      if (/\shref=/.test(acts) || /<a\b/.test(acts))
+        errors.push(lang + ': SIX BOMB 门槛按钮不得使用带 href 的链接');
+      /* 中文页过年龄门后开网易云 MV；外文页只能开 YouTube，大陆链接不得外泄。 */
+      const wantHref = lang === 'zh'
+        ? 'data-age-href="https://music.163.com/mv?id=5289047"'
+        : 'data-age-href="https://youtu.be/nTWzGlowF80"';
+      if (!acts.includes(wantHref))
+        errors.push(lang + ': SIX BOMB 门槛目标错误，应为 ' + wantHref);
+      if ((page.match(/data-age-gate="sixbomb"/g) || []).length !== 1)
+        errors.push(lang + ': SIX BOMB gate 钩子须恰好一处');
+      const BADGE_MARK = { zh:'18+', en:'18+', ja:'18+', ko:'19+' };
+      const badge = nodes['picks.sixbomb.ageBadge'] || '';
+      const badgeText = nodes['picks.sixbomb.ageBadgeText'] || '';
+      if (!/<span class="age-badge" data-i18n="picks\.sixbomb\.ageBadge"/.test(page))
+        errors.push(lang + ': SIX BOMB 卡缺醒目分级徽章');
+      if (!badge.includes(BADGE_MARK[lang]))
+        errors.push(lang + ': SIX BOMB 徽章须写 ' + BADGE_MARK[lang]);
+      if (lang === 'ko' && (/18禁|19금|18\+/.test(badge + badgeText + (nodes['picks.sixbomb.note'] || '')) || !badge.includes('19+')))
+        errors.push('ko: SIX BOMB 韩语页须只用 19+，不得写 18禁/19금/18+');
+      if (!page.includes('id="sixbomb-age-modal"'))
+        errors.push(lang + ': 缺 sixbomb 年龄确认弹窗');
+      for (const k of SB_KEYS)
+        if (!nodes['picks.sixbomb.' + k]) errors.push(lang + ': sixbomb 弹窗缺键 ' + k);
+      const title = nodes['picks.sixbomb.ageModalTitle'] || '';
+      const want = lang === 'ko' ? '19' : '18';
+      if (!title.includes(want)) errors.push(lang + ': sixbomb 标题须写 ' + want);
+    }
+    for (const lang of LANGS) {
+      const js = dict[lang].js || {};
+      for (const k of ['ageDenied','ageInvalid','ageFuture'])
+        if (!js['picks.sixbomb.' + k]) errors.push(lang + ': sixbomb js 缺键 ' + k);
+    }
+    const gcAt = state.appJs.indexOf('data-age-gate="girlcrush"');
+    const sbJs = state.appJs.slice(state.appJs.indexOf(
+      "var AGE_MIN = (document.body.getAttribute('data-lang') === 'ko') ? 19 : 18;", gcAt));
+    if (!/data-lang'\)\s*===\s*'ko'\)\s*\?\s*19\s*:\s*18/.test(sbJs))
+      errors.push('app.js: sixbomb 阈值须按语言取 18/19');
+    if (!/var gate = el\.closest\('\[data-age-gate="sixbomb"\]'\);\s*if \(gate\) \{\s*e\.preventDefault\(\)/.test(sbJs))
+      errors.push('app.js: sixbomb gate 点击须拦截默认跳转');
+    if (!/showError\('picks\.sixbomb\.ageDenied'\)/.test(sbJs))
+      errors.push('app.js: sixbomb 未满须拦截');
+    if (/localStorage|sessionStorage|fetch\s*\(|XMLHttpRequest/.test(sbJs))
+      errors.push('app.js: sixbomb 门槛不得联网或存储');
+  }
+
+  /* 2026-12-04 站长：三个年龄弹窗的年月日一律下拉；年份从 1971 起，
      1970 年及以前并为「1970年之前」；日按月份与闰年收敛，提交时再校验一次。 */
   {
     const pageOf = (lang) => lang === 'zh' ? state.source : (state.pages[lang] || '');
@@ -4190,10 +4326,10 @@ function verify(state) {
     for (const lang of ['zh', ...LANGS]) {
       const page = pageOf(lang);
       const years = page.match(/<select name="year" data-age-year required>[\s\S]*?<\/select>/g) || [];
-      if (years.length !== 2)
-        errors.push(lang + ': 年份下拉须两个弹窗各一处，实际 ' + years.length);
+      if (years.length !== 3)
+        errors.push(lang + ': 年份下拉须三个弹窗各一处，实际 ' + years.length);
       for (const sel of years) {
-        if (!/<option value="before1970" data-i18n="picks\.(fiestar|girlcrush)\.ageYearBefore">/.test(sel))
+        if (!/<option value="before1970" data-i18n="picks\.(fiestar|girlcrush|sixbomb)\.ageYearBefore">/.test(sel))
           errors.push(lang + ': 年份下拉缺「1970年之前」选项');
         if (/(value="19\d{2}"|value="20\d{2}")/.test(sel) && /value="1900"/.test(sel))
           errors.push(lang + ': 年份下拉不得从 1900 起');
@@ -4325,7 +4461,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v12'",
+      "const CACHE = 'why-i-like-korea-v13'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -4643,7 +4779,7 @@ function verify(state) {
       'universe','catallena','fiestar','music1','aileenono','study','apinknono','crayonpop',
       'jeonwondiary','fourminute','psy','daybyday','jjarappappa','troublemaker','losingmymind',
       'kcm','twopmtiktok','nobody','ugogirl','notasingleday','imcoming','bulkot','milksong',
-      'waxsubway','leejunghyunwa','jangdanrabbit','dreamcatcherjazzbar','dokdo','aivideo','1thek','melon'];
+      'waxsubway','leejunghyunwa','jangdanrabbit','dreamcatcherjazzbar','chaeyeon', 'jyphoney', 'hongjinyoung', 'uzikoppa', 'sistar', 'bjedg', 'tiramisu', 'somtang', 'wiggle', 'chong', 'sixbomb', 'delulu', 'luxury', 'kwill', 'dokdo','aivideo','1thek','melon'];
     const WHY_LABEL = { en: '<strong>Why I recommend it</strong>',
       ja: '<strong>おすすめする理由</strong>', ko: '<strong>추천하는 이유</strong>' };
     const kStart = source.indexOf('id="picks-kpop"');
@@ -4846,7 +4982,7 @@ function replBgmLink(code, key, newUrl) {
 }
 const faults = [
 
-  { name: 'app.js cache-buster version dropped', mutate: s => { s.source = s.source.replace('src="assets/app.js?v=6"', 'src="assets/app.js"'); } },
+  { name: 'app.js cache-buster version dropped', mutate: s => { s.source = s.source.replace('src="assets/app.js?v=7"', 'src="assets/app.js"'); } },
   { name: 'parkhye main MV link dropped', mutate: s => { s.source = s.source.replace('music.163.com/mv?id=22613552', 'music.163.com/mv?id=00000000'); } },
   { name: 'parkhye extra song link dropped', mutate: s => { s.source = s.source.replace('music.163.com/song?id=26300126', 'music.163.com/song?id=00000000'); } },
   { name: 'parkhye extra YouTube id swapped', mutate: s => { s.pages.en = s.pages.en.replace('c7KXtINADRo', 'AAAAAAAAAAA'); } },
@@ -6671,7 +6807,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v8 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v12', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v13', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
@@ -6785,7 +6921,7 @@ const faults = [
     s.source = s.source.replace(/<select name="year" data-age-year required>[\s\S]*?<\/select>/, '<input type="number" name="year" data-age-year required>');
   } },
   { name: 'before1970 option removed from Chinese source', mutate: s => {
-    s.source = s.source.replace(/<option value="before1970" data-i18n="picks\.(fiestar|girlcrush)\.ageYearBefore">[^<]*<\/option>/g, '');
+    s.source = s.source.replace(/<option value="before1970" data-i18n="picks\.(fiestar|girlcrush|sixbomb)\.ageYearBefore">[^<]*<\/option>/g, '');
   } },
   { name: 'before1970 copy removed from foreign dictionaries', mutate: s => {
     for (const lang of LANGS) {
