@@ -227,7 +227,7 @@ const AI_NOTE = {
 
 const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minnie', 'minty', 'seoeve', 'zicoanysong', 'jflaoshape', 'ussoboy', 'sospecial', 'milksong', 'waxsubway', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'crayonpop', 'jeonwondiary', 'fourminute', 'psy', 'daybyday', 'ugogirl', 'nobody', 'bulkot',
   'aileenono', 'apinknono', 'losingmymind', 'twopmtiktok', 'notasingleday', 'imcoming', 'parkhyemyeok', 'jangdanrabbit', 'dreamcatcherjazzbar',
-  'chaeyeon', 'jyphoney', 'hongjinyoung', 'uzikoppa', 'sistar', 'bjedg', 'tiramisu', 'somtang', 'wiggle', 'chong', 'sixbomb', 'delulu', 'luxury', 'kwill'];
+  'chaeyeon', 'jyphoney', 'hongjinyoung', 'uzikoppa', 'sistar', 'bjedg', 'tiramisu', 'somtang', 'wiggle', 'chong', 'sixbomb', 'delulu', 'luxury', 'kwill', 'kissoflifegreedy'];
 const KPOP_IMAGE = {
   jisoo: 'assets/mv-jisoo-addicted.jpg', dreamcatcherjazzbar: 'assets/mv-dreamcatcher-jazzbar.jpg',
   youngtak: 'assets/mv-youngtak-gogo.jpg',
@@ -260,6 +260,7 @@ const KPOP_IMAGE = {
   delulu: 'assets/mv-delulu.jpg',
   luxury: 'assets/mv-luxury.jpg',
   kwill: 'assets/mv-kwill.jpg',
+  kissoflifegreedy: 'assets/mv-kissoflife-greedy.jpg',
   yenacatchcatch: 'assets/mv-yena-catchcatch.jpg', lalalsquareeyes: 'assets/mv-lalal-squareeyes.jpg', iublueming: 'assets/mv-iu-blueming.jpg', kdapopstars: 'assets/mv-kda-popstars.jpg', harigwiyomi: 'assets/mv-hari-gwiyomi.jpg', narshapiripapa: 'assets/mv-narsha-piripapa.jpg', asmrzgoodnight: 'assets/mv-asmrz-goodnight.jpg', parkhyemyeok: 'assets/mv-parkhye-myeok.jpg'
 };
 const KPOP_ZH_LINK = {
@@ -307,6 +308,7 @@ const KPOP_ZH_LINK = {
   delulu: 'music.163.com/song?id=3341445520',
   luxury: 'music.163.com/song?id=2678565386',
   kwill: 'music.163.com/mv?id=22667930',
+  kissoflifegreedy: 'music.163.com/mv?id=34822808',
   yenacatchcatch: 'y.qq.com/n/m/detail/mv/index.html?vid=000GMxVt4QLuHu', lalalsquareeyes: 'music.163.com/song?id=2042841789', iublueming: 'music.163.com/mv?id=10903021', kdapopstars: 'music.163.com/mv?id=10785124', harigwiyomi: 'music.163.com/song?id=26418242', narshapiripapa: 'music.163.com/mv?id=33716', asmrzgoodnight: 'music.163.com/mv?id=22601588', parkhyemyeok: 'music.163.com/mv?id=22613552'
 };
 const KPOP_YT_ID = {
@@ -341,18 +343,19 @@ const KPOP_YT_ID = {
   delulu: 'BTlj6Sls7KE',
   luxury: 'Vkx7634NW3w',
   kwill: 'PdUiCJnRptk',
+  kissoflifegreedy: '9AzCkUyVmdE',
   yenacatchcatch: 'ItSKahBISg0', lalalsquareeyes: 'iyRpQZYsbEY', iublueming: 'D1PvIWdJ8xo', kdapopstars: 'UOxkGD8qRB4', harigwiyomi: '7lZebFr-q1o', narshapiripapa: 'C52IdVUJ6OI', asmrzgoodnight: 'FoO7Pmx0bE4', parkhyemyeok: 'oSN3DJBs2h4'
 };
 
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
-const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', jangdanrabbit:'2025-08-14', dreamcatcherjazzbar:'2020-02-18', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunwa:'1999-10-02', nflyingrooftop:'2019-01-02', kcm:'2010-06', minty:'2019', sospecial:'2018',
+const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', kissoflifegreedy:'2026-11-25', hangroove:'2026-04-08', jangdanrabbit:'2025-08-14', dreamcatcherjazzbar:'2020-02-18', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunwa:'1999-10-02', nflyingrooftop:'2019-01-02', kcm:'2010-06', minty:'2019', sospecial:'2018',
   ussoboy:'2017-11-16', misskorea:'2017-09-20', catallena:'2014-03-12', fiestar:'2013-11-01', music1:'2013-10-30',
   study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', psy:'2012-07-15', daybyday:'2012-07-03', jjarappappa:'2012',
   ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004', waxsubway:'2002-07-04',
   aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
   notasingleday:'2006-10-13', imcoming:'2006-09-21', parkhyemyeok:'2009-03-24',
   chaeyeon:'2019-08-20', jyphoney:'2001-06-07', hongjinyoung:'2014-11-06', uzikoppa:'2023-06-10', sistar:'2015-06-22', bjedg:'2019-08-27', tiramisu:'2015-04-29', somtang:'2014-02-05', wiggle:'2015-01-05', chong:'2008-11-13', sixbomb:'2016-02-19', delulu:'2026-01-26', luxury:'2006-02-28', kwill:'2012-10-11' };
-const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', hangroove:'2026-04-08', jangdanrabbit:'2025-08-14', dreamcatcherjazzbar:'2020-02-18', girlcrush:'2023-02-05', minnie:'2023-01-26', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunwa:'1999-10-02', misskorea:'2017-09-20',
+const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', kissoflifegreedy:'2026-11-25', hangroove:'2026-04-08', jangdanrabbit:'2025-08-14', dreamcatcherjazzbar:'2020-02-18', girlcrush:'2023-02-05', minnie:'2023-01-26', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunwa:'1999-10-02', misskorea:'2017-09-20',
   catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
   psy:'2012-07-15', daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', waxsubway:'2002-07-04',
   aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
@@ -411,7 +414,7 @@ const SORT_RULES = {
             drama14:2013, drama4:2013, dakter:2013, theattorney:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
     order: [
-      'jangminho', 'jisoo', 'youngtak', 'hangroove', 'yenacatchcatch', 'delulu',
+      'kissoflifegreedy', 'jangminho', 'jisoo', 'youngtak', 'hangroove', 'yenacatchcatch', 'delulu',
       'jangdanrabbit', 'seoeve', 'asmrzgoodnight', 'uzikoppa', 'girlcrush', 'minnie',
       'lalalsquareeyes', 'dreamcatcherjazzbar', 'zicoanysong', 'bjedg', 'chaeyeon', 'nflyingrooftop',
       'minty', 'iublueming', 'sospecial', 'kdapopstars', 'ussoboy', 'misskorea',
@@ -424,7 +427,7 @@ const SORT_RULES = {
       'waxsubway', 'jyphoney', 'leejunghyunwa'
     ],
     end: '<article class="pick-card dokdo-card">',
-    year: { jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, minnie:2023, seoeve:2024, zicoanysong:2020, nflyingrooftop:2019, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, jflaoshape:2017, universe:2016,
+    year: { kissoflifegreedy:2026, jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, minnie:2023, seoeve:2024, zicoanysong:2020, nflyingrooftop:2019, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, jflaoshape:2017, universe:2016,
             catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, losingmymind:2010, kcm:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2004, waxsubway:2002, leejunghyunwa:1999, yenacatchcatch:2026, lalalsquareeyes:2023, iublueming:2019, kdapopstars:2018, harigwiyomi:2013, narshapiripapa:2010, parkhyemyeok:2009, asmrzgoodnight:2024, jangdanrabbit:2025, dreamcatcherjazzbar:2020,
             chaeyeon:2019, jyphoney:2001, hongjinyoung:2014, uzikoppa:2023, sistar:2015, bjedg:2019, tiramisu:2015, somtang:2014, wiggle:2015, chong:2008, sixbomb:2016, delulu:2026, luxury:2006, kwill:2012 },
     date: MUSIC_DATE },
@@ -4525,7 +4528,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v16'",
+      "const CACHE = 'why-i-like-korea-v17'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -4838,7 +4841,7 @@ function verify(state) {
   /* 1h. 2026-12-07 站长：K-pop 区每张卡都必须有「为什么推荐」段落，四语同步。
      规则写死在断言里：新增卡漏写、外文缺键、标签没翻译、中文标签泄漏，一律判红。 */
   {
-    const WHY_SLUGS = ['jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie',
+    const WHY_SLUGS = ['kissoflifegreedy','jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie',
       'zicoanysong','nflyingrooftop','minty','sospecial','ussoboy','misskorea','jflaoshape',
       'universe','catallena','fiestar','music1','aileenono','study','apinknono','crayonpop',
       'jeonwondiary','fourminute','psy','daybyday','jjarappappa','troublemaker','losingmymind',
@@ -5714,6 +5717,12 @@ const faults = [
   } },
   { name: 'kpop Chinese page uses YouTube', mutate: s => {
     s.source = s.source.replace(KPOP_ZH_LINK.minty, 'https://youtu.be/6rzemizJoNQ');
+  } },
+  { name: 'KISS OF LIFE Greedy mainland MV id swapped', mutate: s => {
+    s.source = s.source.replace('music.163.com/mv?id=34822808', 'music.163.com/mv?id=34822862');
+  } },
+  { name: 'KISS OF LIFE Greedy YouTube id swapped', mutate: s => {
+    s.dict.en.html['picks.kissoflifegreedy.actions'] = '<a class="pick-link pick-link-featured" href="https://youtu.be/ymSpQTtytTc" target="_blank" rel="noopener noreferrer">Watch</a>';
   } },
   { name: 'kpop foreign page uses QQ Music', mutate: s => {
     s.dict.en.html['picks.seoeve.actions'] = '<a class="pick-link pick-link-featured" href="https://y.qq.com/n/m/detail/mv/index.html?vid=004AWNv33sYmI4" target="_blank" rel="noopener noreferrer">QQ</a>';
@@ -6875,7 +6884,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v16', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v17', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');

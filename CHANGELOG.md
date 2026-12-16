@@ -1,3 +1,12 @@
+## 2026-12-16 · 待提交 · 新增 KISS OF LIFE《Greedy》MV 卡片（四语）
+
+- 站长给网易云 MV 链接 `music.163.com/mv?id=34822808`（`uct2` 分享参数去掉）。实查网易云 API：曲名 `[MV] Greedy`、歌手 KISS OF LIFE、发行 2026-11-25、时长 3:16 —— **是 MV 不是 song**，中文按钮写「在网易云看 MV（大陆通道）」，避免重蹈「歌误标 MV」的覆辙。
+- 海外三语走官方 YouTube `9AzCkUyVmdE`（oEmbed 核实：标题 `KISS OF LIFE (키스오브라이프) 'Greedy' Official Music Video`、频道 `KISS OF LIFE`）；另一个 `ymSpQTtytTc` 是 1theK 频道，不采用。
+- 新卡 `kissoflifegreedy` 排在音乐区最前（2026-11-25 晚于张民皓 2026-11-24）；`index.html` + `assets/i18n.js` 四语 8 键齐全；新增封面 jpg/webp（网易云 3840×2160 原图压到 1280×720）。
+- 图片预算 9MB 原只剩 17KB 余量：按校验脚本自身建议，把两张未上 MD5 锁的大图 `mv-somtang.jpg`（164→66KB）、`mv-dreamcatcher-jazzbar.jpg`（160→54KB）重编码到长边 900，总量降到 8.75MB、留 259KB 余量。
+- `verify-i18n.mjs`：加入 KPOP_SLUGS/IMAGE/ZH_LINK/YT_ID、MUSIC_DATE(+TEXT)、SORT_RULES 排序与年份、WHY_SLUGS；加 2 条故障注入（串错 MV id / 换错 YouTube id），子集自测 2/2 判红。缓存 v16→v17。
+- 校验：`VERIFY OK`、全量 self-test、friend-cards、readme-i18n 全绿；四语 README「最近一笔」同步。
+
 ## 2026-12-16 · dfe4fe9 · 脸红专题补「韩语社区的声音」一节
 
 - 站长给两张韩语 YouTube 评论区截图，要求优化脸红专题（report/bolbbalgan4/），之前内容不删、最多去重。截图里多条评论谈到 Bolbbalgan4 与智润离开、网络恶评，正好补上专题原来缺的社区视角。

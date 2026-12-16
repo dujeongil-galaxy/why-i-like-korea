@@ -12,6 +12,7 @@
 window.SITE_I18N = {
   zh: {
     attr: {
+      'picks.kissoflifegreedy.imageAlt': 'KISS OF LIFE《Greedy》官方 MV 缩略图',
       'picks.chaeyeon.imageAlt': '最美的期待 / 空空如也（韩文版） 缩略图',
       'picks.jyphoney.imageAlt': 'Honey 缩略图',
       'picks.hongjinyoung.imageAlt': '산다는 건（Cheer Up）/ 부기맨（Boogie Man） 缩略图',
@@ -173,6 +174,13 @@ window.SITE_I18N = {
 
   en: {
     html: {
+      'picks.kissoflifegreedy.label': 'Korean music · 2026',
+      'picks.kissoflifegreedy.title': 'KISS OF LIFE (키스오브라이프) — Greedy',
+      'picks.kissoflifegreedy.desc': 'Korean girl group KISS OF LIFE\'s winter digital single "Greedy", released 2026-11-25 — their first winter comeback after "SWEAT". The official MV was published on the KISS OF LIFE channel and runs 3 minutes 16 seconds.',
+      'picks.kissoflifegreedy.why': '<strong>Why I recommend it</strong>This one turns "wanting more" into a small winter wish, a medium-tempo pop track with strings that feels more relaxed than their earlier summer songs. If you want a fresh entry point into late-2026 K-pop girl groups, this is the most direct one.',
+      'picks.kissoflifegreedy.actions': '<a class="pick-link pick-link-featured" href="https://youtu.be/9AzCkUyVmdE" target="_blank" rel="noopener noreferrer">Watch the MV on YouTube</a>',
+      'picks.kissoflifegreedy.note': 'Watch the official MV on YouTube. Released 2026-11-25.',
+      'picks.kissoflifegreedy.imageCredit': 'Image: NetEase Cloud official MV cover (KISS OF LIFE)',
       'picks.chaeyeon.label': 'Korean music · 2019',
       'picks.chaeyeon.title': 'Chae Yeon (채연) — The Most Beautiful Expectation / Empty Heart (Korean ver.)',
       'picks.chaeyeon.desc': 'Two Chinese-market releases by Korean singer Chae Yeon (채연): the Korean version of "The Most Beautiful Expectation" (2018-11-22, from her 15th-anniversary EP "Bazzaya", self-written lyrics) and "Empty Heart (Korean ver.) / 텅텅빈맘" (2019-08-20 digital single). Same artist, collected on one card.',
@@ -1310,6 +1318,7 @@ window.SITE_I18N = {
       'picks.search.pc.aria': 'Search PC games',
       'picks.search.mobile.aria': 'Search mobile games',
       'picks.minty.imageAlt': 'Official MV thumbnail for Minty — Arcadia',
+      'picks.kissoflifegreedy.imageAlt': 'Official MV thumbnail for KISS OF LIFE — Greedy',
       'picks.jangminho.imageAlt': 'Official MV thumbnail for Jang Min Ho — 산, 삶',
       'picks.jisoo.imageAlt': 'Official MV thumbnail for JISOO — ADDICTED',
       'picks.youngtak.imageAlt': 'Official video thumbnail for YOUNGTAK — 꺾어 (GOGO) Suit Dance',
@@ -1386,6 +1395,13 @@ window.SITE_I18N = {
 
   ja: {
     html: {
+      'picks.kissoflifegreedy.label': '韓国音楽 · 2026',
+      'picks.kissoflifegreedy.title': 'KISS OF LIFE（キスオブライフ）— Greedy',
+      'picks.kissoflifegreedy.desc': '韓国のガールズグループ KISS OF LIFE のウィンターデジタルシングル「Greedy」。2026-11-25 公開で、「SWEAT」以来の初のウィンターカムバック。公式 MV は KISS OF LIFE チャンネルで公開され、長さは 3 分 16 秒。',
+      'picks.kissoflifegreedy.why': '<strong>おすすめする理由</strong>「もっと欲しい」という気持ちを冬の小さな願いとして書いた一曲。ストリングスを効かせたミディアムテンポのポップで、過去のサマーソングよりリラックスした雰囲気。2026 年末の最新 K-pop ガールズグループを試すなら、まずこれ。',
+      'picks.kissoflifegreedy.actions': '<a class="pick-link pick-link-featured" href="https://youtu.be/9AzCkUyVmdE" target="_blank" rel="noopener noreferrer">YouTube で MV を見る</a>',
+      'picks.kissoflifegreedy.note': '公式 MV は YouTube で公開。2026-11-25 公開。',
+      'picks.kissoflifegreedy.imageCredit': '画像：NetEase Cloud 公式 MV カバー（KISS OF LIFE）',
       'picks.chaeyeon.label': '韓国音楽 · 2019',
       'picks.chaeyeon.title': '蔡妍（채연）— 最美の期待 / 空空如也（韓国語版）',
       'picks.chaeyeon.desc': '韓国歌手 蔡妍（채연）の中国市場向け2作品：「最美の期待」韓国語版（2018-11-22、15周年記念EP「Bazzaya」収録、本人作詞）と「空空如也」韓国語版「텅텅빈맘」（2019-08-20 デジタルシングル）。同じ歌手を1枚にまとめました。',
@@ -2524,6 +2540,7 @@ window.SITE_I18N = {
       'picks.search.pc.aria': 'PCゲームを検索',
       'picks.search.mobile.aria': 'スマホゲームを検索',
       'picks.minty.imageAlt': 'Minty「Arcadia」公式 MV サムネイル',
+      'picks.kissoflifegreedy.imageAlt': 'KISS OF LIFE「Greedy」公式 MV サムネイル',
       'picks.jangminho.imageAlt': 'Jang Min Ho「산, 삶」公式 MV サムネイル',
       'picks.jisoo.imageAlt': 'JISOO「ADDICTED」公式 MV サムネイル',
       'picks.youngtak.imageAlt': 'YOUNGTAK「꺾어（GOGO）」スーツダンス公式動画サムネイル',
@@ -2600,6 +2617,13 @@ window.SITE_I18N = {
 
   ko: {
     html: {
+      'picks.kissoflifegreedy.label': '한국 음악 · 2026',
+      'picks.kissoflifegreedy.title': 'KISS OF LIFE(키스오브라이프) — Greedy',
+      'picks.kissoflifegreedy.desc': '한국 걸그룹 KISS OF LIFE의 겨울 디지털 싱글 「Greedy」. 2026-11-25 공개로, 「SWEAT」 이후 첫 겨울 컴백입니다. 공식 MV는 KISS OF LIFE 채널에서 공개되었고 길이는 3분 16초입니다.',
+      'picks.kissoflifegreedy.why': '<strong>추천하는 이유</strong>: 「더 갖고 싶다」는 마음을 겨울의 작은 소망으로 쓴 곡입니다. 스트링을 얹은 미디엄 템포 팝으로, 예전의 여름 곡보다 느긋한 분위기입니다. 2026년 말 최신 K-pop 걸그룹을 접하려면 이 곡이 가장 빠른 길입니다.',
+      'picks.kissoflifegreedy.actions': '<a class="pick-link pick-link-featured" href="https://youtu.be/9AzCkUyVmdE" target="_blank" rel="noopener noreferrer">YouTube에서 MV 보기</a>',
+      'picks.kissoflifegreedy.note': '공식 MV는 YouTube에 있습니다. 2026-11-25 공개.',
+      'picks.kissoflifegreedy.imageCredit': '이미지: NetEase Cloud 공식 MV 커버 (KISS OF LIFE)',
       'picks.chaeyeon.label': '한국 음악 · 2019',
       'picks.chaeyeon.title': '채연 — 가장 아름다운 기대 / 텅텅빈맘',
       'picks.chaeyeon.desc': '한국 가수 채연의 중국 시장용 두 곡: "가장 아름다운 기대" 한국어 버전(2018-11-22, 데뷔 15주년 EP "Bazzaya" 수록, 직접 작사)과 "텅텅빈맘"(2019-08-20 디지털 싱글). 같은 가수의 두 곡을 한 장에 모았습니다.',
@@ -3738,6 +3762,7 @@ window.SITE_I18N = {
       'picks.search.pc.aria': 'PC 게임 검색',
       'picks.search.mobile.aria': '모바일 게임 검색',
       'picks.minty.imageAlt': 'Minty 「Arcadia」 공식 MV 썸네일',
+      'picks.kissoflifegreedy.imageAlt': 'KISS OF LIFE 「Greedy」 공식 MV 썸네일',
       'picks.jangminho.imageAlt': 'Jang Min Ho 「산, 삶」 공식 MV 썸네일',
       'picks.jisoo.imageAlt': 'JISOO 〈ADDICTED〉 공식 MV 썸네일',
       'picks.youngtak.imageAlt': '영탁 〈꺾어 (GOGO)〉 수트 댄스 공식 영상 썸네일',

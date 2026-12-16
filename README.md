@@ -133,5 +133,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：脸红专题补「韩语社区的声音」一节——YouTube 评论留言单列，注明网友观点、不作事实，之前内容全留；校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔：新增 KISS OF LIFE《Greedy》MV 卡片——中文网易云看 MV、海外 YouTube 官方频道，四语同步、缓存 v17、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
 

@@ -133,4 +133,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent: the Bolbbalgan4 report gained a "Korean community voices" section — YouTube comments listed separately as netizen opinions, not facts; all earlier content kept, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).
+Most recent: added a KISS OF LIFE "Greedy" MV card — NetEase Cloud MV for mainland China, official YouTube for other regions; four languages updated, cache v17, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).

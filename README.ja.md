@@ -133,4 +133,4 @@ python -m http.server 8000
 
 変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。
 
-直近の1件：脸红思春期の特設ページに「韓国コミュニティの声」節を追加。YouTube コメントをネットユーザーの意見として単独掲載し事実とは扱わず、既存内容はすべて保持、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。
+直近の1件：KISS OF LIFE「Greedy」MV カードを追加。中国語ページは NetEase Cloud の MV、その他は公式 YouTube、4言語同期、キャッシュ v17、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。

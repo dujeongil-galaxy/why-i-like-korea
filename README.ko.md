@@ -133,4 +133,4 @@ python -m http.server 8000
 
 변경 사항과 실제 커밋 번호는 [CHANGELOG.md](CHANGELOG.md)를, 겪은 문제는 [PITFALLS.md](PITFALLS.md)를 참조하세요.
 
-가장 최근 항목: 볼빨간사춘기 특집 페이지에 '한국 커뮤니티의 목소리' 절을 추가했습니다. YouTube 댓글을 네티즌 의견으로 별도 게재하고 사실로 취급하지 않으며, 기존 내용은 모두 유지, 전체 검증 통과. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.
+가장 최근 항목: KISS OF LIFE 「Greedy」 MV 카드를 추가했습니다. 중국어 페이지는 NetEase Cloud MV, 그 외 지역은 공식 YouTube, 4개 언어 동기화, 캐시 v17, 전체 검증 통과. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.
