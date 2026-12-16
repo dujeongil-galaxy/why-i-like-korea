@@ -133,5 +133,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：Stellar 专题 Marionette 备注中文译名「提线木偶」，只在专题页首现处加、其余保持原名，加锁校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔：Stellar 与脸红两篇专题删掉「对照……的写法」这种写给维护者的编辑口吻，改成读者视角的相关专题引导，互链保留、加锁校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
 

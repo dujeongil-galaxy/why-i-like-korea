@@ -133,4 +133,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent: the Stellar report now glosses "Marionette" with its Chinese translation (提线木偶) at first mention; other mentions unchanged, checks pass. See [CHANGELOG.md](./CHANGELOG.md).
+Most recent: removed editor-facing "compare the writing of..." wording from the Stellar and Bolbbalgan4 reports, replaced with reader-facing related-topic links; checks pass. See [CHANGELOG.md](./CHANGELOG.md).

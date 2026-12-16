@@ -133,4 +133,4 @@ python -m http.server 8000
 
 変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。
 
-直近の1件：Stellar 特設ページで「Marionette」に中国語訳（提线木偶）を初出箇所のみ追記、他は原名のまま、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。
+直近の1件：Stellar と脸红の特設ページから「〜の書き方を比較」という編集者向け表現を削除し、読者向けの関連トピック案内に変更、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。

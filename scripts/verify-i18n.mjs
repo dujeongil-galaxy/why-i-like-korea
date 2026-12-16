@@ -3953,6 +3953,9 @@ function verify(state) {
             errors.push('report/bolbbalgan4: 缺与 minty/tara 专题页的互链');
           if (!rep.includes('../../index.html#picks-kpop'))
             errors.push('report/bolbbalgan4: 缺回到 K-pop 卡片的链接');
+          /* 2026-12-16 站长：删掉「对照……的写法」这种写给维护者看的编辑口吻，改读者视角。 */
+          if (/对照[\s\S]{0,120}的写法|两篇专题的写法/.test(rep))
+            errors.push('report/bolbbalgan4: 不得出现「对照……的写法」编辑口吻');
           /* 2026-12-16 站长：截图里的韩语 YouTube 社区评论补进专题，网友留言单列、不作事实。
              新章节 #community 必在、且必须保留「不列为事实」边界声明与去重视说明。 */
           for (const token of ['id="community"', '韩语社区的声音', 'YouTube 评论区',
@@ -3985,6 +3988,9 @@ function verify(state) {
           if (!rep.includes('href="../bolbbalgan4/"') || !rep.includes('href="../minty/"') || !rep.includes('href="../tara/"'))
             errors.push('report/stellar: 缺与其他专题页的互链');
           if (!rep.includes('../../index.html#picks-kpop')) errors.push('report/stellar: 缺回到 K-pop 卡片的链接');
+          /* 2026-12-16 站长：删掉「对照……的写法」这种写给维护者看的编辑口吻，改读者视角。 */
+          if (/对照[\s\S]{0,120}的写法|两篇专题的写法/.test(rep))
+            errors.push('report/stellar: 不得出现「对照……的写法」编辑口吻');
           if (!state.sitemap.includes('/report/stellar/')) errors.push('sitemap 缺 report/stellar/ 条目');
         }
       }
@@ -6650,6 +6656,12 @@ const faults = [
   } },
   { name: 'stellar report Marionette translation note dropped', mutate: s => {
     s.reportStellar = s.reportStellar.replace('《Marionette（提线木偶）》', '《Marionette》');
+  } },
+  { name: 'report reintroduces editor-facing 对照写法 wording', mutate: s => {
+    s.reportStellar = s.reportStellar.replace('想继续看同类的 K-pop 争议专题，可以读',
+      '本页也可以对照');
+    s.reportStellar = s.reportStellar.replace('与 <a href="../tara/">T-ara 事件始末</a>。</p>',
+      '与 <a href="../tara/">T-ara 事件始末</a>的写法。</p>');
   } },
   { name: 'stellar report link removed from cards', mutate: s => {
     s.source = s.source.replace('href="report/stellar/"', 'href="#"');
