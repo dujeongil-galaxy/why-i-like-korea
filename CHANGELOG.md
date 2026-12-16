@@ -1,3 +1,10 @@
+## 2026-12-16 · fce1a26 · AI 视频卡追加 조선힙스터 频道副链接
+
+- 站长指定：在独岛卡旁的 AI 视频卡（조선힙스터《도포자락 Flow》）按钮区，追加原频道 YouTube 链接 `@조선힙스터`，四语按钮各加一条 `pick-link-sub` 副链接（中/英/日/韩文案各自本地化），原单曲视频主按钮保留不动。
+-  Channel URL 用站长给的 URL-encoded 形式，实测 HTTP 200。四语页面各恰好一处该链接。
+- `sw.js` 缓存 v13→v14；校验脚本同步 SW token 与故障注入版本串，并新增四语断言：aivideo 必须带频道副链接、用 `pick-link-sub` 样式、主视频按钮仍在（防回退）。
+- 校验：`VERIFY OK`、SELF-TEST 638/638；friend-cards、readme-i18n 全绿。四语 README「最近一笔」同步。
+
 ## 2026-12-15 · c0d9c26 · 音乐区批量新增 14 张歌曲卡（含合并、年龄门槛与 Minty 补链）
 
 - 站长一次性给出 19 条网易云 song/mv 链接，按「同一个人合卡、`（分隔符）` 及四逗号 `，，，，` 分组」整理为 14 张卡：蔡妍（MV《最美的期待》+《空空如也》韩文版 song）、J.Y. Park（Honey song）、洪真英（《산다는 건》+《부기맨》两条 MV）、Uzi (KOR)、SISTAR（《바빠》song +《SHAKE IT》MV）、BJ엣지、We Are the Night、풍뎅이、HELLOVENUS、白智英、Six Bomb、KiiiKiii、한나、K.Will。每条按网易云实际字段决定中文按钮：MV 页写「看 MV」，song 页写「听歌」，不复制 MV 模板（Lalal 误标已在本站立过规矩）。

@@ -133,4 +133,4 @@ python -m http.server 8000
 
 変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。
 
-直近の1件：音楽区に14枚の歌曲カードを一括追加（同一歌手は1枚に統合、発売日順）、Six Bomb に独立した18+/韓国19+の年齢確認、Minty に「Rat Chat」副リンクを4言語で追加。キャッシュ v13 に更新し全検証パス。 完全な説明は [CHANGELOG.md](./CHANGELOG.md) を参照。
+直近の1件：AI 動画カード（朝鮮ヒップスター「道袍の裾 Flow」）に元チャンネルの YouTube 副リンクを4言語で追加。キャッシュ v14、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。

@@ -133,4 +133,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent: added 14 K-pop cards in one batch (same-artist merges, release-date ordering), a dedicated 18+/KR-19+ age gate for Six Bomb, and Minty's "Rat Chat" sub-link in all four languages; cache bumped to v13 and all checks pass. See [CHANGELOG.md](./CHANGELOG.md) for the full description.
+Most recent: the AI video card (Joseon Hipster - Flow) now links to its original YouTube channel in all four languages; cache bumped to v14, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).
