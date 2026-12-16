@@ -1,4 +1,4 @@
-## 2026-12-16 · 待提交 · Stellar 专题 Marionette 备注中文译名
+## 2026-12-16 · b171c22 · Stellar 专题 Marionette 备注中文译名
 
 - 站长：Marionette 麻烦备注（提线木偶），中文翻译就是这个。确认译名正确（marionette = 提线木偶）。
 - 按站长选定范围：只改 Stellar 专题页 `report/stellar/`，全文首次出现处（首屏导语）写《Marionette（提线木偶）》，其余多处出现保持原名避免满屏重复；主站《学习吧》卡片与英/日/韩三页不动。
