@@ -1,4 +1,4 @@
-## 2026-12-16 · 待提交 · 新增 KISS OF LIFE《Greedy》MV 卡片（四语）
+## 2026-12-16 · 93774f8 · 新增 KISS OF LIFE《Greedy》MV 卡片（四语）
 
 - 站长给网易云 MV 链接 `music.163.com/mv?id=34822808`（`uct2` 分享参数去掉）。实查网易云 API：曲名 `[MV] Greedy`、歌手 KISS OF LIFE、发行 2026-11-25、时长 3:16 —— **是 MV 不是 song**，中文按钮写「在网易云看 MV（大陆通道）」，避免重蹈「歌误标 MV」的覆辙。
 - 海外三语走官方 YouTube `9AzCkUyVmdE`（oEmbed 核实：标题 `KISS OF LIFE (키스오브라이프) 'Greedy' Official Music Video`、频道 `KISS OF LIFE`）；另一个 `ymSpQTtytTc` 是 1theK 频道，不采用。
