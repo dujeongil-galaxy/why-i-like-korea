@@ -3950,6 +3950,14 @@ function verify(state) {
             errors.push('report/bolbbalgan4: 缺与 minty/tara 专题页的互链');
           if (!rep.includes('../../index.html#picks-kpop'))
             errors.push('report/bolbbalgan4: 缺回到 K-pop 卡片的链接');
+          /* 2026-12-16 站长：截图里的韩语 YouTube 社区评论补进专题，网友留言单列、不作事实。
+             新章节 #community 必在、且必须保留「不列为事实」边界声明与去重视说明。 */
+          for (const token of ['id="community"', '韩语社区的声音', 'YouTube 评论区',
+                               'ji-ik4ex', '网友留言', '不列为事实', '已去重',
+                               'href="#community"'])
+            if (!rep.includes(token)) errors.push('report/bolbbalgan4: 缺社区声音章节 "' + token + '"');
+          if (!/患上焦虑症[\s\S]{0,240}网友说法/.test(rep))
+            errors.push('report/bolbbalgan4: 社区留言的未证实说法缺边界声明');
           if (!state.sitemap.includes('/report/bolbbalgan4/'))
             errors.push('sitemap 缺 report/bolbbalgan4/ 条目');
         }
@@ -6614,6 +6622,10 @@ const faults = [
   { name: 'bol4 report page removed', mutate: s => { s.reportBol4 = ''; } },
   { name: 'bol4 report YouTube source dropped', mutate: s => { s.reportBol4 = s.reportBol4.split('s1dTRTi3qsI').join('REMOVED'); } },
   { name: 'bol4 report guess turned into verdict', mutate: s => { s.reportBol4 = s.reportBol4.replace('不替当事人下结论', '收入分配不均属实'); } },
+  /* 2026-12-16：删掉韩语社区声音整节必须判红 */
+  { name: 'bol4 report YouTube community section removed', mutate: s => {
+    s.reportBol4 = s.reportBol4.replace(/<section id="community">[\s\S]*?<\/section>/, '');
+  } },
   { name: 'bol4 report song buttons removed', mutate: s => {
     s.reportBol4 = s.reportBol4.replace(/<div class="pick-actions">[\s\S]*?<\/div>/, '');
   } },

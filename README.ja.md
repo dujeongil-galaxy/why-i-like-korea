@@ -133,4 +133,4 @@ python -m http.server 8000
 
 変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。
 
-直近の1件：「出租车司机（タクシードライバー）」の Prime Video リンクが誤って「哦！文姫」に飛んでいた問題を修正。誤った gti を本作品の `12b18190` に4言語すべてで差し替え、誤リンク検知を追加、キャッシュ v16、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。
+直近の1件：脸红思春期の特設ページに「韓国コミュニティの声」節を追加。YouTube コメントをネットユーザーの意見として単独掲載し事実とは扱わず、既存内容はすべて保持、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。

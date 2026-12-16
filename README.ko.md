@@ -133,4 +133,4 @@ python -m http.server 8000
 
 변경 사항과 실제 커밋 번호는 [CHANGELOG.md](CHANGELOG.md)를, 겪은 문제는 [PITFALLS.md](PITFALLS.md)를 참조하세요.
 
-가장 최근 항목: 《택시운전사》의 Prime Video 링크가 잘못 《오! 문희》로 연결되던 문제를 수정했습니다. 잘못된 gti를 본작의 `12b18190`로 4개 언어 모두 교체하고 오류 링크 방지 검사를 추가, 캐시 v16, 전체 검증 통과. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.
+가장 최근 항목: 볼빨간사춘기 특집 페이지에 '한국 커뮤니티의 목소리' 절을 추가했습니다. YouTube 댓글을 네티즌 의견으로 별도 게재하고 사실로 취급하지 않으며, 기존 내용은 모두 유지, 전체 검증 통과. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.

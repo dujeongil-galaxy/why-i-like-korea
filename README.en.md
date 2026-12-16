@@ -133,4 +133,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent: fixed A Taxi Driver's Prime Video link wrongly pointing to Oh! My Gran — the incorrect gti was replaced with this film's own `12b18190` across all four languages, with anti-mixup checks added, cache v16, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).
+Most recent: the Bolbbalgan4 report gained a "Korean community voices" section — YouTube comments listed separately as netizen opinions, not facts; all earlier content kept, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).
