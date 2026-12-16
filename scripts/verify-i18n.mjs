@@ -1069,7 +1069,11 @@ function verify(state) {
   /* 2026-12-04 站长指令：도깨비비트《인간이 되라》为 AI 创作视频，QQ 音乐与网易云均无收录，
      四语直挂原频道 YouTube。按整卡锁定，纳入中文源 YouTube 白名单（仅此卡）。 */
   const AI_VIDEO_CARD_RE_TOP = /<article class="pick-card ai-video-card">[\s\S]*?<\/article>/;
-  const sourceNoExceptions = source.replace(DOKDO_CARD_RE_2, '').replace(MOMA_GAME_CARD_RE_TOP, '').replace(AI_VIDEO_CARD_RE_TOP, '');
+  /* 2026-12-16 站长：Crayon Pop / Orange Caramel 合卡追加副曲 YouTube 按钮（大陆无 MV），
+     两张卡按整卡纳入中文源 YouTube 白名单，与主按钮的 QQ 音乐大陆通道并存。 */
+  const CP_CARD_RE_TOP = /<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.crayonpop\.label">[\s\S]*?<\/article>/;
+  const OC_CARD_RE_TOP = /<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.catallena\.label">[\s\S]*?<\/article>/;
+  const sourceNoExceptions = source.replace(DOKDO_CARD_RE_2, '').replace(MOMA_GAME_CARD_RE_TOP, '').replace(AI_VIDEO_CARD_RE_TOP, '').replace(CP_CARD_RE_TOP, '').replace(OC_CARD_RE_TOP, '');
   for (const link of YOUTUBE_DOMAINS) {
     if (sourceNoExceptions.includes(link)) errors.push('zh: 中文按港区，购买链接 forbidden -> ' + link);
   }
@@ -2766,7 +2770,11 @@ function verify(state) {
       if (!card) { errors.push('zh: kpop card missing -> ' + slug); continue; }
       const zhAct = zhNodesK['picks.' + slug + '.actions'] || '';
       if (!zhAct.includes(KPOP_ZH_LINK[slug])) errors.push('zh: kpop ' + slug + ' 大陆通道链接缺失');
-      if (/youtu\.?be|youtube\.com/.test(zhAct)) errors.push('zh: kpop ' + slug + ' 中文页禁挂 YouTube');
+      /* 2026-12-16 站长：crayonpop / catallena 合卡副曲大陆无 MV，四语直挂 YouTube。 */
+      const zhAllowed = (slug === 'crayonpop' || slug === 'catallena')
+        ? zhAct.replace('https://youtu.be/yyDG3BQRdDY', '').replace('https://youtu.be/jxxoq7uqnbU', '')
+        : zhAct;
+      if (/youtu\.?be|youtube\.com/.test(zhAllowed)) errors.push('zh: kpop ' + slug + ' 中文页禁挂 YouTube');
       if (slug === 'waxsubway') {
         const zhNodesW = zhNodesK;
         if (!/韩国音乐 · 2002/.test(zhNodesW['picks.waxsubway.label'] || ''))
@@ -3663,7 +3671,14 @@ function verify(state) {
       const CP_YT = 'https://youtu.be/yMqL1iWfku4';
       const zhAct = extractNodes(state.source)['picks.crayonpop.actions'] || '';
       if (!zhAct.includes(CP_QQ)) errors.push('zh: crayonpop 缺 QQ 音乐官方 MV');
-      if (/youtu\.?be|youtube\.com|si=/.test(zhAct)) errors.push('zh: crayonpop 中文页禁挂 YouTube / si');
+      /* 2026-12-16 站长：合卡追加《어이 Uh-ee》副按钮，大陆无 MV，四语直挂 YouTube。
+         仅放行 CP_NEW 这一条副链接，主按钮仍须 QQ 音乐，且不得带 si= 跟踪。 */
+      const CP_NEW = 'https://youtu.be/yyDG3BQRdDY';
+      if (!zhAct.includes(CP_NEW)) errors.push('zh: crayonpop 缺 Uh-ee YouTube 副链接');
+      const zhActRest = zhAct.replace(CP_NEW, '');
+      if (/youtu\.?be|youtube\.com|si=/.test(zhActRest))
+        errors.push('zh: crayonpop 主按钮禁挂 YouTube / si');
+      if (!/同一组合另一曲/.test(zhAct)) errors.push('zh: crayonpop 副按钮须标明同一组合另一曲');
       const zhNote = extractNodes(state.source)['picks.crayonpop.note'] || '';
       for (const token of ['QQ 音乐', '舞蹈版', '2013-06-20'])
         if (!zhNote.includes(token)) errors.push('zh: crayonpop note 缺标记 "' + token + '"');
@@ -3672,6 +3687,8 @@ function verify(state) {
         const act = nodes['picks.crayonpop.actions'] || '';
         if (!act.includes(CP_YT)) errors.push(lang + ': crayonpop 缺 YouTube 舞蹈版链接');
         if (/y\.qq\.com|music\.163\.com|si=/.test(act)) errors.push(lang + ': crayonpop 大陆链接泄漏 / si');
+        if (!act.includes('https://youtu.be/yyDG3BQRdDY'))
+          errors.push(lang + ': crayonpop 缺 Uh-ee YouTube 副链接');
         if (!/Bar Bar Bar/.test(nodes['picks.crayonpop.title'] || '')) errors.push(lang + ': crayonpop 标题缺歌名');
       }
     }
@@ -4104,8 +4121,16 @@ function verify(state) {
       const zhAct = extractNodes(state.source)['picks.' + slug + '.actions'] || '';
       if (!zhAct.includes(KPOP_ZH_LINK[slug]))
         errors.push('zh: ' + slug + ' 中文页缺 QQ 音乐大陆通道');
-      if (/youtu\.?be|youtube\.com/.test(zhAct))
+      if (slug === 'catallena') {
+        /* 2026-12-16 站长：合卡追加《Shanghai Romance》副按钮，大陆无 MV，四语直挂 YouTube。 */
+        if (!zhAct.includes('https://youtu.be/jxxoq7uqnbU'))
+          errors.push('zh: catallena 缺 Shanghai Romance YouTube 副链接');
+        const rest = zhAct.replace('https://youtu.be/jxxoq7uqnbU', '');
+        if (/youtu\.?be|youtube\.com/.test(rest))
+          errors.push('zh: catallena 主按钮禁挂 YouTube');
+      } else if (/youtu\.?be|youtube\.com/.test(zhAct)) {
         errors.push('zh: ' + slug + ' 中文页禁挂 YouTube');
+      }
       for (const lang of LANGS) {
         const act = extractNodes(state.pages[lang] || '')['picks.' + slug + '.actions'] || '';
         if (!act.includes('https://youtu.be/' + KPOP_YT_ID[slug]))
@@ -4473,7 +4498,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v14'",
+      "const CACHE = 'why-i-like-korea-v15'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -4570,7 +4595,7 @@ function verify(state) {
       if (/i\.y\.qq\.com|songid=/.test(act)) errors.push(p + ': 游戏卡禁挂 QQ 音乐单曲页');
     }
     /* 中文源禁 YouTube：独岛政治议题卡 + 旅游大亨卡（MV 附加按钮）+ AI 创作视频卡，三个整卡白名单外一律禁挂。 */
-    const afterRemove = state.source.replace(DOKDO_CARD_RE, '').replace(MOMA_GAME_CARD_RE_TOP, '').replace(/<article class="pick-card ai-video-card">[\s\S]*?<\/article>/, '');
+    const afterRemove = state.source.replace(DOKDO_CARD_RE, '').replace(MOMA_GAME_CARD_RE_TOP, '').replace(/<article class="pick-card ai-video-card">[\s\S]*?<\/article>/, '').replace(CP_CARD_RE_TOP, '').replace(OC_CARD_RE_TOP, '');
     for (const link of ['https://youtu.be/', 'youtube.com/watch'])
       if (afterRemove.includes(link)) errors.push('zh: 白名单外仍出现 YouTube -> ' + link);
   }
@@ -6721,7 +6746,7 @@ const faults = [
     s.dict.en.html['picks.crayonpop.actions'] = s.dict.en.html['picks.crayonpop.actions'].replace('https://youtu.be/yMqL1iWfku4', 'https://youtu.be/AAAAAAAAAAA');
   } },
   { name: 'crayonpop note drops dance-version disclosure', mutate: s => {
-    s.source = s.source.replace('其他地区用 YouTube 官方舞蹈版（안무버전），两版画面不同。', '其他地区用 YouTube。');
+    s.source = s.source.replace('外文页为 YouTube 官方舞蹈版（안무버전）', '外文页为 YouTube');
   } },
   { name: 'aivideo YouTube swapped', mutate: s => {
     s.source = s.source.replace('https://youtu.be/Xs4nzxrSVgA', 'https://youtu.be/AAAAAAAAAAA');
@@ -6819,7 +6844,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v14', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v15', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
