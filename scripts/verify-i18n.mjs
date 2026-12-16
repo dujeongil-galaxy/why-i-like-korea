@@ -3693,6 +3693,7 @@ function verify(state) {
       const aiCard = (state.source.match(aiCardRe) || [])[0] || '';
       if (!aiCard) errors.push('zh: AI 视频卡缺失');
       if (!aiCard.includes(AI_YT)) errors.push('zh: AI 视频卡缺指定 YouTube 链接 Xs4nzxrSVgA');
+
       if (aiCard.includes(AI_YT_OLD)) errors.push('zh: AI 视频卡旧链接 VLhBeXzLmM8 未清除');
       if (/si=/.test(aiCard)) errors.push('zh: AI 视频卡不得带 si 跟踪');
       if (!/src="assets\/mv-joseonhipster-flow\.jpg"/.test(aiCard))
@@ -3703,6 +3704,11 @@ function verify(state) {
         if (!fs.existsSync(path.join(ROOT, f))) errors.push('封面文件缺失: ' + f);
       if (!/<span class="ai-badge">AI<\/span>/.test(aiCard)) errors.push('zh: AI 视频卡缺醒目 AI 标记');
       const zhNodes = extractNodes(state.source);
+      const zhAct = zhNodes['picks.aivideo.actions'] || '';
+      if (!zhAct.includes('https://www.youtube.com/@%EC%A1%B0%EC%84%A0%ED%9E%99%EC%8A%A4%ED%84%B0'))
+        errors.push('zh: aivideo 缺 조선힙스터 频道副链接');
+      if (!/class="pick-link pick-link-sub"/.test(zhAct))
+        errors.push('zh: aivideo 频道副链接须用 pick-link-sub 样式');
       const zhBadge = zhNodes['picks.aivideo.badgeText'] || '';
       if (!/AI 创作/.test(zhBadge) || !/非官方发行/.test(zhBadge))
         errors.push('zh: AI 视频 badge 须写明 AI 创作 · 非官方发行');
@@ -3727,6 +3733,12 @@ function verify(state) {
           .filter(([k]) => k.startsWith('picks.aivideo.'))
           .map(([, v]) => v).filter(v => typeof v === 'string').join(' ');
         const act = nodes['picks.aivideo.actions'] || '';
+        /* 2026-12-16 站长：aivideo 卡追加原频道副链接（不是单曲，是频道）。
+           四语都要带同一频道链接，且用有样式的 pick-link-sub，主视频按钮保留。 */
+        if (!act.includes('https://www.youtube.com/@%EC%A1%B0%EC%84%A0%ED%9E%99%EC%8A%A4%ED%84%B0'))
+          errors.push(lang + ': aivideo 缺 조선힙스터 频道副链接');
+        if (!/class="pick-link pick-link-sub"/.test(act))
+          errors.push(lang + ': aivideo 频道副链接须用 pick-link-sub 样式');
         if (!act.includes(AI_YT)) errors.push(lang + ': aivideo 缺指定 YouTube 链接 Xs4nzxrSVgA');
         if (act.includes(AI_YT_OLD)) errors.push(lang + ': aivideo 旧链接 VLhBeXzLmM8 未清除');
         if (/y\.qq\.com|music\.163\.com|si=/.test(act)) errors.push(lang + ': aivideo 大陆链接泄漏 / si');
@@ -4461,7 +4473,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v13'",
+      "const CACHE = 'why-i-like-korea-v14'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -6806,8 +6818,8 @@ const faults = [
   { name: 'WebP asset files removed', mutate: s => { s.webpImageCount = 0; } },
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
-  { name: 'SW cache bumped back to v8 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v13', 'why-i-like-korea-v11');
+  { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
+    s.sw = s.sw.replace('why-i-like-korea-v14', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
