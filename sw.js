@@ -15,7 +15,7 @@
    2026-12-15: v13 — 音乐区新增 14 张歌曲卡 + Minty Rat Chat 副链接 + Six Bomb 独立年龄门槛，bump 清旧页。
    2026-12-16: v14 — AI 视频卡追加 조선힙스터 频道副链接，bump 清旧页。
    2026-12-16: v15 — Crayon Pop / Orange Caramel 合卡追加副曲 YouTube 链接，bump 清旧页。 */
-const CACHE = 'why-i-like-korea-v17';
+const CACHE = 'why-i-like-korea-v18';
 const PRECACHE = [
   './', './en/', './ja/', './ko/',
   './assets/styles.css', './assets/app.js', './assets/i18n.js', './assets/pinyin.js',

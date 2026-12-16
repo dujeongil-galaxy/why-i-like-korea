@@ -133,5 +133,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：Stellar 与脸红两篇专题删掉「对照……的写法」这种写给维护者的编辑口吻，改成读者视角的相关专题引导，互链保留、加锁校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔：修正 Crayon Pop 合卡副曲《어이（Uh-ee）》——大陆网易云有官方 MV（mv?id=239037），中文页副按钮改走网易云并写「看 MV」，备注删掉「大陆无 MV」错误说法，四语同步、缓存 v18、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
 

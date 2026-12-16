@@ -2773,9 +2773,10 @@ function verify(state) {
       if (!card) { errors.push('zh: kpop card missing -> ' + slug); continue; }
       const zhAct = zhNodesK['picks.' + slug + '.actions'] || '';
       if (!zhAct.includes(KPOP_ZH_LINK[slug])) errors.push('zh: kpop ' + slug + ' 大陆通道链接缺失');
-      /* 2026-12-16 站长：crayonpop / catallena 合卡副曲大陆无 MV，四语直挂 YouTube。 */
-      const zhAllowed = (slug === 'crayonpop' || slug === 'catallena')
-        ? zhAct.replace('https://youtu.be/yyDG3BQRdDY', '').replace('https://youtu.be/jxxoq7uqnbU', '')
+      /* 2026-12-16 站长：catallena 副曲大陆无 MV，四语直挂 YouTube（剥离后检查）。
+         crayonpop 副曲《어이 Uh-ee》大陆有 MV（网易云 mv?id=239037），中文页副按钮走网易云、无任何 YouTube，故不在此豁免。 */
+      const zhAllowed = slug === 'catallena'
+        ? zhAct.replace('https://youtu.be/jxxoq7uqnbU', '')
         : zhAct;
       if (/youtu\.?be|youtube\.com/.test(zhAllowed)) errors.push('zh: kpop ' + slug + ' 中文页禁挂 YouTube');
       if (slug === 'waxsubway') {
@@ -3691,27 +3692,36 @@ function verify(state) {
     {
       const CP_QQ = 'y.qq.com/n/ryqq_v2/mv/w0016pwl1wi';
       const CP_YT = 'https://youtu.be/yMqL1iWfku4';
+      const CP_UHEE_ZH = 'https://music.163.com/mv?id=239037';
+      const CP_UHEE_YT = 'https://youtu.be/yyDG3BQRdDY';
       const zhAct = extractNodes(state.source)['picks.crayonpop.actions'] || '';
       if (!zhAct.includes(CP_QQ)) errors.push('zh: crayonpop 缺 QQ 音乐官方 MV');
-      /* 2026-12-16 站长：合卡追加《어이 Uh-ee》副按钮，大陆无 MV，四语直挂 YouTube。
-         仅放行 CP_NEW 这一条副链接，主按钮仍须 QQ 音乐，且不得带 si= 跟踪。 */
-      const CP_NEW = 'https://youtu.be/yyDG3BQRdDY';
-      if (!zhAct.includes(CP_NEW)) errors.push('zh: crayonpop 缺 Uh-ee YouTube 副链接');
-      const zhActRest = zhAct.replace(CP_NEW, '');
-      if (/youtu\.?be|youtube\.com|si=/.test(zhActRest))
-        errors.push('zh: crayonpop 主按钮禁挂 YouTube / si');
+      /* 2026-12-16 站长：副曲《어이 Uh-ee》大陆有官方 MV，中文页副按钮改走网易云 mv?id=239037，
+         按钮须写「看 MV」（MV 页禁写「听歌」），不得再挂 YouTube / si=；外文页维持 YouTube 副链接。 */
+      if (!zhAct.includes(CP_UHEE_ZH)) errors.push('zh: crayonpop 缺 Uh-ee 网易云大陆通道副链接');
+      if (/youtu\.?be|youtube\.com|si=/.test(zhAct))
+        errors.push('zh: crayonpop 中文页禁挂 YouTube / si');
       if (!/同一组合另一曲/.test(zhAct)) errors.push('zh: crayonpop 副按钮须标明同一组合另一曲');
+      const uhIdx = zhAct.indexOf('239037');
+      const zhUhBtn = uhIdx < 0 ? '' : zhAct.slice(zhAct.lastIndexOf('<a', uhIdx), zhAct.indexOf('</a>', uhIdx) + 4);
+      if (!/在网易云看/.test(zhUhBtn)) errors.push('zh: crayonpop 副按钮须写「看 MV」（MV 页禁写听歌）');
+      if (/听歌/.test(zhUhBtn)) errors.push('zh: crayonpop 副按钮禁写「听歌」（这是 MV 页）');
       const zhNote = extractNodes(state.source)['picks.crayonpop.note'] || '';
       for (const token of ['QQ 音乐', '舞蹈版', '2013-06-20'])
         if (!zhNote.includes(token)) errors.push('zh: crayonpop note 缺标记 "' + token + '"');
+      if (/大陆.{0,8}无该曲 MV|大陆无 MV/.test(zhNote))
+        errors.push('zh: crayonpop note 不得再写「大陆无该 MV」（网易云 mv?id=239037 有官方 MV）');
       for (const lang of LANGS) {
         const nodes = extractNodes(state.pages[lang] || '');
         const act = nodes['picks.crayonpop.actions'] || '';
         if (!act.includes(CP_YT)) errors.push(lang + ': crayonpop 缺 YouTube 舞蹈版链接');
         if (/y\.qq\.com|music\.163\.com|si=/.test(act)) errors.push(lang + ': crayonpop 大陆链接泄漏 / si');
-        if (!act.includes('https://youtu.be/yyDG3BQRdDY'))
+        if (!act.includes(CP_UHEE_YT))
           errors.push(lang + ': crayonpop 缺 Uh-ee YouTube 副链接');
         if (!/Bar Bar Bar/.test(nodes['picks.crayonpop.title'] || '')) errors.push(lang + ': crayonpop 标题缺歌名');
+        const note = nodes['picks.crayonpop.note'] || '';
+        if (/no mainland MV exists|大陸に MV がない|본토에 MV가 없/i.test(note))
+          errors.push(lang + ': crayonpop note 不得再写「大陆无 MV」');
       }
     }
 
@@ -4537,7 +4547,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v17'",
+      "const CACHE = 'why-i-like-korea-v18'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -6806,6 +6816,15 @@ const faults = [
   { name: 'crayonpop note drops dance-version disclosure', mutate: s => {
     s.source = s.source.replace('外文页为 YouTube 官方舞蹈版（안무버전）', '外文页为 YouTube');
   } },
+  { name: 'crayonpop Uh-ee mainland MV swapped back to YouTube', mutate: s => {
+    s.source = s.source.replace('https://music.163.com/mv?id=239037', 'https://youtu.be/yyDG3BQRdDY');
+  } },
+  { name: 'crayonpop note revives mainland-no-MV error', mutate: s => {
+    s.source = s.source.replace('该曲大陆有官方 MV，副按钮走网易云（大陆通道），外文页走 YouTube', '大陆平台无该曲 MV，四语都直挂 YouTube');
+  } },
+  { name: 'crayonpop Uh-ee button mislabeled as listen', mutate: s => {
+    s.source = s.source.replace('在网易云看 어이（Uh-ee）官方 MV', '在网易云听 어이（Uh-ee）官方 MV');
+  } },
   { name: 'aivideo YouTube swapped', mutate: s => {
     s.source = s.source.replace('https://youtu.be/Xs4nzxrSVgA', 'https://youtu.be/AAAAAAAAAAA');
   } },
@@ -6902,7 +6921,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v17', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v18', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');

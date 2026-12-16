@@ -133,4 +133,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent: removed editor-facing "compare the writing of..." wording from the Stellar and Bolbbalgan4 reports, replaced with reader-facing related-topic links; checks pass. See [CHANGELOG.md](./CHANGELOG.md).
+Most recent: fixed the Crayon Pop combo card's second song "Uh-ee" — the official MV does exist on NetEase Cloud in mainland China (mv?id=239037). The Chinese-page secondary button now links there and says "watch MV"; the false "no mainland MV" note was removed across all four languages; cache v18, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).

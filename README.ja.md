@@ -133,4 +133,4 @@ python -m http.server 8000
 
 変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。
 
-直近の1件：Stellar と脸红の特設ページから「〜の書き方を比較」という編集者向け表現を削除し、読者向けの関連トピック案内に変更、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。
+直近の1件：Crayon Pop 合卡の副曲「어이（Uh-ee）」を修正。中国大陸の NetEase Cloud に公式 MV（mv?id=239037）があるため、中国語ページの副ボタンを网易云に変更し「MV を見る」と表記、「大陸に MV がない」という誤記を4言語から削除、キャッシュ v18、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。
