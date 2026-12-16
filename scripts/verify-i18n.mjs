@@ -3246,11 +3246,24 @@ function verify(state) {
   /* 2026-11-24 站长：影片档案挂正版 + 1theK 附页 + 影片档案按钮移入玩游戏区，写死防回归 */
   const FILM_WATCH_LINKS = [
     'https://www.netflix.com/title/80200945',
-    'https://app.primevideo.com/detail?gti=amzn1.dv.gti.3a505a12-509d-4f34-af76-47f0ea441f72',
+    'https://app.primevideo.com/detail?gti=amzn1.dv.gti.12b18190-a046-7ce5-2005-7a0dd263ec4a',
     'https://www.catchplay.com/tw/movie/a-taxi-driver'
   ];
   for (const link of FILM_WATCH_LINKS) {
     if (!source.includes('href="' + link + '"')) errors.push('zh: film licensed watch link missing -> ' + link);
+  }
+  /* 2026-12-16 站长截图纠错：《出租车司机》(A Taxi Driver) 的 Prime Video 必须是本片 gti
+     12b18190，绝不能串到《哦！文姬》(Oh! My Gran) 的 3a505a12（那串链接会跳去文姬页且不可用）。
+     中文源两处（卡片 + 影片档案）、四语字典两键（film.watchLinks / picks.taxidriver.actions）都查。 */
+  const TAXI_GTI = 'https://app.primevideo.com/detail?gti=amzn1.dv.gti.12b18190-a046-7ce5-2005-7a0dd263ec4a';
+  const WRONG_GTI = 'https://app.primevideo.com/detail?gti=amzn1.dv.gti.3a505a12-509d-4f34-af76-47f0ea441f72';
+  {
+    const taxiCard = (source.match(/data-i18n="picks\.taxidriver\.actions"[^>]*>([\s\S]*?)<\/div>/) || [])[1] || '';
+    const filmWl = (source.match(/data-i18n="film\.watchLinks"[^>]*>([\s\S]*?)<\/div>/) || [])[1] || '';
+    for (const [name, seg] of [['taxidriver card', taxiCard], ['film.watchLinks', filmWl]]) {
+      if (!seg.includes(TAXI_GTI)) errors.push('zh: ' + name + ' missing A Taxi Driver Prime Video gti 12b18190');
+      if (seg.includes(WRONG_GTI)) errors.push('zh: ' + name + ' wrongly links Oh! My Gran Prime Video gti 3a505a12');
+    }
   }
   if (/不提供(任何)?播放链接/.test(source)) errors.push('zh: film still says no playback links');
   // film teaser 必须在玩游戏区内、加速器卡片网格之后、影片档案区块之前
@@ -3273,6 +3286,12 @@ function verify(state) {
     const d = state.dict[lang].html || {};
     for (const key of ['film.teaser','film.watchLabel','film.watchLinks','film.watchNote','oneThek.head','oneThek.p1','oneThek.p2','oneThek.link1','oneThek.link2']) {
       if (!(d[key] || '').length) errors.push(lang + ' film/1theK key empty -> ' + key);
+    }
+    // 2026-12-16：《出租车司机》Prime Video gti 必须本片 12b18190，禁止串成文姬 3a505a12
+    for (const key of ['film.watchLinks', 'picks.taxidriver.actions']) {
+      const val = d[key] || '';
+      if (val.includes(WRONG_GTI)) errors.push(lang + ': ' + key + ' wrongly links Oh! My Gran gti 3a505a12');
+      if (key === 'film.watchLinks' && !val.includes(TAXI_GTI)) errors.push(lang + ': film.watchLinks missing A Taxi Driver gti 12b18190');
     }
     const noPlay = { zh: /不提供[任何]*播放链接/, en: /provide any playback link/ };
     if (noPlay[lang] && noPlay[lang].test(p)) errors.push(lang + ': film still disclaims playback links');
@@ -4498,7 +4517,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v15'",
+      "const CACHE = 'why-i-like-korea-v16'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -6844,7 +6863,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v15', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v16', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
@@ -7192,6 +7211,18 @@ const faults = [
   { name: 'The Attorney Chinese card reintroduced ncat30 pirate link', mutate: s => {
     s.source = s.source.replace('data-i18n="picks.theattorney.actions">',
       'data-i18n="picks.theattorney.actions"><a href="https://www.ncat30.com/detail/28192.html">盗版</a>');
+  } },
+  /* 2026-12-16：《出租车司机》Prime Video 串回《哦！文姬》gti 必须判红 */
+  { name: 'A Taxi Driver zh card/film gti drifted to Oh! My Gran', mutate: s => {
+    s.source = s.source.split('amzn1.dv.gti.12b18190-a046-7ce5-2005-7a0dd263ec4a').join('amzn1.dv.gti.3a505a12-509d-4f34-af76-47f0ea441f72');
+  } },
+  { name: 'A Taxi Driver foreign film.watchLinks gti drifted to Oh! My Gran', mutate: s => {
+    for (const lang of LANGS) {
+      s.dict[lang].html['film.watchLinks'] = (s.dict[lang].html['film.watchLinks'] || '')
+        .split('amzn1.dv.gti.12b18190-a046-7ce5-2005-7a0dd263ec4a').join('amzn1.dv.gti.3a505a12-509d-4f34-af76-47f0ea441f72');
+      s.pages[lang] = (s.pages[lang] || '')
+        .split('amzn1.dv.gti.12b18190-a046-7ce5-2005-7a0dd263ec4a').join('amzn1.dv.gti.3a505a12-509d-4f34-af76-47f0ea441f72');
+    }
   } },
 
   /* 2026-12-07 Service Worker 四语缓存 */

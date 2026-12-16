@@ -133,5 +133,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：Crayon Pop 与 Orange Caramel 按「同一组合多曲一张卡」格式各追加副曲 YouTube 链接（Uh-ee / Shanghai Romance），四语同步、缓存 v15、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔：修正《出租车司机》错挂《哦！文姬》Prime Video 链接——错链 gti 全四语换成本片 `12b18190`，加防串链断言、缓存 v16、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
 

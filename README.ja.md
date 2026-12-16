@@ -133,4 +133,4 @@ python -m http.server 8000
 
 変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。
 
-直近の1件：Crayon Pop と Orange Caramel のカードに「同じグループの別曲」YouTube リンク（Uh-ee / Shanghai Romance）を追加。4言語同期、キャッシュ v15、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。
+直近の1件：「出租车司机（タクシードライバー）」の Prime Video リンクが誤って「哦！文姫」に飛んでいた問題を修正。誤った gti を本作品の `12b18190` に4言語すべてで差し替え、誤リンク検知を追加、キャッシュ v16、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。

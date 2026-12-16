@@ -1,3 +1,10 @@
+## 2026-12-16 · 待提交 · 修正《出租车司机》错挂《哦！文姬》Prime Video 链接
+
+- 站长发截图质问「看看你在做什么」：点《出租车司机》卡片的「美国：Prime Video 观看」跳到的是《哦！文姬》(Oh! My Gran) 页面，且显示「本视频当前不可用」。认账——这是复制粘贴串链：`app.primevideo.com/detail?gti=amzn1.dv.gti.3a505a12...` 本是《哦！文姬》的 gti（合法用法在 `watch.amazon.com` 主按钮），被错贴到出租车司机卡片与影片档案 `film.watchLinks`，四语字典同步污染。
+- 实查 JustWatch US + Amazon 商品页确认本片正确 gti 为 `amzn1.dv.gti.12b18190-a046-7ce5-2005-7a0dd263ec4a`（实测跳转 `Watch A Taxi Driver | Prime Video`），旧的 `3a505a12` 实测跳 `Watch Oh! My Gran | Prime Video`。中文源两处、四语字典两键（`picks.taxidriver.actions` / `film.watchLinks`）全部替换；生成页由 `build-i18n.mjs` 重建。
+- `verify-i18n.mjs`：新增四语「出租车司机 gti 必须为 12b18190、禁止串成文姬 3a505a12」断言（中文卡片 + 影片档案 + 四语字典），并加 2 条故障注入（中文源 gti 漂移、四语文案 gti 漂移）已验证判红；缓存 v15→v16，SW_TOKENS 同步。
+- 校验：`VERIFY OK`、故障注入全数判红；friend-cards、readme-i18n 全绿。四语 README「最近一笔」同步。
+
 ## 2026-12-16 · 2534477 · Crayon Pop 与 Orange Caramel 合卡追加副曲
 
 - 站长给两条 YouTube 链接，要求对齐「同一歌手多曲一张卡」的截图格式（标题 A / B、主按钮 + 副按钮、note 说明主副按钮）：
