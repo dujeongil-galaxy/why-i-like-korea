@@ -1,3 +1,9 @@
+## 2026-12-16 · 待提交 · Stellar 专题 Marionette 备注中文译名
+
+- 站长：Marionette 麻烦备注（提线木偶），中文翻译就是这个。确认译名正确（marionette = 提线木偶）。
+- 按站长选定范围：只改 Stellar 专题页 `report/stellar/`，全文首次出现处（首屏导语）写《Marionette（提线木偶）》，其余多处出现保持原名避免满屏重复；主站《学习吧》卡片与英/日/韩三页不动。
+- `verify-i18n.mjs`：stellar report 断言加「《Marionette（提线木偶）》」token + 1 条故障注入（删备注必判红），子集自测 1/1 判红。只改专题页与校验脚本，按惯例不动 SW 缓存（专题页不参与 build-i18n）。
+
 ## 2026-12-16 · 93774f8 · 新增 KISS OF LIFE《Greedy》MV 卡片（四语）
 
 - 站长给网易云 MV 链接 `music.163.com/mv?id=34822808`（`uct2` 分享参数去掉）。实查网易云 API：曲名 `[MV] Greedy`、歌手 KISS OF LIFE、发行 2026-11-25、时长 3:16 —— **是 MV 不是 song**，中文按钮写「在网易云看 MV（大陆通道）」，避免重蹈「歌误标 MV」的覆辙。

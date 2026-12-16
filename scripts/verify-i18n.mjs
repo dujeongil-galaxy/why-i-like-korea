@@ -3975,6 +3975,9 @@ function verify(state) {
                                '19 禁', '佳英', '崔炳民', '不替任何一方定性', 'report-hero',
                                'class="fact-table"', 'id="listen"'])
             if (!rep.includes(token)) errors.push('report/stellar: 缺关键内容 "' + token + '"');
+          /* 2026-12-16 站长：Marionette 首次出现处须备注中文译名「提线木偶」。 */
+          if (!rep.includes('《Marionette（提线木偶）》'))
+            errors.push('report/stellar: Marionette 首次出现处缺「提线木偶」译名备注');
           if (/공부하세요[^。]{0,40}引发争议/.test(rep))
             errors.push('report/stellar: 不得把争议归因于《学习吧》本身');
           if (!rep.includes('https://y.qq.com/n/m/detail/mv/index.html?vid=q0012sypyu1'))
@@ -6644,6 +6647,9 @@ const faults = [
   } },
   { name: 'stellar report CEO rebuttal dropped', mutate: s => {
     s.reportStellar = s.reportStellar.split('崔炳民').join('REMOVED');
+  } },
+  { name: 'stellar report Marionette translation note dropped', mutate: s => {
+    s.reportStellar = s.reportStellar.replace('《Marionette（提线木偶）》', '《Marionette》');
   } },
   { name: 'stellar report link removed from cards', mutate: s => {
     s.source = s.source.replace('href="report/stellar/"', 'href="#"');

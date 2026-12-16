@@ -133,4 +133,4 @@ python -m http.server 8000
 
 변경 사항과 실제 커밋 번호는 [CHANGELOG.md](CHANGELOG.md)를, 겪은 문제는 [PITFALLS.md](PITFALLS.md)를 참조하세요.
 
-가장 최근 항목: KISS OF LIFE 「Greedy」 MV 카드를 추가했습니다. 중국어 페이지는 NetEase Cloud MV, 그 외 지역은 공식 YouTube, 4개 언어 동기화, 캐시 v17, 전체 검증 통과. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.
+가장 최근 항목: Stellar 특집 페이지에서 「Marionette」에 중국어 번역(提线木偶)을 첫 등장 부분에만 덧붙였고, 나머지는 원제 유지, 전체 검증 통과. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.

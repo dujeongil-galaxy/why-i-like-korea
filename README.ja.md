@@ -133,4 +133,4 @@ python -m http.server 8000
 
 変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。
 
-直近の1件：KISS OF LIFE「Greedy」MV カードを追加。中国語ページは NetEase Cloud の MV、その他は公式 YouTube、4言語同期、キャッシュ v17、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。
+直近の1件：Stellar 特設ページで「Marionette」に中国語訳（提线木偶）を初出箇所のみ追記、他は原名のまま、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。

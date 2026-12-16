@@ -133,4 +133,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent: added a KISS OF LIFE "Greedy" MV card — NetEase Cloud MV for mainland China, official YouTube for other regions; four languages updated, cache v17, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).
+Most recent: the Stellar report now glosses "Marionette" with its Chinese translation (提线木偶) at first mention; other mentions unchanged, checks pass. See [CHANGELOG.md](./CHANGELOG.md).

@@ -133,5 +133,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：新增 KISS OF LIFE《Greedy》MV 卡片——中文网易云看 MV、海外 YouTube 官方频道，四语同步、缓存 v17、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔：Stellar 专题 Marionette 备注中文译名「提线木偶」，只在专题页首现处加、其余保持原名，加锁校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
 
