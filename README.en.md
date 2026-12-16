@@ -133,4 +133,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent: the AI video card (Joseon Hipster - Flow) now links to its original YouTube channel in all four languages; cache bumped to v14, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).
+Most recent: Crayon Pop and Orange Caramel cards each gained a second-song YouTube link (Uh-ee / Shanghai Romance) in the same-artist merged-card format; four languages updated, cache v15, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).

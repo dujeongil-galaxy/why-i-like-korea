@@ -133,5 +133,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：AI 视频卡（조선힙스터《도포자락 Flow》）追加原频道 YouTube 副链接，四语同步、缓存 v14，校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔：Crayon Pop 与 Orange Caramel 按「同一组合多曲一张卡」格式各追加副曲 YouTube 链接（Uh-ee / Shanghai Romance），四语同步、缓存 v15、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
 

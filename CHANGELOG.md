@@ -1,3 +1,14 @@
+## 2026-12-16 · 2534477 · Crayon Pop 与 Orange Caramel 合卡追加副曲
+
+- 站长给两条 YouTube 链接，要求对齐「同一歌手多曲一张卡」的截图格式（标题 A / B、主按钮 + 副按钮、note 说明主副按钮）：
+  - Crayon Pop 卡（빠빠빠 Bar Bar Bar）追加《어이 Uh-ee》官方 MV（2014，`yyDG3BQRdDY`）。
+  - Orange Caramel 卡（까탈레나 Catallena）追加《상하이 로맨스 Shanghai Romance》官方 MV（2011，`jxxoq7uqnbU`）。
+- 两首副曲在 QQ 音乐 / 网易云都搜不到 MV，按站长确认「四语都挂 YouTube」——副按钮四语直挂 YouTube；主按钮维持原样（中文 QQ 音乐大陆通道、外文 YouTube 原视频）。链接去掉 `si=` 跟踪参数，四语各恰好一处。
+- 标题改为 A / B，note 写明主按钮是本卡原曲、副按钮是同一组合另一曲且大陆无 MV；封面仍用各自主曲原图，新下载两张副曲缩略图未采用（避免与标题/封面不符）。
+- 校验：crayonpop / catallena 中文页 YouTube 禁令改为「仅放行各自副链接」+ 整卡白名单；`KPOP` 通用循环同步放宽；新增副链接存在性断言。缓存 v14→v15。
+- 图片总量逼近 9MB 上限：重压 `theattorney-poster.jpg`（217KB→约 80KB）腾出空间，未改总量阈值。
+- 校验：`VERIFY OK`、SELF-TEST 638/638；friend-cards、readme-i18n 全绿。四语 README「最近一笔」同步。
+
 ## 2026-12-16 · fce1a26 · AI 视频卡追加 조선힙스터 频道副链接
 
 - 站长指定：在独岛卡旁的 AI 视频卡（조선힙스터《도포자락 Flow》）按钮区，追加原频道 YouTube 链接 `@조선힙스터`，四语按钮各加一条 `pick-link-sub` 副链接（中/英/日/韩文案各自本地化），原单曲视频主按钮保留不动。

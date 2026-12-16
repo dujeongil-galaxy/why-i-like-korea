@@ -133,4 +133,4 @@ python -m http.server 8000
 
 変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。
 
-直近の1件：AI 動画カード（朝鮮ヒップスター「道袍の裾 Flow」）に元チャンネルの YouTube 副リンクを4言語で追加。キャッシュ v14、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。
+直近の1件：Crayon Pop と Orange Caramel のカードに「同じグループの別曲」YouTube リンク（Uh-ee / Shanghai Romance）を追加。4言語同期、キャッシュ v15、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。
