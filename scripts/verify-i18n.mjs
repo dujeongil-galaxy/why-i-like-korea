@@ -414,20 +414,20 @@ const SORT_RULES = {
             drama14:2013, drama4:2013, dakter:2013, theattorney:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
     order: [
-      'kissoflifegreedy', 'jangminho', 'jisoo', 'youngtak', 'hangroove', 'yenacatchcatch', 'delulu',
-      'jangdanrabbit', 'seoeve', 'asmrzgoodnight', 'uzikoppa', 'girlcrush', 'minnie',
-      'lalalsquareeyes', 'dreamcatcherjazzbar', 'zicoanysong', 'bjedg', 'chaeyeon', 'nflyingrooftop',
-      'minty', 'iublueming', 'sospecial', 'kdapopstars', 'ussoboy', 'misskorea',
-      'jflaoshape', 'universe', 'sixbomb', 'sistar', 'tiramisu', 'wiggle',
-      'hongjinyoung', 'catallena', 'somtang', 'fiestar', 'music1', 'aileenono',
-      'study', 'apinknono', 'crayonpop', 'jeonwondiary', 'fourminute', 'harigwiyomi',
-      'kwill', 'psy', 'daybyday', 'jjarappappa', 'troublemaker', 'losingmymind',
-      'kcm', 'twopmtiktok', 'narshapiripapa', 'parkhyemyeok', 'chong', 'nobody',
-      'ugogirl', 'notasingleday', 'imcoming', 'luxury', 'bulkot', 'milksong',
-      'waxsubway', 'jyphoney', 'leejunghyunwa'
-    ],
+      'namgyuri', 'kissoflifegreedy', 'jangminho', 'jisoo', 'youngtak', 'hangroove',
+      'yenacatchcatch', 'delulu', 'bbongpop', 'jangdanrabbit', 'seoeve', 'asmrzgoodnight',
+      'uzikoppa', 'girlcrush', 'minnie', 'lalalsquareeyes', 'dreamcatcherjazzbar', 'zicoanysong',
+      'bjedg', 'chaeyeon', 'nflyingrooftop', 'minty', 'iublueming', 'sospecial',
+      'kdapopstars', 'ussoboy', 'misskorea', 'jflaoshape', 'universe', 'sixbomb',
+      'sistar', 'tiramisu', 'wiggle', 'hongjinyoung', 'catallena', 'somtang',
+      'fiestar', 'music1', 'bestie', 'aileenono', 'study', 'apinknono',
+      'crayonpop', 'jeonwondiary', 'fourminute', 'harigwiyomi', 'kwill', 'psy',
+      'daybyday', 'jjarappappa', 'troublemaker', 'losingmymind', 'kcm', 'twopmtiktok',
+      'narshapiripapa', 'parkhyemyeok', 'chong', 'nobody', 'ugogirl', 'notasingleday',
+      'imcoming', 'luxury', 'bulkot', 'milksong', 'waxsubway', 'jyphoney',
+      'leejunghyunwa'],
     end: '<article class="pick-card dokdo-card">',
-    year: { kissoflifegreedy:2026, jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, minnie:2023, seoeve:2024, zicoanysong:2020, nflyingrooftop:2019, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, jflaoshape:2017, universe:2016,
+    year: { namgyuri:2026, bbongpop:2025, bestie:2013, kissoflifegreedy:2026, jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, minnie:2023, seoeve:2024, zicoanysong:2020, nflyingrooftop:2019, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, jflaoshape:2017, universe:2016,
             catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, losingmymind:2010, kcm:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2004, waxsubway:2002, leejunghyunwa:1999, yenacatchcatch:2026, lalalsquareeyes:2023, iublueming:2019, kdapopstars:2018, harigwiyomi:2013, narshapiripapa:2010, parkhyemyeok:2009, asmrzgoodnight:2024, jangdanrabbit:2025, dreamcatcherjazzbar:2020,
             chaeyeon:2019, jyphoney:2001, hongjinyoung:2014, uzikoppa:2023, sistar:2015, bjedg:2019, tiramisu:2015, somtang:2014, wiggle:2015, chong:2008, sixbomb:2016, delulu:2026, luxury:2006, kwill:2012 },
     date: MUSIC_DATE },
@@ -1060,6 +1060,11 @@ function verify(state) {
   }
   if (!/picks\.hangroove\.badgeText/.test(source) || !extractNodes(source)['picks.hangroove.badgeText'])
     errors.push('zh: hangroove 缺 AI 参与制作标记文案');
+  /* 2026-12-16 站长：AI 徽标必须是「圆形 AI 标记 + 文案」整体，只留文案不算标了。 */
+  for (const slug of ['hangroove', 'jangdanrabbit']) {
+    const badge = '<span class="ai-badge">AI</span><span class="ai-badge-text" data-i18n="picks.' + slug + '.badgeText">';
+    if (!source.includes(badge)) errors.push('zh: ' + slug + ' AI 徽标圆形标记缺失（只剩文案不算）');
+  }
   /* 2026-12-04 站长指令：独岛卡扩到四语，四语各挂原视频 YouTube 链接；
      中文源仍按「整卡」白名单锁定这张卡，其余中文内容按港区禁 YouTube，避免整站禁令被稀释。 */
   const DOKDO_CARD_RE = /<article class="pick-card dokdo-card"[^>]*>[\s\S]*?<\/article>/;
@@ -1076,7 +1081,10 @@ function verify(state) {
      两张卡按整卡纳入中文源 YouTube 白名单，与主按钮的 QQ 音乐大陆通道并存。 */
   const CP_CARD_RE_TOP = /<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.crayonpop\.label">[\s\S]*?<\/article>/;
   const OC_CARD_RE_TOP = /<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.catallena\.label">[\s\S]*?<\/article>/;
-  const sourceNoExceptions = source.replace(DOKDO_CARD_RE_2, '').replace(MOMA_GAME_CARD_RE_TOP, '').replace(AI_VIDEO_CARD_RE_TOP, '').replace(CP_CARD_RE_TOP, '').replace(OC_CARD_RE_TOP, '');
+  /* 2026-12-16 站长：bbongpop《동동 [고려가요] 심청이ver.》为 AI 生成作品，QQ 音乐与网易云均未收录，
+     四语统一直挂 YouTube 原视频。按整卡锁定，纳入中文源 YouTube 白名单（仅此卡）。 */
+  const BBONGPOP_CARD_RE = /<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.bbongpop\.label">[\s\S]*?<\/article>/;
+  const sourceNoExceptions = source.replace(DOKDO_CARD_RE_2, '').replace(MOMA_GAME_CARD_RE_TOP, '').replace(AI_VIDEO_CARD_RE_TOP, '').replace(CP_CARD_RE_TOP, '').replace(OC_CARD_RE_TOP, '').replace(BBONGPOP_CARD_RE, '');
   for (const link of YOUTUBE_DOMAINS) {
     if (sourceNoExceptions.includes(link)) errors.push('zh: 中文按港区，购买链接 forbidden -> ' + link);
   }
@@ -4547,7 +4555,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v18'",
+      "const CACHE = 'why-i-like-korea-v25'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -4644,7 +4652,7 @@ function verify(state) {
       if (/i\.y\.qq\.com|songid=/.test(act)) errors.push(p + ': 游戏卡禁挂 QQ 音乐单曲页');
     }
     /* 中文源禁 YouTube：独岛政治议题卡 + 旅游大亨卡（MV 附加按钮）+ AI 创作视频卡，三个整卡白名单外一律禁挂。 */
-    const afterRemove = state.source.replace(DOKDO_CARD_RE, '').replace(MOMA_GAME_CARD_RE_TOP, '').replace(/<article class="pick-card ai-video-card">[\s\S]*?<\/article>/, '').replace(CP_CARD_RE_TOP, '').replace(OC_CARD_RE_TOP, '');
+    const afterRemove = state.source.replace(DOKDO_CARD_RE, '').replace(MOMA_GAME_CARD_RE_TOP, '').replace(/<article class="pick-card ai-video-card">[\s\S]*?<\/article>/, '').replace(CP_CARD_RE_TOP, '').replace(OC_CARD_RE_TOP, '').replace(BBONGPOP_CARD_RE, '');
     for (const link of ['https://youtu.be/', 'youtube.com/watch'])
       if (afterRemove.includes(link)) errors.push('zh: 白名单外仍出现 YouTube -> ' + link);
   }
@@ -6921,7 +6929,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v18', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v25', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
