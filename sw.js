@@ -1,21 +1,23 @@
-/* Service Worker for why-i-like-korea (2026-12-08).
+﻿/* Service Worker for why-i-like-korea (2026-12-08).
    HTML/CSS/JS: NETWORK-FIRST -> code fixes (e.g. leap-year age dropdown) reach visitors on the very next reload.
      Previously stale-while-revalidate served the OLD app.js on first refresh, so shipped fixes appeared "not applied".
      Falls back to cache only when offline.
    Images: cache-first -> no repeated downloads on scroll or refresh.
    Bump CACHE when deployed assets change.
-   2026-12-09: v7 — all images re-encoded (long edge <=900, JPEG q82 / WebP q66);
+   2026-12-09: v7 鈥?all images re-encoded (long edge <=900, JPEG q82 / WebP q66);
    filenames unchanged, so the cache version MUST bump or returning visitors keep the old large files.
-   2026-12-12: v8 — GTA 국군 card had two buttons pointing to the same YouTube search
+   2026-12-12: v8 鈥?GTA 甑蛋 card had two buttons pointing to the same YouTube search
    URL; removing the duplicate changes HTML/i18n, so bump to clear stale pages.
-   2026-12-13: v9 — 中文首页新增 game-modal.js 文章弹窗，HTML 内容变更，bump 清旧页。
-   2026-12-13: v10 — 弹窗文章换成站长优化版（全文内容变更），再 bump 清旧页。
-   2026-12-14: v11 — 音乐区新增 JANGDAN AI 歌曲卡（四语页面与字典变更），bump 清旧页。
-   2026-12-15: v12 — 音乐区新增 DREAMCATCHER《Jazz Bar》歌曲卡（四语页面与字典变更），bump 清旧页。
-   2026-12-15: v13 — 音乐区新增 14 张歌曲卡 + Minty Rat Chat 副链接 + Six Bomb 独立年龄门槛，bump 清旧页。
-   2026-12-16: v14 — AI 视频卡追加 조선힙스터 频道副链接，bump 清旧页。
-   2026-12-16: v15 — Crayon Pop / Orange Caramel 合卡追加副曲 YouTube 链接，bump 清旧页。 */
-const CACHE = 'why-i-like-korea-v25';
+   2026-12-13: v9 鈥?涓枃棣栭〉鏂板 game-modal.js 鏂囩珷寮圭獥锛孒TML 鍐呭鍙樻洿锛宐ump 娓呮棫椤点€?
+   2026-12-13: v10 鈥?寮圭獥鏂囩珷鎹㈡垚绔欓暱浼樺寲鐗堬紙鍏ㄦ枃鍐呭鍙樻洿锛夛紝鍐?bump 娓呮棫椤点€?
+   2026-12-14: v11 鈥?闊充箰鍖烘柊澧?JANGDAN AI 姝屾洸鍗★紙鍥涜椤甸潰涓庡瓧鍏稿彉鏇达級锛宐ump 娓呮棫椤点€?
+   2026-12-15: v12 鈥?闊充箰鍖烘柊澧?DREAMCATCHER銆奐azz Bar銆嬫瓕鏇插崱锛堝洓璇〉闈笌瀛楀吀鍙樻洿锛夛紝bump 娓呮棫椤点€?
+   2026-12-15: v13 鈥?闊充箰鍖烘柊澧?14 寮犳瓕鏇插崱 + Minty Rat Chat 鍓摼鎺?+ Six Bomb 鐙珛骞撮緞闂ㄦ锛宐ump 娓呮棫椤点€?
+   2026-12-16: v14 鈥?AI 瑙嗛鍗¤拷鍔?臁办劆頌欖姢韯?棰戦亾鍓摼鎺ワ紝bump 娓呮棫椤点€?
+   2026-12-16: v15 鈥?Crayon Pop / Orange Caramel 鍚堝崱杩藉姞鍓洸 YouTube 閾炬帴锛宐ump 娓呮棫椤点€?
+   2026-12-18: v26 鈥?闊充箰鍖烘柊澧炲瓩涓硅彶銆婋垐氍检澊 欤茧ゴ毳点€嬪崱锛堜腑鏂?QQ MV + 缃戞槗浜戙€婋斐れ柎銆嬪壇鎸夐挳锛?
+   澶栨枃 YouTube 鍙屾寜閽級锛屽苟閲嶇紪鐮佷袱寮犺秴瀹藉皝闈互瀹堜綇 9MB 鍥剧墖棰勭畻锛宐ump 娓呮棫椤典笌鏃у浘銆?*/
+const CACHE = 'why-i-like-korea-v26';
 const PRECACHE = [
   './', './en/', './ja/', './ko/',
   './assets/styles.css', './assets/app.js', './assets/i18n.js', './assets/pinyin.js',
@@ -56,8 +58,8 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.endsWith('/sw.js')) return;
 
   if (request.mode === 'navigate' || /\.(?:css|js)(?:\?|$)/i.test(url.pathname)) {
-    /* 2026-12-08 站长：改 network-first。先取网络最新版，失败才回缓存。
-       否则改过的 app.js（闰年日期等）会被旧缓存挡住，用户怎么刷新都看不到。 */
+    /* 2026-12-08 绔欓暱锛氭敼 network-first銆傚厛鍙栫綉缁滄渶鏂扮増锛屽け璐ユ墠鍥炵紦瀛樸€?
+       鍚﹀垯鏀硅繃鐨?app.js锛堥棸骞存棩鏈熺瓑锛変細琚棫缂撳瓨鎸′綇锛岀敤鎴锋€庝箞鍒锋柊閮界湅涓嶅埌銆?*/
     event.respondWith(
       revalidate(request).then((res) => res || caches.match(request) || caches.match('./'))
     );

@@ -12,6 +12,7 @@
 window.SITE_I18N = {
   zh: {
     attr: {
+      'picks.sonpdambi.imageAlt': '孙丹菲《눈물이 주르륵》官方 MV 缩略图',
       'picks.namgyuri.imageAlt': '南奎丽《첫눈이 뭐길래（First Snow Blues）》官方 MV 缩略图',
       'picks.kissoflifegreedy.imageAlt': 'KISS OF LIFE《Greedy》官方 MV 缩略图',
       'picks.chaeyeon.imageAlt': '最美的期待 / 空空如也（韩文版） 缩略图',
@@ -291,7 +292,14 @@ window.SITE_I18N = {
       'picks.kwill.actions': '<a class="pick-link pick-link-featured" href="https://youtu.be/PdUiCJnRptk" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>',
       'picks.kwill.note': 'Chinese page: official MV on NetEase; elsewhere YouTube. Released 2012-10-11.',
       'picks.kwill.imageCredit': 'Image: YouTube official channel thumbnail',
-      'srcBtn.label': 'Source code ↗',
+      'picks.sonpdambi.label': 'Korean music · 2012',
+      'picks.sonpdambi.title': 'Son Dam-bi (손담비) — Tears Falling Down (눈물이 주르륵)',
+      'picks.sonpdambi.desc': 'The lead track of the fourth mini album “Dripping Tears” by Son Dam-bi, released 2012-11-12; the official MV was published by PLEDIS ENTERTAINMENT.',
+      'picks.sonpdambi.why': '<strong>Why I recommend it</strong>It turns the tears of a breakup into a restrained but catchy dance track — the “jureureuk” hook sticks after one listen, and this MV shows her stage presence at its fullest.',
+      'picks.sonpdambi.actions': '<a class="pick-link pick-link-featured" href="https://youtu.be/rNIxcEgxfB8" target="_blank" rel="noopener noreferrer">Watch the official MV on YouTube</a><a class="pick-link pick-link-sub" href="https://youtu.be/F-T13qqxSlc" target="_blank" rel="noopener noreferrer">Crazy (미쳤어) — same singer, another song (2008)</a>',
+      'picks.sonpdambi.note': 'The main button is this card’s MV “눈물이 주르륵” (2012-11-12). The second button is “미쳤어 (Crazy)” by the same singer (2008-09-18, mini album “손담비 Mini Album vol.2”, feat. Eric) — a different song. Both official videos are on YouTube.',
+      'picks.sonpdambi.imageCredit': 'Image: official MV thumbnail on YouTube (PLEDIS ENTERTAINMENT)',
+'srcBtn.label': 'Source code ↗',
       'picks.parkhyemyeok.label': 'Korean music · 2009',
       'picks.parkhyemyeok.title': 'Park Hye-kyung（박혜경）— Do I Look Unattractive? (나 매력없니..)',
       'picks.parkhyemyeok.desc': 'A 2009-03-24 single by Park Hye-kyung（박혜경）feat. Sangchu (상추); the official MV was published by Warner Music Korea.',
@@ -1257,6 +1265,7 @@ window.SITE_I18N = {
     },
 
     attr: {
+      'picks.sonpdambi.imageAlt': 'Son Dam-bi — Tears Falling Down official MV thumbnail',
       'srcBtn.aria': 'View this site source on GitHub (opens in a new tab)',
       'picks.parkhyemyeok.imageAlt': 'Park Hye-kyung / 나 매력없니.. official MV thumbnail',
       'picks.asmrzgoodnight.imageAlt': 'ASMRZ Good Night Ojosama official MV thumbnail',
@@ -1537,6 +1546,13 @@ window.SITE_I18N = {
       'picks.kwill.actions': '<a class="pick-link pick-link-featured" href="https://youtu.be/PdUiCJnRptk" target="_blank" rel="noopener noreferrer">YouTube で見る</a>',
       'picks.kwill.note': '中国語ページは NetEase の公式 MV、それ以外は YouTube。2012-10-11 発売。',
       'picks.kwill.imageCredit': '画像：YouTube 公式チャンネルのサムネイル',
+      'picks.sonpdambi.label': '韓国音楽 · 2012',
+      'picks.sonpdambi.title': 'ソン・ダムビ（손담비）— 눈물이 주르륵（Tears falling down）',
+      'picks.sonpdambi.desc': 'ソン・ダムビが2012-11-12にリリースした4枚目のミニアルバム「Dripping Tears」のタイトル曲。公式MVはPLEDIS ENTERTAINMENT公式チャンネルで公開された。',
+      'picks.sonpdambi.why': '<strong>おすすめする理由</strong>別れの涙を抑制の効いたダンスチューンに仕立てた一曲。サビの「주르륵」が一度で耳に残り、このMVで彼女のステージ力を最も堪能できる。',
+      'picks.sonpdambi.actions': '<a class="pick-link pick-link-featured" href="https://youtu.be/rNIxcEgxfB8" target="_blank" rel="noopener noreferrer">YouTubeで公式MVを見る</a><a class="pick-link pick-link-sub" href="https://youtu.be/F-T13qqxSlc" target="_blank" rel="noopener noreferrer">同じ歌手の別曲: 미쳤어 (Crazy) をYouTubeで見る (2008)</a>',
+      'picks.sonpdambi.note': 'メインボタンはこのカードのMV「눈물이 주르륵」(2012-11-12)。2つ目のボタンは同じ歌手ソン・ダムビの「미쳤어 (Crazy)」(2008-09-18、ミニアルバム「손담비 Mini Album vol.2」、feat. エリック)で、このカードとは別の曲です。どちらもYouTubeの公式映像で見られます。',
+      'picks.sonpdambi.imageCredit': '画像：YouTube 公式MVのサムネイル（PLEDIS ENTERTAINMENT）',
       'srcBtn.label': 'ソースを見る ↗',
       'picks.parkhyemyeok.label': '韓国音楽 · 2009',
       'picks.parkhyemyeok.title': 'パク・ヘギョン（박혜경）— 私って魅力ない？（나 매력없니..）',
@@ -2504,6 +2520,7 @@ window.SITE_I18N = {
     },
 
     attr: {
+      'picks.sonpdambi.imageAlt': 'ソン・ダムビ「눈물이 주르륵」公式MVのサムネイル',
       'srcBtn.aria': 'GitHub で当サイトのソースを見る（新しいタブで開く）',
       'picks.parkhyemyeok.imageAlt': 'パク・ヘギョン「나 매력없니..」公式 MV サムネイル',
       'picks.asmrzgoodnight.imageAlt': 'ASMRZ「おやすみなさい、お嬢さん」公式 MV サムネイル',
@@ -2784,6 +2801,13 @@ window.SITE_I18N = {
       'picks.kwill.actions': '<a class="pick-link pick-link-featured" href="https://youtu.be/PdUiCJnRptk" target="_blank" rel="noopener noreferrer">YouTube에서 보기</a>',
       'picks.kwill.note': '중국어 페이지는 NetEase 공식 MV, 그 외 지역은 YouTube. 2012-10-11 발매.',
       'picks.kwill.imageCredit': '이미지: YouTube 공식 채널 썸네일',
+      'picks.sonpdambi.label': '한국 음악 · 2012',
+      'picks.sonpdambi.title': '손담비 — 눈물이 주르륵 (Tears falling down)',
+      'picks.sonpdambi.desc': '손담비가 2012-11-12에 발매한 네 번째 미니앨범 「Dripping Tears」의 타이틀곡. 공식 뮤직비디오는 플레디스 엔터테인먼트 공식 채널에서 공개됐다.',
+      'picks.sonpdambi.why': '<strong>추천하는 이유</strong>이별의 눈물을 절제된 댄스곡으로 풀어낸 곡. 후렴의 「주르륵」이 한 번에 귀에 남고, 이 뮤직비디오에서 무대 장악력을 가장 온전히 볼 수 있다.',
+      'picks.sonpdambi.actions': '<a class="pick-link pick-link-featured" href="https://youtu.be/rNIxcEgxfB8" target="_blank" rel="noopener noreferrer">YouTube에서 공식 뮤직비디오 보기</a><a class="pick-link pick-link-sub" href="https://youtu.be/F-T13qqxSlc" target="_blank" rel="noopener noreferrer">같은 가수 다른 곡: 미쳤어 (Crazy) YouTube에서 보기 (2008)</a>',
+      'picks.sonpdambi.note': '메인 버튼은 이 카드의 MV 「눈물이 주르륵」(2012-11-12)입니다. 두 번째 버튼은 같은 가수 손담비의 「미쳤어 (Crazy)」(2008-09-18, 미니앨범 「손담비 Mini Album vol.2」, feat. 에릭)로, 이 카드와 다른 곡입니다. 두 곡 모두 YouTube 공식 영상으로 볼 수 있습니다.',
+      'picks.sonpdambi.imageCredit': '이미지: YouTube 공식 뮤직비디오 썸네일 (PLEDIS ENTERTAINMENT)',
       'srcBtn.label': '소스 보기 ↗',
       'picks.parkhyemyeok.label': '한국 음악 · 2009',
       'picks.parkhyemyeok.title': '박혜경 — 나 매력없니.. (내 매력 없니?)',
@@ -3751,6 +3775,7 @@ window.SITE_I18N = {
     },
 
     attr: {
+      'picks.sonpdambi.imageAlt': '손담비 「눈물이 주르륵」 공식 뮤직비디오 썸네일',
       'srcBtn.aria': 'GitHub에서 이 사이트 소스 보기 (새 탭에서 열림)',
       'picks.parkhyemyeok.imageAlt': '박혜경 「나 매력없니..」 공식 MV 썸네일',
       'picks.asmrzgoodnight.imageAlt': 'ASMRZ 「잘자요 아가씨」 공식 MV 썸네일',
