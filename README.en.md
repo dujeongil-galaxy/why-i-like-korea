@@ -133,4 +133,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent: fixed the Crayon Pop combo card's second song "Uh-ee" — the official MV does exist on NetEase Cloud in mainland China (mv?id=239037). The Chinese-page secondary button now links there and says "watch MV"; the false "no mainland MV" note was removed across all four languages; cache v18, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).
+Most recent: added a KartRider: Drift card to the PC games section, right after Lies of P (2023 slot). The link points to the help documentation of a community-run server (a private server), and the note records that the official service shut down on 16 June 2025 and that this is not an official channel. All four languages are in sync (the English, Japanese and Korean notes also say that registering a game account is supported via USDT and is not free); cache v19, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).

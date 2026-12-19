@@ -133,5 +133,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：修正 Crayon Pop 合卡副曲《어이（Uh-ee）》——大陆网易云有官方 MV（mv?id=239037），中文页副按钮改走网易云并写「看 MV」，备注删掉「大陆无 MV」错误说法，四语同步、缓存 v18、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔：端游区新增《跑跑卡丁车：漂移》（KartRider: Drift）卡片，排在 Lies of P 之后（2023 年档）；链接指向社区服务器（私服）的帮助文档，备注写明官方已于 2025 年 6 月 16 日停服、非官方渠道；四语同步（英日韩另注明支持用 USDT 注册游戏账户、并非免费），缓存 v19、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
 

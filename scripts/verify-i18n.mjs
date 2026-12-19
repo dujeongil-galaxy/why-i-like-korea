@@ -388,7 +388,7 @@ const GAME_IMAGE = {
 /* 端游唯一商店 = Steam；手游三通道必须齐全（App Store / Google Play / QooApp） */
 const STEAM_LINK = 'store.steampowered.com/app/';
 /* 端游发行年份（按 Steam 商店页 release date），用于校验「最新靠前」的排序 */
-const PC_GAME_YEAR = { sololeveling: 2025, stellarblade: 2024, liesofp: 2023, rbeat: 2022,
+const PC_GAME_YEAR = { sololeveling: 2025, stellarblade: 2024, liesofp: 2023, kartriderdrift: 2023, rbeat: 2022,
   blessunleashed: 2021, eternalreturn: 2020, pubg: 2017, bladeandsoul: 2012, kart: 2006, audition: 2005, lineage2: 2003, bnb: 2003 };
 
 /* 2026-11-24 站长新增两款韩系端游：中文挂台服官网、英文挂美服/国际服。
@@ -436,7 +436,7 @@ const SORT_RULES = {
             chaeyeon:2019, jyphoney:2001, hongjinyoung:2014, uzikoppa:2023, sistar:2015, bjedg:2019, tiramisu:2015, kara:2009, akmu:2017, rgp:2015, somtang:2014, wiggle:2015, chong:2008, sixbomb:2016, delulu:2026, luxury:2006, kwill:2012, sonpdambi:2012 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games', end: 'picks-mobile-games',
-    order: ['sololeveling','stellarblade','liesofp','rbeat','blessunleashed',
+    order: ['sololeveling','stellarblade','liesofp','kartriderdrift','rbeat','blessunleashed',
             'eternalreturn','pubg','bladeandsoul','kart','audition','lineage2','bnb'],
     year: PC_GAME_YEAR,
     date: PC_GAME_DATE },
@@ -4559,7 +4559,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v27'",
+      "const CACHE = 'why-i-like-korea-v28'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -6933,7 +6933,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v27', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v28', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');

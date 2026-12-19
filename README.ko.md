@@ -133,4 +133,4 @@ python -m http.server 8000
 
 변경 사항과 실제 커밋 번호는 [CHANGELOG.md](CHANGELOG.md)를, 겪은 문제는 [PITFALLS.md](PITFALLS.md)를 참조하세요.
 
-가장 최근 항목: Crayon Pop 합 카드의 두 번째 곡 「어이(Uh-ee)」를 수정했습니다. 중국 본토 NetEase Cloud에 공식 MV(mv?id=239037)가 있어 중국어 페이지 부 버튼을 왕이윈으로 바꾸고 「MV 보기」로 표기했으며, 「본토에 MV가 없다」는 오기를 4개 언어에서 제거, 캐시 v18, 전체 검증 통과. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.
+가장 최근 항목: PC 게임 구역에 《카트라이더: 드리프트(KartRider: Drift)》 카드를 Lies of P 바로 뒤(2023년 자리)에 추가했습니다. 링크는 커뮤니티 서버(사설 서버)의 도움말 문서를 가리키며, 공식 서비스가 2025년 6월 16일 종료되었고 공식 채널이 아니라는 점을 적었습니다. 4개 언어 동기화(영·일·한 주석에는 USDT로 게임 계정 등록이 가능하며 무료가 아니라는 점도 명시), 캐시 v19, 전체 검증 통과. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.
