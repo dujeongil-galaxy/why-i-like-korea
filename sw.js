@@ -1,4 +1,4 @@
-﻿/* Service Worker for why-i-like-korea (2026-12-08).
+/* Service Worker for why-i-like-korea (2026-12-08).
    HTML/CSS/JS: NETWORK-FIRST -> code fixes (e.g. leap-year age dropdown) reach visitors on the very next reload.
      Previously stale-while-revalidate served the OLD app.js on first refresh, so shipped fixes appeared "not applied".
      Falls back to cache only when offline.
@@ -17,7 +17,7 @@
    2026-12-16: v15 鈥?Crayon Pop / Orange Caramel 鍚堝崱杩藉姞鍓洸 YouTube 閾炬帴锛宐ump 娓呮棫椤点€?
    2026-12-18: v26 鈥?闊充箰鍖烘柊澧炲瓩涓硅彶銆婋垐氍检澊 欤茧ゴ毳点€嬪崱锛堜腑鏂?QQ MV + 缃戞槗浜戙€婋斐れ柎銆嬪壇鎸夐挳锛?
    澶栨枃 YouTube 鍙屾寜閽級锛屽苟閲嶇紪鐮佷袱寮犺秴瀹藉皝闈互瀹堜綇 9MB 鍥剧墖棰勭畻锛宐ump 娓呮棫椤典笌鏃у浘銆?*/
-const CACHE = 'why-i-like-korea-v26';
+const CACHE = 'why-i-like-korea-v27';
 const PRECACHE = [
   './', './en/', './ja/', './ko/',
   './assets/styles.css', './assets/app.js', './assets/i18n.js', './assets/pinyin.js',

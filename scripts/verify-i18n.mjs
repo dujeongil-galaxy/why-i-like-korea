@@ -227,10 +227,10 @@ const AI_NOTE = {
 
 const KPOP_SLUGS = ['troublemaker', 'universe', 'jangminho', 'hangroove', 'girlcrush', 'minnie', 'minty', 'seoeve', 'zicoanysong', 'jflaoshape', 'ussoboy', 'sospecial', 'milksong', 'waxsubway', 'jjarappappa', 'misskorea', 'catallena', 'fiestar', 'study', 'crayonpop', 'jeonwondiary', 'fourminute', 'psy', 'daybyday', 'ugogirl', 'nobody', 'bulkot',
   'aileenono', 'apinknono', 'losingmymind', 'twopmtiktok', 'notasingleday', 'imcoming', 'parkhyemyeok', 'jangdanrabbit', 'dreamcatcherjazzbar',
-  'chaeyeon', 'jyphoney', 'hongjinyoung', 'uzikoppa', 'sistar', 'bjedg', 'tiramisu', 'somtang', 'wiggle', 'chong', 'sixbomb', 'delulu', 'luxury', 'kwill', 'kissoflifegreedy', 'sonpdambi'];
+  'chaeyeon', 'jyphoney', 'hongjinyoung', 'uzikoppa', 'sistar', 'bjedg', 'tiramisu', 'somtang', 'wiggle', 'chong', 'sixbomb', 'delulu', 'luxury', 'kwill', 'kissoflifegreedy', 'kara', 'akmu', 'rgp', 'sonpdambi'];
 const KPOP_IMAGE = {
   sonpdambi: 'assets/mv-sonpdambi.jpg',
-  jisoo: 'assets/mv-jisoo-addicted.jpg', dreamcatcherjazzbar: 'assets/mv-dreamcatcher-jazzbar.jpg',
+  jisoo: 'assets/mv-jisoo-addicted.jpg', kara: 'assets/mv-kara.jpg', akmu: 'assets/mv-akmu.jpg', rgp: 'assets/mv-rgp.jpg', dreamcatcherjazzbar: 'assets/mv-dreamcatcher-jazzbar.jpg',
   youngtak: 'assets/mv-youngtak-gogo.jpg',
   jangminho: 'assets/mv-jangminho.jpg', hangroove: 'assets/mv-hangroove.jpg', jangdanrabbit: 'assets/mv-jangdan-rabbit.jpg',
   minty: 'assets/mv-minty.jpg', seoeve: 'assets/mv-seoeve.jpg', zicoanysong: 'assets/mv-zico-any-song.jpg', jflaoshape: 'assets/mv-jfla-shape-of-you.jpg', ussoboy: 'assets/mv-ussoboy.jpg',
@@ -311,11 +311,12 @@ const KPOP_ZH_LINK = {
   luxury: 'music.163.com/song?id=2678565386',
   kwill: 'music.163.com/mv?id=22667930',
   kissoflifegreedy: 'music.163.com/mv?id=34822808',
+  kara: 'music.163.com/song?id=22669799', akmu: 'music.163.com/mv?id=5595071', rgp: 'music.163.com/mv?id=388059',
   yenacatchcatch: 'y.qq.com/n/m/detail/mv/index.html?vid=000GMxVt4QLuHu', lalalsquareeyes: 'music.163.com/song?id=2042841789', iublueming: 'music.163.com/mv?id=10903021', kdapopstars: 'music.163.com/mv?id=10785124', harigwiyomi: 'music.163.com/song?id=26418242', narshapiripapa: 'music.163.com/mv?id=33716', asmrzgoodnight: 'music.163.com/mv?id=22601588', parkhyemyeok: 'music.163.com/mv?id=22613552'
 };
 const KPOP_YT_ID = {
   sonpdambi: 'rNIxcEgxfB8',
-  jisoo: 'Pksr9T8m_aA', dreamcatcherjazzbar: 'Fo64mNT5GOA',
+  jisoo: 'Pksr9T8m_aA', kara: 'pHtDaScwNjU', akmu: '8Oz7DG76ibY', rgp: 'Ope8MY5zjGA', dreamcatcherjazzbar: 'Fo64mNT5GOA',
   youngtak: 'bKQ-3FzfEAg',
   jangminho: 'eSZiBdwbDH4',
   hangroove: 'VWzL61kyuF0', jangdanrabbit: 'Eak_EI58_MI',
@@ -351,14 +352,14 @@ const KPOP_YT_ID = {
 };
 
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
-const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', kissoflifegreedy:'2026-11-25', hangroove:'2026-04-08', jangdanrabbit:'2025-08-14', dreamcatcherjazzbar:'2020-02-18', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunwa:'1999-10-02', nflyingrooftop:'2019-01-02', kcm:'2010-06', minty:'2019', sospecial:'2018',
+const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', kara:'2009-07-30', akmu:'2017-07-20', rgp:'2015-03-13', youngtak:'2026-09-15', jangminho:'2026-11-24', kissoflifegreedy:'2026-11-25', hangroove:'2026-04-08', jangdanrabbit:'2025-08-14', dreamcatcherjazzbar:'2020-02-18', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunwa:'1999-10-02', nflyingrooftop:'2019-01-02', kcm:'2010-06', minty:'2019', sospecial:'2018',
   ussoboy:'2017-11-16', misskorea:'2017-09-20', catallena:'2014-03-12', fiestar:'2013-11-01', music1:'2013-10-30',
   study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', psy:'2012-07-15', daybyday:'2012-07-03', jjarappappa:'2012',
   ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004', waxsubway:'2002-07-04',
   aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
   notasingleday:'2006-10-13', imcoming:'2006-09-21', parkhyemyeok:'2009-03-24',
   chaeyeon:'2019-08-20', jyphoney:'2001-06-07', hongjinyoung:'2014-11-06', uzikoppa:'2023-06-10', sistar:'2015-06-22', bjedg:'2019-08-27', tiramisu:'2015-04-29', somtang:'2014-02-05', wiggle:'2015-01-05', chong:'2008-11-13', sixbomb:'2016-02-19', delulu:'2026-01-26', luxury:'2006-02-28', kwill:'2012-10-11', sonpdambi:'2012-11-12' };
-const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', youngtak:'2026-09-15', jangminho:'2026-11-24', kissoflifegreedy:'2026-11-25', hangroove:'2026-04-08', jangdanrabbit:'2025-08-14', dreamcatcherjazzbar:'2020-02-18', girlcrush:'2023-02-05', minnie:'2023-01-26', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunwa:'1999-10-02', misskorea:'2017-09-20',
+const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', kara:'2009-07-30', akmu:'2017-07-20', rgp:'2015-03-13', youngtak:'2026-09-15', jangminho:'2026-11-24', kissoflifegreedy:'2026-11-25', hangroove:'2026-04-08', jangdanrabbit:'2025-08-14', dreamcatcherjazzbar:'2020-02-18', girlcrush:'2023-02-05', minnie:'2023-01-26', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunwa:'1999-10-02', misskorea:'2017-09-20',
   catallena:'2014-03-12', fiestar:'2013-11-01', study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26',
   psy:'2012-07-15', daybyday:'2012-07-03', ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', waxsubway:'2002-07-04',
   aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
@@ -421,18 +422,18 @@ const SORT_RULES = {
       'yenacatchcatch', 'delulu', 'bbongpop', 'jangdanrabbit', 'seoeve', 'asmrzgoodnight',
       'uzikoppa', 'girlcrush', 'minnie', 'lalalsquareeyes', 'dreamcatcherjazzbar', 'zicoanysong',
       'bjedg', 'chaeyeon', 'nflyingrooftop', 'minty', 'iublueming', 'sospecial',
-      'kdapopstars', 'ussoboy', 'misskorea', 'jflaoshape', 'universe', 'sixbomb',
-      'sistar', 'tiramisu', 'wiggle', 'hongjinyoung', 'catallena', 'somtang',
+      'kdapopstars', 'ussoboy', 'misskorea', 'akmu', 'jflaoshape', 'universe', 'sixbomb',
+      'sistar', 'tiramisu', 'rgp', 'wiggle', 'hongjinyoung', 'catallena', 'somtang',
       'fiestar', 'music1', 'bestie', 'aileenono', 'study', 'apinknono',
       'crayonpop', 'jeonwondiary', 'fourminute', 'harigwiyomi', 'sonpdambi', 'kwill', 'psy',
       'daybyday', 'jjarappappa', 'troublemaker', 'losingmymind', 'kcm', 'twopmtiktok',
-      'narshapiripapa', 'parkhyemyeok', 'chong', 'nobody', 'ugogirl', 'notasingleday',
+      'narshapiripapa', 'kara', 'parkhyemyeok', 'chong', 'nobody', 'ugogirl', 'notasingleday',
       'imcoming', 'luxury', 'bulkot', 'milksong', 'waxsubway', 'jyphoney',
       'leejunghyunwa'],
     end: '<article class="pick-card dokdo-card">',
     year: { namgyuri:2026, bbongpop:2025, bestie:2013, kissoflifegreedy:2026, jangminho:2026, jisoo:2026, youngtak:2026, hangroove:2026, girlcrush:2023, minnie:2023, seoeve:2024, zicoanysong:2020, nflyingrooftop:2019, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, jflaoshape:2017, universe:2016,
             catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, losingmymind:2010, kcm:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2004, waxsubway:2002, leejunghyunwa:1999, yenacatchcatch:2026, lalalsquareeyes:2023, iublueming:2019, kdapopstars:2018, harigwiyomi:2013, narshapiripapa:2010, parkhyemyeok:2009, asmrzgoodnight:2024, jangdanrabbit:2025, dreamcatcherjazzbar:2020,
-            chaeyeon:2019, jyphoney:2001, hongjinyoung:2014, uzikoppa:2023, sistar:2015, bjedg:2019, tiramisu:2015, somtang:2014, wiggle:2015, chong:2008, sixbomb:2016, delulu:2026, luxury:2006, kwill:2012, sonpdambi:2012 },
+            chaeyeon:2019, jyphoney:2001, hongjinyoung:2014, uzikoppa:2023, sistar:2015, bjedg:2019, tiramisu:2015, kara:2009, akmu:2017, rgp:2015, somtang:2014, wiggle:2015, chong:2008, sixbomb:2016, delulu:2026, luxury:2006, kwill:2012, sonpdambi:2012 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games', end: 'picks-mobile-games',
     order: ['sololeveling','stellarblade','liesofp','rbeat','blessunleashed',
@@ -4558,7 +4559,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v26'",
+      "const CACHE = 'why-i-like-korea-v27'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -4871,7 +4872,7 @@ function verify(state) {
   /* 1h. 2026-12-07 站长：K-pop 区每张卡都必须有「为什么推荐」段落，四语同步。
      规则写死在断言里：新增卡漏写、外文缺键、标签没翻译、中文标签泄漏，一律判红。 */
   {
-    const WHY_SLUGS = ['kissoflifegreedy','jangminho','jisoo','youngtak','hangroove','seoeve','girlcrush','minnie',
+    const WHY_SLUGS = ['kissoflifegreedy','jangminho','jisoo','kara','akmu','rgp','youngtak','hangroove','seoeve','girlcrush','minnie',
       'zicoanysong','nflyingrooftop','minty','sospecial','ussoboy','misskorea','jflaoshape',
       'universe','catallena','fiestar','music1','aileenono','study','apinknono','crayonpop',
       'jeonwondiary','fourminute','psy','daybyday','jjarappappa','troublemaker','losingmymind',
@@ -6932,7 +6933,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v26', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v27', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
