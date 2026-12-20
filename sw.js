@@ -19,7 +19,7 @@
    澶栨枃 YouTube 鍙屾寜閽級锛屽苟閲嶇紪鐮佷袱寮犺秴瀹藉皝闈互瀹堜綇 9MB 鍥剧墖棰勭畻锛宐ump 娓呮棫椤典笌鏃у浘銆?
    2026-12-20: v32 — girlcrush card now links the Bilibili dance MV on the Chinese page;
    new Dr.Hong card added (four languages + cover image). */
-const CACHE = 'why-i-like-korea-v32';
+const CACHE = 'why-i-like-korea-v33';
 const PRECACHE = [
   './', './en/', './ja/', './ko/',
   './assets/styles.css', './assets/app.js', './assets/i18n.js', './assets/pinyin.js',

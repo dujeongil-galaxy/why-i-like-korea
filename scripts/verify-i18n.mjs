@@ -317,7 +317,8 @@ const KPOP_ZH_LINK = {
   yenacatchcatch: 'y.qq.com/n/m/detail/mv/index.html?vid=000GMxVt4QLuHu', lalalsquareeyes: 'music.163.com/song?id=2042841789', iublueming: 'music.163.com/mv?id=10903021', kdapopstars: 'music.163.com/mv?id=10785124', harigwiyomi: 'music.163.com/song?id=26418242', narshapiripapa: 'music.163.com/mv?id=33716', asmrzgoodnight: 'music.163.com/mv?id=22601588', parkhyemyeok: 'music.163.com/mv?id=22613552'
 };
 const KPOP_YT_ID = {
-  /* 2026-12-20 站长：drhong 未核实到官方 MV 的 YouTube 视频 ID，四语统一挂 B 站，见循环内兜底分支。 */
+  /* 2026-12-20 站长：drhong 官方 MV 已核实（YOU Entertainment 频道），海外三语挂 YouTube，中文页仍挂 B 站。 */
+  drhong: '-GAnSvc-vxc',
   sonpdambi: 'rNIxcEgxfB8',
   jisoo: 'Pksr9T8m_aA', kara: 'pHtDaScwNjU', akmu: '8Oz7DG76ibY', rgp: 'Ope8MY5zjGA', dreamcatcherjazzbar: 'Fo64mNT5GOA',
   youngtak: 'bKQ-3FzfEAg',
@@ -4581,7 +4582,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v32'",
+      "const CACHE = 'why-i-like-korea-v33'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -6955,7 +6956,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v32', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v33', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
