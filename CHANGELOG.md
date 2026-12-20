@@ -1,3 +1,12 @@
+## 2026-12-20 · 29310a6 · girlcrush 改挂 B 站 MV + 新增 Dr.Hong《홍박사님을 아세요?》四语卡
+
+- 站长给两条 B 站链接。girlcrush《오빠 나 믿지》中文页 `data-age-href` 从 QQ 音乐换成 `https://www.bilibili.com/video/BV1KEiEBSEt8/`，按钮文案改「在哔哩哔哩看 MV（大陆通道 · 18+）」；18+（韩文页 19+）、年龄弹窗、gate 拦截全部不动，四语 note 改成「大陆看 B 站 MV / 其他地区 YouTube 歌词版」。
+- 新增 `drhong` 卡：조주봉(JOJUBONG)《홍박사님을 아세요?》(Do you know Dr. Hong?)，喜剧演员 Jo Ju-bong 的数字单曲。站长提醒 B 站只是投稿时间，故发行日核到 `2023-07-05`（메타코미디 发行 / YG PLUS 流通 / 1 分 41 秒 / Dance·Pop，NamuWiki、Apple Music、Shazam、Last.fm 一致），B 站 `BV1RV411P7wa`（上传者巴伐利亚腐乳，2023-09 投稿）只作观看入口，note 明写两者不同。本站按 18+ 标注（韩文页 19+）：歌词与「小猪跳舞」动作带性暗示。
+- 排序按发行日降序插在 `uzikoppa`(2023-06-10) 之前；四语 DOM、`assets/i18n.js` 8 键、封面 `assets/mv-drhong.jpg|webp`（B 站封面 2304×1440 压到 900 宽）同步。
+- `verify-i18n.mjs`：`KPOP_SLUGS`/`KPOP_IMAGE`/`KPOP_ZH_LINK` 加 `drhong`；无官方 YouTube ID 的卡片改为 B 站链接兜底，两处独立循环一起改；`SORT_RULES.music.order/year`、`MUSIC_DATE`、`MUSIC_DATE_TEXT` 加 `drhong:2023-07-05`；girlcrush 的 QQ `413013917` 全部清除，mutation 源串换成 B 站 URL。
+- 图片预算：新封面入场把总量顶到 9.04MB，按校验提示重编码 `theattorney-poster.webp`（114→62KB），回落 8.99MB。
+- `sw.js` CACHE v31→v32；校验脚本里 sw 版本 token 与自测 mutation 源串两处同步。`VERIFY OK · 1147 nodes / 150 attrs`、`SELF-TEST 650/650`。本轮未推送。
+
 ## 2026-12-16 · 194160f · 修正 Crayon Pop 副曲《어이》大陆通道与错误备注
 
 - 站长截图怒斥「大陆平台没有？」并给 `https://music.163.com/mv?id=239037`。实查网易云 API：该 MV = Crayon Pop《어이 (Uh-ee)》官方 MV（2014-04-01），大陆确实有。原备注写「大陆平台无该曲 MV，四语都直挂 YouTube」是事实错误，副按钮还挂了 YouTube（大陆打不开）。
