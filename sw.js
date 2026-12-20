@@ -18,8 +18,10 @@
    2026-12-18: v26 鈥?闊充箰鍖烘柊澧炲瓩涓硅彶銆婋垐氍检澊 欤茧ゴ毳点€嬪崱锛堜腑鏂?QQ MV + 缃戞槗浜戙€婋斐れ柎銆嬪壇鎸夐挳锛?
    澶栨枃 YouTube 鍙屾寜閽級锛屽苟閲嶇紪鐮佷袱寮犺秴瀹藉皝闈互瀹堜綇 9MB 鍥剧墖棰勭畻锛宐ump 娓呮棫椤典笌鏃у浘銆?
    2026-12-20: v32 — girlcrush card now links the Bilibili dance MV on the Chinese page;
-   new Dr.Hong card added (four languages + cover image). */
-const CACHE = 'why-i-like-korea-v33';
+   new Dr.Hong card added (four languages + cover image).
+   2026-12-20: v34 — 文章弹窗全文换成《某些中国女网友的迷惑行为》（内容变更），bump 清旧页。
+   */
+const CACHE = 'why-i-like-korea-v34';
 const PRECACHE = [
   './', './en/', './ja/', './ko/',
   './assets/styles.css', './assets/app.js', './assets/i18n.js', './assets/pinyin.js',
