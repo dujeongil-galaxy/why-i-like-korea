@@ -16,8 +16,10 @@
    2026-12-16: v14 鈥?AI 瑙嗛鍗¤拷鍔?臁办劆頌欖姢韯?棰戦亾鍓摼鎺ワ紝bump 娓呮棫椤点€?
    2026-12-16: v15 鈥?Crayon Pop / Orange Caramel 鍚堝崱杩藉姞鍓洸 YouTube 閾炬帴锛宐ump 娓呮棫椤点€?
    2026-12-18: v26 鈥?闊充箰鍖烘柊澧炲瓩涓硅彶銆婋垐氍检澊 欤茧ゴ毳点€嬪崱锛堜腑鏂?QQ MV + 缃戞槗浜戙€婋斐れ柎銆嬪壇鎸夐挳锛?
-   澶栨枃 YouTube 鍙屾寜閽級锛屽苟閲嶇紪鐮佷袱寮犺秴瀹藉皝闈互瀹堜綇 9MB 鍥剧墖棰勭畻锛宐ump 娓呮棫椤典笌鏃у浘銆?*/
-const CACHE = 'why-i-like-korea-v31';
+   澶栨枃 YouTube 鍙屾寜閽級锛屽苟閲嶇紪鐮佷袱寮犺秴瀹藉皝闈互瀹堜綇 9MB 鍥剧墖棰勭畻锛宐ump 娓呮棫椤典笌鏃у浘銆?
+   2026-12-20: v32 — girlcrush card now links the Bilibili dance MV on the Chinese page;
+   new Dr.Hong card added (four languages + cover image). */
+const CACHE = 'why-i-like-korea-v32';
 const PRECACHE = [
   './', './en/', './ja/', './ko/',
   './assets/styles.css', './assets/app.js', './assets/i18n.js', './assets/pinyin.js',

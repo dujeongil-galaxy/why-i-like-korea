@@ -1267,3 +1267,27 @@
 - **现象**：`verify-i18n.mjs` 常年 123 条红（三语友链站名/描述未翻译、中文文案残留、html key set 不等），`pre-push` 因此一直拒推；`assets/i18n.js` 里 `friendLinks.*` 译文其实早写好了，只是中文源一个 `data-i18n` 都没挂，`build-i18n.mjs` 无从替换。
 - **规则**：友链区每张 `.fl-card` 的 `<b>` 挂 `friendLinks.<slug>.name`、`<span>` 挂 `.desc`；分类标题拆 `<span data-i18n="fl_cat_*">` 与 `<em data-i18n="fl_cat_note_<数量>">`；`h3.fl-head` 挂 `friendLinks.heading`，`.src-btn` 同时挂 `data-i18n="srcBtn.label"` 与 `data-i18n-aria-label="srcBtn.aria"`。`fl_cat_note_*` 的名字按站点实际数量写（1/5/6/10），卡片增减要同步改，否则 key set 与词典对不上。
 - **验收**：`node scripts/build-i18n.mjs` 后 `node scripts/verify-i18n.mjs` 必须 `VERIFY OK`，translated nodes 数与中文页 `data-i18n` 节点数相等；顺手 `verify-friend-cards.mjs`、`verify-readme-i18n.mjs` 全绿再推。
+
+## 163. B 站投稿时间不是歌曲发行时间
+
+- **现象**：站长给的 B 站链接，`BV1KEiEBSEt8`（GIRL-CRUSH）上传于 2026-01，`BV1RV411P7wa`（Dr.Hong）上传于 2023-09-14；若照抄 B 站 `pubdate` 当发行日，卡片年份/排序/`MUSIC_DATE` 全错。
+- **规则**：B 站视频只作观看入口，发行日必须另查（QQ 音乐 / 网易云 / Apple Music / Shazam / NamuWiki）。本轮 Dr.Hong 单曲为 `2023-07-05`（메타코미디 / YG PLUS，1'41"），卡片 note 必须明写「投稿时间不是发行时间」。
+- **验收**：卡片 `desc`/`note` 与 `MUSIC_DATE`、`MUSIC_DATE_TEXT` 三处日期一致，`checkDescending` 通过。
+
+## 164. `KPOP_YT_ID` 里塞不出 YouTube ID 时，校验有两处循环要一起改
+
+- **现象**：Dr.Hong 官方 MV 只在 `theMyeonsang` 频道，拿不到 watch ID。只改通用循环后仍报 `en/ja/ko: kpop drhong YouTube 链接错误/缺失`。
+- **原因**：`verify-i18n.mjs` 有两处独立断言同一件事（约 2811 行的老循环 + 后加的通用循环），只改一处不生效。
+- **规则**：无官方 MV 的卡片，`KPOP_YT_ID` 不写，两处循环都改成「有 ID 查 `youtu.be/<id>`，无 ID 兜底查 `https://` + `KPOP_ZH_LINK[slug]`」，错误文案随分支切换。改完 `grep -n "YouTube 链接错误/缺失"` 确认无残留硬绑定。
+
+## 165. 图片 9MB 预算是硬闸门，加新封面必须先算余量
+
+- **现象**：新卡封面只有 47KB，加完直接从 8.99MB 顶到 9.04MB，`assets: images too large` 判红。
+- **规则**：`state.imageTotalBytes > 9MB` 是死线。加图前先算 `assets/` 图片总量余量；不够就按脚本提示重编码一两张未上 MD5 锁的大图（本轮把 `theattorney-poster.webp` 114KB→62KB、新封面压到 900 宽 q78/q66），别去动已锁哈希的图。
+- **验收**：`node scripts/verify-i18n.mjs` 报的总量回到 9MB 以下（本轮 8.99MB）。
+
+## 166. 升 `sw.js` CACHE 版本要同步校验脚本两处
+
+- **现象**：把 `why-i-like-korea-v31` 升到 `v32` 后，`VERIFY FAILED (1): sw.js missing token "const CACHE = ...v31"`；把常量改对，自测又变成 `649/650 missed: SW cache bumped back to v11`。
+- **规则**：`verify-i18n.mjs` 里 `sw.js` 缓存版本出现在两处 —— 断言用的 token 常量、以及自测 mutation 的 `replace('why-i-like-korea-vNN', '...v11')` 源串。升版本必须两处一起改，否则 self-test 用例空转成假绿/假红。
+- **验收**：`VERIFY OK` + `SELF-TEST 650/650 injected faults rejected`。
