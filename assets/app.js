@@ -456,18 +456,26 @@
   function ageSyncDays(yearEl, monthEl, dayEl) {
     if (!yearEl || !monthEl || !dayEl) return;
     var max = ageDaysInMonth(yearEl.value, monthEl.value);
-    var selected = Number(dayEl.value);
-    if (!(selected >= 1 && selected <= max)) selected = max;
+    var current = String(dayEl.value).trim();
+    var selected = Number(current);
+    /* 2026-12-20 站长：年月日一律先显示「-」占位，不默认勾选任何日期。
+       年、月未选时 ageDaysInMonth 返回 0，日下拉只剩占位项。 */
+    var blank = current === '' || max === 0;
+    if (!blank && !(selected >= 1 && selected <= max)) selected = max;
     /* 重建 options：旧实现只隐藏/禁用 29~31，部分浏览器照样显示甚至可选，
        2025 年 2 月仍能挑到 29 日。现在只生成当月真实存在的日期。 */
     dayEl.innerHTML = '';
+    var placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = '-';
+    dayEl.appendChild(placeholder);
     for (var d = 1; d <= max; d++) {
       var o = document.createElement('option');
       o.value = String(d);
       o.textContent = String(d);
       dayEl.appendChild(o);
     }
-    dayEl.value = String(selected);
+    dayEl.value = blank ? '' : String(selected);
   }
   function ageParseBirth(y, m, d) {
     if (!/^\d{1,2}$/.test(String(m)) || !/^\d{1,2}$/.test(String(d))) return null;

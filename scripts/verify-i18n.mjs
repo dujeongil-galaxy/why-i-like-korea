@@ -4324,10 +4324,11 @@ function verify(state) {
       const days = page.match(/<select name="day" data-age-day required>[\s\S]*?<\/select>/g) || [];
       if (months.length !== 3) errors.push(lang + ': 月下拉须三个弹窗各一处，实际 ' + months.length);
       if (days.length !== 3) errors.push(lang + ': 日下拉须三个弹窗各一处，实际 ' + days.length);
+      /* 2026-12-20 站长：月/日下拉首项多一个「-」占位，选项数各加一。 */
       for (const m of months)
-        if ((m.match(/<option /g) || []).length !== 12) errors.push(lang + ': 月下拉须 12 个选项');
+        if ((m.match(/<option /g) || []).length !== 13) errors.push(lang + ': 月下拉须「-」占位 + 12 个选项');
       for (const d of days)
-        if ((d.match(/<option /g) || []).length !== 31) errors.push(lang + ': 日下拉须 31 个选项');
+        if ((d.match(/<option /g) || []).length !== 32) errors.push(lang + ': 日下拉须「-」占位 + 31 个选项');
     }
     for (const lang of LANGS) {
       const js = dict[lang].js || {};
@@ -4435,8 +4436,17 @@ function verify(state) {
           if (!sel.includes('<option value="' + y + '">' + y + '</option>'))
             errors.push(lang + ': 年份下拉缺 ' + y);
         }
-        if ((sel.match(/<option /g) || []).length !== THIS_YEAR - 1971 + 2)
-          errors.push(lang + ': 年份下拉选项数不符（1970年之前 + 1971~今年）');
+        if ((sel.match(/<option /g) || []).length !== THIS_YEAR - 1971 + 3)
+          errors.push(lang + ': 年份下拉选项数不符（占位「-」+ 1970年之前 + 1971~今年）');
+      }
+      /* 2026-12-20 站长：年月日三个下拉首项统一为「-」占位并默认选中，
+         不再一打开就勾着「1970年之前」或 1 月 1 日。 */
+      const allAgeSelects = page.match(/<select name="(?:year|month|day)" data-age-(?:year|month|day) required>[\s\S]*?<\/select>/g) || [];
+      if (allAgeSelects.length !== 9)
+        errors.push(lang + ': 出生日期下拉须三个弹窗各三处，实际 ' + allAgeSelects.length);
+      for (const sel of allAgeSelects) {
+        if (!/^<select name="(?:year|month|day)" data-age-(?:year|month|day) required><option value="" selected>-<\/option>/.test(sel))
+          errors.push(lang + ': 出生日期下拉首项须为默认选中的「-」占位');
       }
       for (const slug of ['fiestar', 'girlcrush']) {
         const nodes = extractNodes(page);
@@ -4471,6 +4481,11 @@ function verify(state) {
     if (!/dd > ageDaysInMonth\(y, mm\)/.test(js))
       errors.push('app.js: 提交时须按当月天数拒绝无效日');
     if (!/y === 'before1970'/.test(js)) errors.push('app.js: 须识别「1970年之前」');
+    /* 2026-12-20 站长：日下拉也要带「-」占位，未选年月时空着，不顶到当月最后一天。 */
+    if (!/placeholder\.textContent = '-';/.test(js))
+      errors.push('app.js: 日下拉须带「-」占位项');
+    if (!/var blank = current === '' \|\| max === 0;/.test(js))
+      errors.push('app.js: 日下拉不得强制默认选中当月最后一天');
     if (!/yearEl\.addEventListener\('change'[\s\S]{0,80}ageSyncDays/.test(js) ||
         !/monthEl\.addEventListener\('change'[\s\S]{0,80}ageSyncDays/.test(js))
       errors.push('app.js: 年/月变动须联动日下拉');
@@ -4559,7 +4574,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v30'",
+      "const CACHE = 'why-i-like-korea-v31'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -5080,7 +5095,7 @@ function replBgmLink(code, key, newUrl) {
 }
 const faults = [
 
-  { name: 'app.js cache-buster version dropped', mutate: s => { s.source = s.source.replace('src="assets/app.js?v=7"', 'src="assets/app.js"'); } },
+  { name: 'app.js cache-buster version dropped', mutate: s => { s.source = s.source.replace('src="assets/app.js?v=8"', 'src="assets/app.js"'); } },
   { name: 'parkhye main MV link dropped', mutate: s => { s.source = s.source.replace('music.163.com/mv?id=22613552', 'music.163.com/mv?id=00000000'); } },
   { name: 'parkhye extra song link dropped', mutate: s => { s.source = s.source.replace('music.163.com/song?id=26300126', 'music.163.com/song?id=00000000'); } },
   { name: 'parkhye extra YouTube id swapped', mutate: s => { s.pages.en = s.pages.en.replace('c7KXtINADRo', 'AAAAAAAAAAA'); } },
@@ -6933,7 +6948,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v30', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v31', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
@@ -7090,6 +7105,13 @@ const faults = [
         if (old) s.dict[lang].js[k] = old.replace(/1970|1971/g, '1900');
       }
     }
+  } },
+  /* 2026-12-20 站长：年月日下拉的「-」占位项被删必须判红。 */
+  { name: 'age placeholder option removed from Chinese source', mutate: s => {
+    s.source = s.source.replace(/<option value="" selected>-<\/option>/g, '');
+  } },
+  { name: 'age day placeholder dropped from app.js', mutate: s => {
+    s.appJs = s.appJs.replace("placeholder.textContent = '-';", "placeholder.textContent = '1';");
   } },
   /* 2026-12-04 仓库改名：旧 slug 回潮必须判红。 */
   { name: 'old slug back in zh canonical', mutate: s => {
