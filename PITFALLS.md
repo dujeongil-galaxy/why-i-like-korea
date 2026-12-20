@@ -1261,3 +1261,9 @@
 - **现象**：`verify-i18n.mjs` 打印 `VERIFY OK` 却退出码 1，自检报 `! self-test missed: GTA / AI card image shrink removed`（604/605）。老注入用 JS 字符串拼 `',\n'`，Windows CRLF 副本里匹配不到 `',\r\n'`，`replace()` 什么都没删；即使改成 `\r?\n`，漏写 `min(360px, 100%);` 的分号仍是空操作。
 - **规则**：跨行注入一律用正则并显式兼容 `\r?\n`，改完单独验证「mutate 前 check=true、mutate 后 check=false」；不能因为注入名字还在就默认它有效。远端已有 `\s*` 跨行写法更稳，优先复用。
 - **验收**：`SELF-TEST 605/605 injected faults rejected`、`VERIFY OK 848 nodes / 114 attrs`，退出码 0。
+
+## 162. 友链卡片没挂 `data-i18n`，i18n 闸门会长期判红
+
+- **现象**：`verify-i18n.mjs` 常年 123 条红（三语友链站名/描述未翻译、中文文案残留、html key set 不等），`pre-push` 因此一直拒推；`assets/i18n.js` 里 `friendLinks.*` 译文其实早写好了，只是中文源一个 `data-i18n` 都没挂，`build-i18n.mjs` 无从替换。
+- **规则**：友链区每张 `.fl-card` 的 `<b>` 挂 `friendLinks.<slug>.name`、`<span>` 挂 `.desc`；分类标题拆 `<span data-i18n="fl_cat_*">` 与 `<em data-i18n="fl_cat_note_<数量>">`；`h3.fl-head` 挂 `friendLinks.heading`，`.src-btn` 同时挂 `data-i18n="srcBtn.label"` 与 `data-i18n-aria-label="srcBtn.aria"`。`fl_cat_note_*` 的名字按站点实际数量写（1/5/6/10），卡片增减要同步改，否则 key set 与词典对不上。
+- **验收**：`node scripts/build-i18n.mjs` 后 `node scripts/verify-i18n.mjs` 必须 `VERIFY OK`，translated nodes 数与中文页 `data-i18n` 节点数相等；顺手 `verify-friend-cards.mjs`、`verify-readme-i18n.mjs` 全绿再推。
