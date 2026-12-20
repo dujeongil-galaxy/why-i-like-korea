@@ -1,3 +1,11 @@
+## 2026-12-20 · f762bd0 · drhong 海外三语改挂官方 MV
+
+- 站长只丢来一条 YouTube 链接 `https://youtu.be/-GAnSvc-vxc`。核到 oEmbed 元数据：`JOJUBONG - Do you know Dr. Hong? (Official Video)`，频道 YOU Entertainment —— 正是上一轮 drhong 卡缺的官方 MV（当时核不到 ID，四语统一走 B 站兜底）。
+- 按站长选定（与 girlcrush 同规范）：en / ja / ko 按钮改挂 `https://youtu.be/-GAnSvc-vxc`，文案分别 `Watch the official MV on YouTube (18+)` / `YouTube で公式 MV を見る（18+）` / `YouTube에서 공식 MV 보기(19+)`；中文页按钮与文案原样保持 B 站 `BV1RV411P7wa`，大陆通道不变。
+- 三语 note 改写：按钮开官方 MV（YOU Entertainment 频道），保留 `2023-07-05` 发行日与 18+/19+ 提示；原「B 站投稿时间≠发行时间」说明只在中文页 note 保留（中文页确实还挂 B 站投稿）。封面 `mv-drhong.jpg|webp` 与 credit 未动。
+- `verify-i18n.mjs`：`KPOP_YT_ID` 新增 `drhong: '-GAnSvc-vxc'`，删除「未核实到官方 MV」注释；有 YT ID 后三语自动改判「必须含 youtu.be/-GAnSvc-vxc」，中文页仍由 `KPOP_ZH_LINK` 判 B 站、且禁 YouTube 域。
+- `sw.js` CACHE v32→v33；校验脚本 sw 版本 token 与自测 mutation 源串两处同步。`VERIFY OK · 1147 nodes / 150 attrs`、`SELF-TEST 650/650`。本轮未推送。
+
 ## 2026-12-20 · 29310a6 · girlcrush 改挂 B 站 MV + 新增 Dr.Hong《홍박사님을 아세요?》四语卡
 
 - 站长给两条 B 站链接。girlcrush《오빠 나 믿지》中文页 `data-age-href` 从 QQ 音乐换成 `https://www.bilibili.com/video/BV1KEiEBSEt8/`，按钮文案改「在哔哩哔哩看 MV（大陆通道 · 18+）」；18+（韩文页 19+）、年龄弹窗、gate 拦截全部不动，四语 note 改成「大陆看 B 站 MV / 其他地区 YouTube 歌词版」。
