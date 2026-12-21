@@ -750,4 +750,81 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
   })();
+
+  /* ---------- 锚点跳转：懒加载会持续撑高文档，滚动到位后继续校正 ---------- */
+  /* 问题：首屏 122 张图片均为 loading="lazy"，点击导航后文档高度仍在增长，
+     按点击瞬间的几何位置滚动必然停在目标上方。这里接管页内锚点跳转，
+     在一次滚动后持续跟踪目标位置（最长 8 秒或用户主动滚动为止）。 */
+  (function () {
+    var GAP = 14;
+    var SETTLE_MS = 8000;
+    var el = null, timer = null, deadline = 0, userMoved = false;
+
+    function headerHeight() {
+      var h = document.querySelector('.site-header');
+      return h ? h.getBoundingClientRect().height : 0;
+    }
+    function wantTop(target) {
+      return Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - headerHeight() - GAP);
+    }
+    function tick() {
+      timer = null;
+      if (!el || userMoved) return;
+      var want = wantTop(el);
+      if (Math.abs(window.pageYOffset - want) > 4) {
+        window.scrollTo({ top: want, behavior: 'smooth' });
+      }
+      if (Date.now() < deadline) timer = setTimeout(tick, 300);
+    }
+    function goTo(target, keepHash) {
+      el = target;
+      userMoved = false;
+      deadline = Date.now() + SETTLE_MS;
+      window.scrollTo({ top: wantTop(target), behavior: 'smooth' });
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(tick, 320);
+      if (!keepHash && history.replaceState) history.replaceState(null, '', '#' + target.id);
+    }
+
+    function markMoved() { userMoved = true; }
+    document.addEventListener('pointerdown', markMoved, { passive: true });
+    document.addEventListener('wheel', markMoved, { passive: true });
+    document.addEventListener('touchstart', markMoved, { passive: true });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === ' ' || e.key === 'PageDown' || e.key === 'PageUp' ||
+          e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'End' || e.key === 'Home') {
+        markMoved();
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var id = a.getAttribute('href').slice(1);
+      if (!id) return;
+      var target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      goTo(target);
+    });
+
+    window.addEventListener('hashchange', function () {
+      var id = location.hash.slice(1);
+      if (!id) return;
+      var target = document.getElementById(id);
+      if (target) goTo(target, true);
+    });
+
+    /* 带 hash 直接打开时，浏览器在图片加载前就完成了原生跳转，
+       页面随后被懒加载撑高，落点会停在目标上方数屏。加载完成后重走一次校正。 */
+    function settleInitialHash() {
+      var id = location.hash.slice(1);
+      if (!id) return;
+      var target = document.getElementById(id);
+      if (target) goTo(target, true);
+    }
+    if (document.readyState === 'complete') settleInitialHash();
+    else window.addEventListener('load', settleInitialHash);
+  })();
 })();

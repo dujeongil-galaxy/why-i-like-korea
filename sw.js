@@ -21,7 +21,7 @@
    new Dr.Hong card added (four languages + cover image).
    2026-12-20: v34 — 文章弹窗全文换成《某些中国女网友的迷惑行为》（内容变更），bump 清旧页。
    */
-const CACHE = 'why-i-like-korea-v34';
+const CACHE = 'why-i-like-korea-v35';
 const PRECACHE = [
   './', './en/', './ja/', './ko/',
   './assets/styles.css', './assets/app.js', './assets/i18n.js', './assets/pinyin.js',

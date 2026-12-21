@@ -236,6 +236,22 @@
     box.appendChild(mask);
     box.appendChild(panel);
 
+    /* 遮罩与面板都压在 header 之上，首屏弹窗会让顶部导航的第一次点击落空。
+       捕获阶段先判断坐标是否落在 header 区域：是则关闭弹窗并把点击转交给
+       该坐标下的导航项，避免用户白点一次。 */
+    box.addEventListener('click', function (e) {
+      var header = document.querySelector('.site-header');
+      if (!header) return;
+      var r = header.getBoundingClientRect();
+      if (e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) return;
+      var x = e.clientX, y = e.clientY;
+      e.preventDefault();
+      e.stopPropagation();
+      close();
+      var under = document.elementFromPoint(x, y);
+      var hit = under && under.closest ? under.closest('.site-header a, .site-header button') : null;
+      if (hit) hit.click();
+    }, true);
     mask.onclick = close;
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && box && box.classList.contains('is-open')) close();

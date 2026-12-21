@@ -95,6 +95,22 @@ ol, ul { padding: 0; list-style: none; }
 }
 .skip-link:focus { top: 12px; }
 
+/* ---------- 锚点定位补偿 ---------- */
+/* 顶部 sticky header 会盖住跳转目标，统一给锚点目标留出 header 高度；
+   原生 hash 跳转与 JS 接管滚动都依赖这条，避免停在区块标题之上。 */
+[id^="picks-"],
+#friend-links,
+#site-footer {
+  scroll-margin-top: 82px;
+}
+@media (max-width: 640px) {
+  [id^="picks-"],
+  #friend-links,
+  #site-footer {
+    scroll-margin-top: 72px;
+  }
+}
+
 /* ---------- header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
