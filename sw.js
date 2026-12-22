@@ -20,8 +20,9 @@
    2026-12-20: v32 — girlcrush card now links the Bilibili dance MV on the Chinese page;
    new Dr.Hong card added (four languages + cover image).
    2026-12-20: v34 — 文章弹窗全文换成《某些中国女网友的迷惑行为》（内容变更），bump 清旧页。
+   2026-12-22: v36 — 首屏弹窗开启时 header 提到遮罩之上，导航一次点击即可直达目标区块，bump 清旧页。
    */
-const CACHE = 'why-i-like-korea-v35';
+const CACHE = 'why-i-like-korea-v36';
 const PRECACHE = [
   './', './en/', './ja/', './ko/',
   './assets/styles.css', './assets/app.js', './assets/i18n.js', './assets/pinyin.js',

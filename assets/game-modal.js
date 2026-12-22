@@ -109,7 +109,8 @@
     var css =
       '.gm{position:fixed;inset:0;z-index:1300;display:none;align-items:center;' +
       'justify-content:center;font-family:var(--sans);}' +
-      '.gm.is-open{display:flex;}' +
+      '.gm.is-open{display:flex;padding-top:74px;}' +
+      '@media (max-width:640px){.gm.is-open{padding-top:62px;}}' +
       '.gm__mask{position:absolute;inset:0;background:rgba(44,39,34,.60);' +
       'animation:gm-fade .2s ease;}' +
       '@keyframes gm-fade{from{opacity:0}to{opacity:1}}' +
@@ -185,7 +186,7 @@
     x.type = 'button';
     x.setAttribute('aria-label', '关闭文章');
     x.textContent = '\u00d7';
-    x.onclick = close;
+    x.onclick = function () { close(); };
 
     var body = document.createElement('div');
     body.className = 'gm__body';
@@ -227,7 +228,7 @@
     ack.className = 'gm__ack';
     ack.type = 'button';
     ack.textContent = CONFIG.ackLabel;
-    ack.onclick = close;
+    ack.onclick = function () { close(); };
     foot.appendChild(ack);
 
     panel.appendChild(x);
@@ -236,23 +237,17 @@
     box.appendChild(mask);
     box.appendChild(panel);
 
-    /* 遮罩与面板都压在 header 之上，首屏弹窗会让顶部导航的第一次点击落空。
-       捕获阶段先判断坐标是否落在 header 区域：是则关闭弹窗并把点击转交给
-       该坐标下的导航项，避免用户白点一次。 */
-    box.addEventListener('click', function (e) {
+    /* 弹窗打开时 header 被提到遮罩之上（见 open()/close() 的 is-above-modal），
+       导航可正常 hover 展开下拉、点击直接命中真实链接。这里只做一件事：
+       点击落在 header 内时静默关闭弹窗，不拦默认行为、不抢焦点，
+       让原生跳转照常执行，用户一次点击即可直达目标区块。 */
+    document.addEventListener('click', function (e) {
+      if (!box || !box.classList.contains('is-open')) return;
       var header = document.querySelector('.site-header');
-      if (!header) return;
-      var r = header.getBoundingClientRect();
-      if (e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) return;
-      var x = e.clientX, y = e.clientY;
-      e.preventDefault();
-      e.stopPropagation();
-      close();
-      var under = document.elementFromPoint(x, y);
-      var hit = under && under.closest ? under.closest('.site-header a, .site-header button') : null;
-      if (hit) hit.click();
+      if (!header || !header.contains(e.target)) return;
+      close(true);
     }, true);
-    mask.onclick = close;
+    mask.onclick = function () { close(); };
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && box && box.classList.contains('is-open')) close();
     });
@@ -261,11 +256,14 @@
     ack.focus();
   }
 
-  function close() {
+  function close(silent) {
     if (!box) return;
     box.classList.remove('is-open');
     box.setAttribute('aria-hidden', 'true');
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    var header = document.querySelector('.site-header');
+    if (header) header.classList.remove('is-above-modal');
+    // silent：点击 header 关闭时不回焦，避免 focus 把页面拉回顶部、冲掉锚点跳转
+    if (!silent && lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
   function open() {
@@ -273,6 +271,9 @@
     lastFocus = document.activeElement;
     box.removeAttribute('aria-hidden');
     box.classList.add('is-open');
+    // 把 header 提到遮罩之上，弹窗开启时导航即可正常 hover 与点击
+    var header = document.querySelector('.site-header');
+    if (header) header.classList.add('is-above-modal');
   }
 
   function init() {

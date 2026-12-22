@@ -119,6 +119,12 @@ ol, ul { padding: 0; list-style: none; }
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
 }
+/* 首屏游戏弹窗打开时（z-index 1300），把 header 提到遮罩之上：
+   导航在弹窗开启状态下仍可 hover 展开下拉、一次点击直达目标区块，
+   弹窗随后由 game-modal.js 静默关闭。 */
+.site-header.is-above-modal {
+  z-index: 1400;
+}
 .header-inner {
   height: 68px; display: flex; align-items: center; gap: 20px;
 }
