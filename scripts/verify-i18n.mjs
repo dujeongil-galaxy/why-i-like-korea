@@ -4253,8 +4253,8 @@ function verify(state) {
       if (!/15\+/.test(nodes['picks.fiestar.note'] || ''))
         errors.push(lang + ': FIESTAR note 须写明 15+ 自评');
       if (!page.includes('id="fiestar-age-modal"')) errors.push(lang + ': 缺年龄确认弹窗');
-      if ((page.match(/data-age-form/g) || []).length !== 3)
-        errors.push(lang + ': 三个年龄弹窗各须一个表单钩子');
+      if ((page.match(/data-age-form/g) || []).length !== 4)
+        errors.push(lang + ': 四个年龄弹窗各须一个表单钩子');
       for (const h of ['data-age-year','data-age-month','data-age-day'])
         if (!page.includes(h)) errors.push(lang + ': 年龄弹窗缺输入 ' + h);
       if (!page.includes('data-age-error')) errors.push(lang + ': 年龄弹窗缺错误提示位');
@@ -4267,7 +4267,9 @@ function verify(state) {
       for (const k of ['ageDenied','ageInvalid','ageFuture'])
         if (!js['picks.fiestar.' + k]) errors.push(lang + ': 年龄弹窗 js 缺键 ' + k);
     }
-    const ageJs = state.appJs.slice(state.appJs.indexOf('var AGE_MIN ='));
+    /* 2026-12-22 站长：按 IIFE 边界截取 fiestar 门槛，避免新增 drhong 后阈值断言误命中别处。 */
+    const fiesStart = state.appJs.indexOf('var AGE_MIN = 15;');
+    const ageJs = fiesStart < 0 ? '' : state.appJs.slice(fiesStart, state.appJs.indexOf('})();', fiesStart));
     if (!/AGE_MIN\s*=\s*15\b/.test(ageJs)) errors.push('app.js: 年龄门槛阈值须为 15');
     if (!/var gate = el\.closest\('\[data-age-gate="fiestar"\]'\);\s*if \(gate\) \{\s*e\.preventDefault\(\)/.test(ageJs))
       errors.push('app.js: fiestar gate 链接点击须拦截默认跳转');
@@ -4330,8 +4332,8 @@ function verify(state) {
         errors.push(lang + ': girlcrush note 须保留 18+/19+ 年龄标注');
       const months = page.match(/<select name="month" data-age-month required>[\s\S]*?<\/select>/g) || [];
       const days = page.match(/<select name="day" data-age-day required>[\s\S]*?<\/select>/g) || [];
-      if (months.length !== 3) errors.push(lang + ': 月下拉须三个弹窗各一处，实际 ' + months.length);
-      if (days.length !== 3) errors.push(lang + ': 日下拉须三个弹窗各一处，实际 ' + days.length);
+      if (months.length !== 4) errors.push(lang + ': 月下拉须四个弹窗各一处，实际 ' + months.length);
+      if (days.length !== 4) errors.push(lang + ': 日下拉须四个弹窗各一处，实际 ' + days.length);
       /* 2026-12-20 站长：月/日下拉首项多一个「-」占位，选项数各加一。 */
       for (const m of months)
         if ((m.match(/<option /g) || []).length !== 13) errors.push(lang + ': 月下拉须「-」占位 + 12 个选项');
@@ -4425,7 +4427,7 @@ function verify(state) {
       errors.push('app.js: sixbomb 门槛不得联网或存储');
   }
 
-  /* 2026-12-04 站长：三个年龄弹窗的年月日一律下拉；年份从 1971 起，
+  /* 2026-12-22 站长：四个年龄弹窗的年月日一律下拉；年份从 1971 起，
      1970 年及以前并为「1970年之前」；日按月份与闰年收敛，提交时再校验一次。 */
   {
     const pageOf = (lang) => lang === 'zh' ? state.source : (state.pages[lang] || '');
@@ -4433,10 +4435,10 @@ function verify(state) {
     for (const lang of ['zh', ...LANGS]) {
       const page = pageOf(lang);
       const years = page.match(/<select name="year" data-age-year required>[\s\S]*?<\/select>/g) || [];
-      if (years.length !== 3)
-        errors.push(lang + ': 年份下拉须三个弹窗各一处，实际 ' + years.length);
+      if (years.length !== 4)
+        errors.push(lang + ': 年份下拉须四个弹窗各一处，实际 ' + years.length);
       for (const sel of years) {
-        if (!/<option value="before1970" data-i18n="picks\.(fiestar|girlcrush|sixbomb)\.ageYearBefore">/.test(sel))
+        if (!/<option value="before1970" data-i18n="picks\.(fiestar|girlcrush|sixbomb|drhong)\.ageYearBefore">/.test(sel))
           errors.push(lang + ': 年份下拉缺「1970年之前」选项');
         if (/(value="19\d{2}"|value="20\d{2}")/.test(sel) && /value="1900"/.test(sel))
           errors.push(lang + ': 年份下拉不得从 1900 起');
@@ -4450,13 +4452,13 @@ function verify(state) {
       /* 2026-12-20 站长：年月日三个下拉首项统一为「-」占位并默认选中，
          不再一打开就勾着「1970年之前」或 1 月 1 日。 */
       const allAgeSelects = page.match(/<select name="(?:year|month|day)" data-age-(?:year|month|day) required>[\s\S]*?<\/select>/g) || [];
-      if (allAgeSelects.length !== 9)
-        errors.push(lang + ': 出生日期下拉须三个弹窗各三处，实际 ' + allAgeSelects.length);
+      if (allAgeSelects.length !== 12)
+        errors.push(lang + ': 出生日期下拉须四个弹窗各三处，实际 ' + allAgeSelects.length);
       for (const sel of allAgeSelects) {
         if (!/^<select name="(?:year|month|day)" data-age-(?:year|month|day) required><option value="" selected>-<\/option>/.test(sel))
           errors.push(lang + ': 出生日期下拉首项须为默认选中的「-」占位');
       }
-      for (const slug of ['fiestar', 'girlcrush']) {
+      for (const slug of ['fiestar', 'girlcrush', 'drhong']) {
         const nodes = extractNodes(page);
         if (!nodes['picks.' + slug + '.ageYearBefore'])
           errors.push(lang + ': 缺 ' + slug + ' ageYearBefore 文案');
@@ -4582,7 +4584,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v37'",
+      "const CACHE = 'why-i-like-korea-v38'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -6956,7 +6958,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v37', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v38', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
