@@ -1,3 +1,14 @@
+## 2026-12-24 · 56f766e · 《采访》按 README 细则逐区重做：四页禁 netflix.com，按区挂当地官方渠道
+
+- 站长否决上一版「只查了 Netflix，违反 README 细则」，要求按中文（港区）/ 英文（美区）/ 日文（日区）/ 韩文（韩区）逐区实查租买与订阅，订阅按钮只挂非 Netflix 平台，Netflix 只留红字 AFF，四页禁 `netflix.com` 直链；查不到必须写明查过哪些渠道。
+- 实查（JustWatch `tm157121` 四区 offers + 各区官方商店页逐条复核）：
+  - **zh 港区**：aff `https://nfshare.cn/?sid=5rfpUarUEd` 保留；JustWatch HK 0 offers、Google Play / YouTube 电影 `gl=HK` 返回 `Unavailable in your country`（`491E9B5930B61EBDMV` 与 `Ed2kSuKqfz0` 两 ID 均查）、iTunes `lookup?id=948499637&country=HK` 0 条、港区 Apple TV 无上架 → 查无本地租买，不挂按钮，红字写明查过渠道。
+  - **en 美区**：Prime Video / Amazon Video `watch.amazon.com/detail?gti=amzn1.dv.gti.cea9f719-5eba-3694-c157-7bccd0da889b`（200，`Watch The Interview | Prime Video`）、Apple TV `tv.apple.com/us/movie/the-interview/umc.cmc.561gu6gxlmje4kdr4me4weu1b`（iTunes lookup US = 948499637，Moviefone HD $3.99 / $12.99）、YouTube Movies `youtube.com/watch?v=Ed2kSuKqfz0`（oEmbed 作者 `YouTube Movies`，与 Google Play 同 ID）、Google Play `The_Interview?id=491E9B5930B61EBDMV&hl=en&gl=US`（200，Rent HD / Buy HD）；非 Netflix 订阅 Sony Pictures Core Amazon Channel 挂 `.pick-link-sub` 并标 `subscription`。
+  - **ja 日区**：JustWatch JP 仅 Sony Pictures Core Amazon Channel（FLATRATE）`watch.amazon.co.jp/detail?gti=amzn1.dv.gti.cea9f719-5eba-3694-c157-7bccd0da889b`（200）→ 挂 `.pick-link-sub` 定額制；Amazon レンタル・購入 / YouTube Movies / Apple TV 日区（`lookup&country=JP` = 0、`gl=JP` Unavailable）均无，不挂租买按钮。
+  - **ko 韩区**：JustWatch KR 0 offers；YouTube 搜索、Google Play `gl=KR`、wavve / TVING / Watcha / Coupang Play 站内搜索、Apple TV `lookup&country=KR` = 0 均查无 → 不挂任何按钮，红字逐条写清查过渠道。
+- 落地：四语 `picks.theinterview.actions` 全部去掉 `netflix.com` 直链、统一保留 `DRAMA_NOTE[lang]` 红字 AFF 并追加本区实查说明；`verify-i18n.mjs` 改为按区链接锁 + 订阅按钮位置/非 Netflix 断言 + 4 条新故障注入（删红字 AFF、重挂 Netflix 深链、美/日订阅漂移）；`SUB_DOMAINS` 补 Apple TV / Google Play 商品页前缀；`sw.js` CACHE v44→v45。README-细则新增「四语言按区查询流程」，四语 README 同步摘要。
+- 校验：`VERIFY OK · 1164 nodes / 152 attrs`、`SELF-TEST 661/661`、`FRIENDLINKS OK`、`FRIEND-CARDS OK · 8 pages`、`verify-readme-i18n 5/5`、CI 25/25 SUCCESS。踩坑见 [PITFALLS.md](PITFALLS.md) 第 173 条。
+
 ## 2026-12-24 · b38bb75 · 《采访》Netflix 按区实查：仅港区中文页保留，美 / 日 / 韩三语撤深链与合租入口
 
 - 站长指出「难道每个语言，奈飞都能搜得到？……其他语言片名都不一样，你肯定搜不到咯」，要求按 README 规矩办。重读 [README.md](./README.md) 第 58 行与 [README-细则.md](./README-细则.md)「购买引导以后都要按区实查一次」「不给所有语言套同一口径」「查不到就不挂」，以及 PITFALLS §68 / §77 / §80：Netflix 深链按语区判定，不挂搜不到的大陆/外区入口。

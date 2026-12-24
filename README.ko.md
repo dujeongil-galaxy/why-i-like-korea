@@ -136,4 +136,4 @@ python -m http.server 8000
 
 변경 사항과 실제 커밋 번호는 [CHANGELOG.md](CHANGELOG.md)를, 겪은 문제는 [PITFALLS.md](PITFALLS.md)를 참조하세요.
 
-가장 최근 항목(`b38bb75`): README의 지역별 실사에 따라 《인터뷰》 Netflix 게재 여부를 지역별로 판정했습니다. 홍콩 지역 중국어 페이지만 딥링크와 계정 공유入口를 유지하고, 영·일·한 3개 언어는 둘 다 제거한 뒤 해당 작품 전용 미게재 안내로 바꿨습니다. 캐시 v44, 전체 검증 통과. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.
+가장 최근 항목(`56f766e`): README 세부 규칙에 따라 《인터뷰》를 지역별로 실사해 다시 만들었습니다. 4개 언어 모두 netflix.com 직링크를 금지하고 Netflix는 붉은색 AFF 안내로만 남겼습니다. 미국은 Prime / Apple TV / YouTube / Google Play와 비-Netflix 정액제, 일본은 Amazon 정액제, 홍콩·한국은 확인한 채널을 적고 구매 버튼은 걸지 않았습니다. 캐시 v45, 전체 검증 통과. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.

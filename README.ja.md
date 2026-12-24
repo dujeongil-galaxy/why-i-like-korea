@@ -136,4 +136,4 @@ python -m http.server 8000
 
 変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。
 
-直近の1件（`b38bb75`）：README の地域別実査に従い『ザ・インタビュー』の Netflix 掲載を地域ごとに判定。香港地域の中国語ページのみ深リンクとアカウント共有入口を残し、英・日・韓の 3 言語は両方を外して本作専用の非掲載注記に変更。キャッシュ v44、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。
+直近の1件（`56f766e`）：README 細則に従い『ザ・インタビュー』を地域別に実査して作り直し。4 言語すべてで netflix.com 直リンクを禁じ、Netflix は赤字の AFF 注記のみに限定。米国は Prime / Apple TV / YouTube / Google Play と非 Netflix 定額制、日本は Amazon 定額制、香港・韓国は実査済みチャンネルを明記して購入ボタンなし。キャッシュ v45、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。

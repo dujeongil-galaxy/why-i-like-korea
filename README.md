@@ -135,5 +135,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔（`b38bb75`）：《采访》Netflix 按 README 按区实查——仅港区中文页保留深链与合租入口，美 / 日 / 韩三语撤掉并改本片专属红字；缓存 v44、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔（`56f766e`）：《采访》按 README 细则逐区重做——四页禁 netflix.com 直链、Netflix 只留红字 AFF；美区挂 Prime / Apple TV / YouTube / Google Play 与非 Netflix 订阅、日区挂 Amazon 定額制、港韩查无租买写明渠道；缓存 v45、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
 

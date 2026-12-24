@@ -1331,3 +1331,16 @@
 - **现象**：`6478f86` / `8e56c7c` 把 `https://www.netflix.com/title/70305895` 和港区合租按钮挂到《采访》四语页，站长连续质问「难道每个语言，奈飞都能搜得到？」「其他语言片名都不一样，你肯定搜不到咯」。README 第 58 行与细则「购买引导按区实查一次，不给所有语言套同一口径；查不到就不挂」早已写死，§171 的「统一模板」只适用于**该区确有 Netflix** 的卡，不能覆盖按区实查。
 - **规则**：判定 Netflix 是否上架按 **title ID 直查各区条目页** + 站内已知在架/下架条目双向校准（PITFALLS §77 / §80），不是拿英文片名去搜；同时注意各区片名不同（港区《刺殺金正恩》、台区《名嘴出任務》、韩区《인터뷰》、英文 The Interview），「搜不到」和「按 ID 无条目」是两回事，两条都要查清再写文案。本轮实测 `/jp/title/81682438`、`/jp/title/82024852` 均 200 而 `/jp/title/70305895` 404（校准通过），第三方地区目录显示 `70305895` 仅中国香港等 6 区上架，美 / 日 / 韩区无本片 → 只有中文页（港区口径）保留 Netflix + 合租入口 + `DRAMA_NOTE.zh`，其余三语按 `NO_NF_NOTE_TPL` 改本片专属红字，禁挂 Netflix 深链与 `AFF_LINK`。
 - **机器闸门**：`verify-i18n.mjs` 的 `THE_INTERVIEW_NO_NF` 逐语锁 + 按区分支断言 + 故障注入「The Interview Netflix link leaked into non-HK language pages」，防止外三语再次把港区入口套回去。
+
+## 173. 「按区实查」不能只查 Netflix；四语要按各自地区逐家商店核，且各平台查询接口有坑
+
+- **现象**：`b38bb75` 仅按 Netflix title ID 判定四区，站长指出「你只查了 Netflix，违反 README 细则」，要求港 / 美 / 日 / 韩逐区查租买与订阅；上一版把「Netflix 哪区有」当成「哪区能看正版」，完全漏掉 Prime Video / Apple TV / YouTube Movies / Google Play / wavve / TVING 等当地渠道。
+- **规则**：按 README-细则「四语言按区查询流程」走：① 原名 + 导演 + 主演 + 年份 + 本地化片名确认同一部片，JustWatch GraphQL 用 `popularTitles` 拿全局 `tmNNNNN` 后逐区拉 `offers(country: HK/US/JP/KR, platform: WEB)` 的 `FLATRATE / RENT / BUY / FREE`；② 每区再逐个查该区主流商店（HK：Google Play/YouTube `gl=HK`、Apple TV `lookup&country=HK`；US：Prime Video GTI 页、Apple TV、YouTube Movies、Google Play `gl=US`；JP：Amazon Japan、YouTube、Apple TV、非 Netflix 订阅；KR：YouTube、Google Play `gl=KR`、wavve、TVING、Watcha、Coupang Play、Apple TV）；③ 每条链接 curl / oEmbed / lookup 复核落地页与商品属性。订阅按钮只挂非 Netflix 平台并标订阅属性，位置在租买与红字 AFF 之上；Netflix 只留红字 AFF，四页禁 `netflix.com` 直链；查不到写明查过哪些渠道。
+- **本轮踩到的接口坑（下次直接绕开）**：
+  - `itunes.apple.com/search?term=...` 在本机代理下对**所有关键词**都返回 `resultCount: 0`（不是无上架）；必须改用 `itunes.apple.com/lookup?id=<已知 ID>&country=<区>` 逐区判定，并从 JustWatch / 网页索引取 ID（如美区 948499637）。
+  - `tv.apple.com/<country>/movie/...` 从本机代理请求一律 404（含已确认上架的美区页），不能用 curl 状态码判死链；以 iTunes lookup + JustWatch + 索引页为准。
+  - Google Play 商品页必须带 `gl=<区>` 才反映该区可用性：同一 `id=491E9B5930B61EBDMV` 在 `gl=US` 显示 Rent/Buy，在 `gl=HK/JP/KR` 显示 `Unavailable in your country`；不带 `gl` 会按出口 IP 误判。
+  - YouTube 付费电影（如 `watch?v=Ed2kSuKqfz0`）不会出现在普通 YouTube 搜索结果里；用 `youtube.com/oembed` 看 `author_name = YouTube Movies` 并与 Google Play 同 ID 交叉核对。
+  - `amazon.co.jp/s?k=...&i=instant-video` 被机器人校验拦成错误页；改以 JustWatch JP offers + `watch.amazon.co.jp/detail?gti=...` 商品页为准，并在报告里写明。
+  - 红字追加本区说明时，必须**完整保留** `DRAMA_NOTE[lang]` 原文再接新句；把原文的 `）` 改成 `；` 会让 `act.includes(DRAMA_NOTE.zh)` 判红。
+- **机器闸门**：`verify-i18n.mjs` 已按四语逐区锁死链接与按钮数量，断言 `theinterview` 的 `actions` 不含 `netflix.com`、订阅按钮在租买与红字之上；故障注入验证「重挂 Netflix 深链 / 删红字 AFF / 美日订阅漂移」全部判红。

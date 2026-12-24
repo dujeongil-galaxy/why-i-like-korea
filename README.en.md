@@ -136,4 +136,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent (`b38bb75`): checked "The Interview" Netflix availability by region per README — only the Hong Kong-region Chinese page keeps the Netflix link and account-sharing entry; English, Japanese and Korean pages drop both and use their own no-Netflix notes; cache v44, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).
+Most recent (`56f766e`): rebuilt "The Interview" per region per README rules — no netflix.com direct links on any of the four pages, Netflix only as the red AFF note; US lists Prime Video / Apple TV / YouTube / Google Play plus a non-Netflix subscription, JP lists the Amazon subscription channel, HK and KR list the checked channels with no rent/buy buttons; cache v45, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).
