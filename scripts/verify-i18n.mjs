@@ -570,6 +570,19 @@ const THE_INTERVIEW_NOTE_EXTRA = {
   ja: '日本の Amazon レンタル・購入 / YouTube Movies / Apple TV には本片が見つからず、上記の定額制チャンネルのみ掲載しています。',
   ko: '한국 지역 YouTube·Google Play·wavve·TVING·왓챠·쿠팡플레이·Apple TV에서 대여·구매 또는 정액제 상품을 확인하지 못해 구매 버튼을 걸지 않습니다.'
 };
+/* 2026-12-25 站长定：韩文备注保留 Sony Pictures Korea 未正式上映与韩国观众合法选择权说明；
+   全四语《采访》卡一律不挂盗版资源/磁力/种子，防 DMCA 投诉——用「链接白名单 + 盗版 token」双闸门。 */
+const THE_INTERVIEW_KR_NOTE = '소니픽처스코리아는 ‘남북 관계를 고려했다’는 이유로 이 영화를 한국에서 정식 개봉하지 않았다. 남북 관계는 그렇게 배려하면서, 정작 한국 관객이 합법적으로 볼 선택권은 배려하지 않은 것이다. 부끄러운 줄 알아야 한다. JustWatch, Google Play, YouTube, wavve, TVING, Watcha, Coupang Play, iTunes(KR)를 확인했으나, 한국에서 이용할 수 있는 정식 시청 경로는 확인되지 않았다.';
+const THE_INTERVIEW_ALLOWED_LINKS = {
+  zh: [AFF_LINK],
+  en: [AFF_LINK, THE_INTERVIEW_PRIME_US, THE_INTERVIEW_APPLE_US, THE_INTERVIEW_YOUTUBE_US, THE_INTERVIEW_GPLAY_US],
+  ja: [AFF_LINK, THE_INTERVIEW_SONY_JP],
+  ko: [AFF_LINK]
+};
+const THE_INTERVIEW_PIRACY_TOKENS = [
+  'magnet:', 'torrent:', 'thepiratebay', '1337x', 'rarbg', 'yts.ag',
+  '토렌트', '무료 다운로드', '자막 다운로드', '磁力', '种子下载', '盗版下载', '网盘分享'
+];
 
 /* 2026-11-27 站长新规：查不到 Netflix 的卡，一律按《医生》卡那条规矩办——
    不挂 Netflix 入口，也不挂第三方合租平台（AFF）入口，红字换成本片专属说明，
@@ -3312,6 +3325,17 @@ function verify(state) {
           errors.push('ko: theinterview 韩区查无当地渠道，禁挂按钮');
       }
       if (!note.includes(NO_SOLO[lang])) errors.push(lang + ': theinterview note 须写明美国电影、不是南韩');
+      /* 防 DMCA：只允许逐区实查核实过的官方/合法链接，禁盗版资源与未审核链接。 */
+      for (const m of (act + note).matchAll(/href="([^"]+)"/g)) {
+        if (!THE_INTERVIEW_ALLOWED_LINKS[lang].includes(m[1]))
+          errors.push(lang + ': theinterview 出现白名单外链接（禁盗版/未审核链接）-> ' + m[1]);
+      }
+      const cardText = (act + note).toLowerCase();
+      for (const token of THE_INTERVIEW_PIRACY_TOKENS) {
+        if (cardText.includes(token)) errors.push(lang + ': theinterview 禁盗版资源 token -> ' + token);
+      }
+      if (lang === 'ko' && !note.includes(THE_INTERVIEW_KR_NOTE))
+        errors.push('ko: theinterview 备注须保留 Sony Pictures Korea 未正式上映与合法选择权说明');
       if (!/assets\/theinterview-poster\.(jpg|webp)/.test(page))
         errors.push(lang + ': theinterview 海报引用缺失');
     }
@@ -4673,7 +4697,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v45'",
+      "const CACHE = 'why-i-like-korea-v46'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -7110,7 +7134,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v45', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v46', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
@@ -7511,6 +7535,17 @@ const faults = [
     s.dict.ja.html['picks.theinterview.actions'] = s.dict.ja.html['picks.theinterview.actions']
       .replace(THE_INTERVIEW_SONY_JP, 'https://www.netflix.com/title/70305895');
     s.pages.ja = s.pages.ja.replace(THE_INTERVIEW_SONY_JP, 'https://www.netflix.com/title/70305895');
+  } },
+  { name: 'The Interview KR note lost Sony Pictures Korea statement', mutate: s => {
+    s.dict.ko.html['picks.theinterview.note'] = s.dict.ko.html['picks.theinterview.note']
+      .replace(THE_INTERVIEW_KR_NOTE, '');
+    s.pages.ko = s.pages.ko.replace(THE_INTERVIEW_KR_NOTE, '');
+  } },
+  { name: 'The Interview pirate download link injected into KO card', mutate: s => {
+    const pirate = '<a class="pick-link" href="https://thepiratebay.org/search/The%20Interview">무료 다운로드</a>';
+    s.dict.ko.html['picks.theinterview.actions'] = s.dict.ko.html['picks.theinterview.actions'] + pirate;
+    s.pages.ko = s.pages.ko.replace('data-i18n="picks.theinterview.actions">',
+      'data-i18n="picks.theinterview.actions">' + pirate);
   } },
   { name: 'picks-exception solo block reintroduced', mutate: s => {
     s.source = s.source.replace('      <p class="archive-teaser picks-film-teaser reveal">',

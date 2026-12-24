@@ -3456,7 +3456,7 @@ window.SITE_I18N = {
       'picks.theinterview.title': '인터뷰 (2014)',
       'picks.theinterview.desc': '세스 로건과 제임스 프랭코 주연의 미국 블랙 코미디. 에반 골드버그와 세스 로건이 공동 연출하고 소니 픽처스가 배급해 2014년 12월 25일 미국에서 개봉했습니다. 연예 프로그램 진행자와 프로듀서가 평양 취재를 허가받지만, CIA의 설득으로 방문을 암살 임무로 바꾸게 됩니다. 영어 작품이며 연출·각본·출연진 모두 미국인입니다.',
       'picks.theinterview.actions': '<p class="pick-netflix-note">중국 본토 시청자는 <a href="https://nfshare.cn/?sid=5rfpUarUEd" target="_blank" rel="noopener noreferrer">여기</a>(제3자 계정 공유 서비스, Netflix 공식 채널 아님)를 눌러 Netflix에 접속하세요. 한국 지역 YouTube·Google Play·wavve·TVING·왓챠·쿠팡플레이·Apple TV에서 대여·구매 또는 정액제 상품을 확인하지 못해 구매 버튼을 걸지 않습니다.</p>',
-      'picks.theinterview.note': '비고: 이것은 미국 영화이며 한국 영화가 아닙니다. 본작은 픽션이며 극중 줄거리는 이 사이트가 어느 나라에 대해 내리는 평가가 아닙니다. 이 사이트는 불법 복제본을 제공하거나 연결하지 않습니다.',
+      'picks.theinterview.note': '비고: 이것은 미국 영화이며 한국 영화가 아닙니다. 본작은 픽션이며 극중 줄거리는 이 사이트가 어느 나라에 대해 내리는 평가가 아닙니다. 이 사이트는 불법 복제본을 제공하거나 연결하지 않습니다.<br>소니픽처스코리아는 ‘남북 관계를 고려했다’는 이유로 이 영화를 한국에서 정식 개봉하지 않았다. 남북 관계는 그렇게 배려하면서, 정작 한국 관객이 합법적으로 볼 선택권은 배려하지 않은 것이다. 부끄러운 줄 알아야 한다. JustWatch, Google Play, YouTube, wavve, TVING, Watcha, Coupang Play, iTunes(KR)를 확인했으나, 한국에서 이용할 수 있는 정식 시청 경로는 확인되지 않았다.',
       'picks.drama13.label': '드라마 · 2016',
       'picks.drama13.imageCredit': '포스터: tvN 『디어 마이 프렌즈』 공식 자료 (TMDB 수록)',
       'picks.drama13.title': '디어 마이 프렌즈 (2016)',

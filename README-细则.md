@@ -32,13 +32,13 @@
 
 ## 四语言按区查询流程（2026-12-24 站长定，长期有效）
 
-> 核心红线：**禁止只查 Netflix 就交差**，禁止四语套同一口径；订阅按钮只挂非 Netflix 平台，Netflix 只留红字 AFF，四页禁 `netflix.com` 直链；查不到必须写明查过哪些渠道再说查不到。
+> 核心红线：**禁止只查 Netflix 就交差**，禁止四语套同一口径；订阅按钮只挂非 Netflix 平台，Netflix 只留红字 AFF，四页禁 `netflix.com` 直链；查不到必须写明查过哪些渠道再说查不到。**只挂逐区实查核实的官方/合法渠道，绝不提供或链接盗版资源、磁力/种子/网盘分享，防止 DMCA 投诉**（`verify-i18n.mjs` 以链接白名单 + 盗版 token 双闸门锁死）。
 
 1. **先确认同一部片**：用原名 + 导演 + 主演 + 年份 + 各区本地化片名核对（避免同名撞片，如 1998《The Interview》）。JustWatch GraphQL `popularTitles(country, filter:{searchQuery})` 拿全局 node ID（`tmNNNNN` / `tsNNNNN`），再用 `node(id:) { content(country, language) { title originalReleaseYear } offers(country, platform: WEB) { monetizationType package { clearName } standardWebURL } }` 对 **HK / US / JP / KR 四区逐区**拉 `FLATRATE / RENT / BUY / FREE`。
 2. **中文（港区）**：保留 `https://nfshare.cn/?sid=5rfpUarUEd` AFF 入口；另查港区 Google Play / YouTube Movies（`gl=HK` 商品页）、Apple TV / iTunes（`lookup?id=&country=HK`）、JustWatch `HK` 与港区本地 OTT。有租买渠道才挂当地官方商品页；查无则不挂按钮，红字注明查过哪些渠道。
 3. **英文（美区）**：逐个查 Prime Video / Amazon（`watch.amazon.com/detail?gti=`）、Apple TV（`itunes.apple.com/lookup` + `tv.apple.com/us/movie/...`）、YouTube Movies（oEmbed 作者须为 `YouTube Movies`，并与 Google Play 同 ID 交叉核对）、Google Play（`gl=US` 商品页须出现 Rent / Buy）；非 Netflix 订阅（如 Sony Pictures Core Amazon Channel）挂 `.pick-link-sub` 并标 `subscription`、位置在租买按钮与红字 AFF 之上。
 4. **日文（日区）**：逐个查 Amazon Japan（`watch.amazon.co.jp` + JustWatch `JP`）、YouTube Movies、Apple TV 日区（`lookup&country=JP`），并单列非 Netflix 订阅（如 Sony Pictures Core Amazon チャンネル）。Amazon 站内搜索若被机器人校验拦截，以 JustWatch + 官方 GTI 商品页为准并在报告里写明。
-5. **韩文（韩区）**：逐个查 YouTube、Google Play（`gl=KR`）、wavve、TVING、Watcha、Coupang Play、Apple TV 韩区与 JustWatch `KR`；无当地渠道就不挂按钮，逐条列明查过的渠道。
+5. **韩文（韩区）**：逐个查 YouTube、Google Play（`gl=KR`）、wavve、TVING、Watcha、Coupang Play、Apple TV 韩区与 JustWatch `KR`；无当地渠道就不挂按钮，逐条列明查过的渠道。若发行方明确放弃韩国正式上映（如《采访》Sony Pictures Korea 以「남북 관계를 고려했다」为由未在韩国开映），在韩文备注保留该事实与「韩国观众合法选择权」的说明，仍**不挂任何非官方渠道**。
 6. **落地与校验**：每条链接 curl / oEmbed / lookup 复核落地页与商品属性；四语更新 `index.html` + `assets/i18n.js` 后跑 `node scripts/build-i18n.mjs`、`node scripts/verify-i18n.mjs`（含按区断言与故障注入）与 `verify-readme-i18n.mjs` 全绿，同步 bump `sw.js` CACHE 版本与校验脚本 token，README 四语同步后再推。实查样例见《采访》卡（`b38bb75` 之后的按区重做）。
 
 ## 校验脚本完整说明
