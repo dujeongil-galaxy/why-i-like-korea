@@ -573,6 +573,13 @@ const THE_INTERVIEW_NOTE_EXTRA = {
 /* 2026-12-25 站长定：韩文备注保留 Sony Pictures Korea 未正式上映与韩国观众合法选择权说明；
    全四语《采访》卡一律不挂盗版资源/磁力/种子，防 DMCA 投诉——用「链接白名单 + 盗版 token」双闸门。 */
 const THE_INTERVIEW_KR_NOTE = '소니픽처스코리아는 ‘남북 관계를 고려했다’는 이유로 이 영화를 한국에서 정식 개봉하지 않았다. 남북 관계는 그렇게 배려하면서, 정작 한국 관객이 합법적으로 볼 선택권은 배려하지 않은 것이다. 부끄러운 줄 알아야 한다. JustWatch, Google Play, YouTube, wavve, TVING, Watcha, Coupang Play, iTunes(KR)를 확인했으나, 한국에서 이용할 수 있는 정식 시청 경로는 확인되지 않았다.';
+/* 2026-12-25 站长追加的韩文评论：仅在以下精确文本内豁免 FORBIDDEN_DPRK 词（其余页面仍禁）。 */
+const THE_INTERVIEW_KR_NOTE_2 = [
+  '- 한국 관객이 돈 내고 정식으로 사서 보려고 해도: 살 곳이 없다.',
+  '- 북한 주민이 보려고 하면: 풍선이 집 앞까지 배달해 준다. 전단은 덤이다.',
+  '- 소니픽처스코리아는 이를 두고 ‘남북 관계를 고려한 결정’이라고 했다.',
+  '그 ‘고려’는 개뿔이었다. 영화는 어차피 풍선을 타고 북으로 날아갔고, 한국 관객은 어차피 불법 복제본밖에 볼 수 없게 됐다. 소니픽처스코리아가 유일하게 막아낸 것은 한국 관객이 돈 내고 정식으로 사서 볼 길뿐이었다.'
+].join('<br>');
 const THE_INTERVIEW_ALLOWED_LINKS = {
   zh: [AFF_LINK],
   en: [AFF_LINK, THE_INTERVIEW_PRIME_US, THE_INTERVIEW_APPLE_US, THE_INTERVIEW_YOUTUBE_US, THE_INTERVIEW_GPLAY_US],
@@ -3259,8 +3266,10 @@ function verify(state) {
     }
     for (const lang of ['zh', ...LANGS]) {
       const page = lang === 'zh' ? state.source : (state.pages[lang] || '');
+      /* 仅豁免站长逐字指定的《采访》韩文备注第二段，其它位置仍禁 DPRK 资源词。 */
+      const checked = lang === 'ko' ? page.split(THE_INTERVIEW_KR_NOTE_2).join('') : page;
       for (const token of FORBIDDEN_DPRK) {
-        if (page.includes(token)) errors.push(lang + ': forbidden DPRK resource token -> ' + token);
+        if (checked.includes(token)) errors.push(lang + ': forbidden DPRK resource token -> ' + token);
       }
     }
   }
@@ -3336,6 +3345,8 @@ function verify(state) {
       }
       if (lang === 'ko' && !note.includes(THE_INTERVIEW_KR_NOTE))
         errors.push('ko: theinterview 备注须保留 Sony Pictures Korea 未正式上映与合法选择权说明');
+      if (lang === 'ko' && !note.includes(THE_INTERVIEW_KR_NOTE_2))
+        errors.push('ko: theinterview 备注须保留「合法无处可买 / 气球送片 / 只挡住正版」评论原文');
       if (!/assets\/theinterview-poster\.(jpg|webp)/.test(page))
         errors.push(lang + ': theinterview 海报引用缺失');
     }
@@ -4697,7 +4708,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v46'",
+      "const CACHE = 'why-i-like-korea-v47'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -7134,7 +7145,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v46', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v47', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
@@ -7540,6 +7551,11 @@ const faults = [
     s.dict.ko.html['picks.theinterview.note'] = s.dict.ko.html['picks.theinterview.note']
       .replace(THE_INTERVIEW_KR_NOTE, '');
     s.pages.ko = s.pages.ko.replace(THE_INTERVIEW_KR_NOTE, '');
+  } },
+  { name: 'The Interview KR note lost balloon / legal-option commentary', mutate: s => {
+    s.dict.ko.html['picks.theinterview.note'] = s.dict.ko.html['picks.theinterview.note']
+      .replace(THE_INTERVIEW_KR_NOTE_2, '');
+    s.pages.ko = s.pages.ko.replace(THE_INTERVIEW_KR_NOTE_2, '');
   } },
   { name: 'The Interview pirate download link injected into KO card', mutate: s => {
     const pirate = '<a class="pick-link" href="https://thepiratebay.org/search/The%20Interview">무료 다운로드</a>';
