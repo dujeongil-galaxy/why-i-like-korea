@@ -135,5 +135,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔（`3735223`）：《采访》韩版补记 Sony Pictures Korea 以南北关系为由未在韩国正式上映、却未照顾韩国观众合法选择权；四语加「官方链接白名单 + 盗版 token」双闸门防 DMCA 投诉，不挂盗版；缓存 v46、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔（`65a919f`）：《采访》韩版备注续加「有钱无处买 / 气球送片 / 只挡住正版」评论，仅对该段精确豁免 DPRK 禁词；仍不挂盗版，缓存 v47、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
 

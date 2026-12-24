@@ -136,4 +136,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent (`3735223`): the Korean note on "The Interview" now states that Sony Pictures Korea skipped a local release citing inter-Korean relations without giving Korean viewers a legal option; all four pages add an official-link whitelist plus piracy-token gate against DMCA claims, no pirated links; cache v46, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).
+Most recent (`65a919f`): the Korean note on "The Interview" adds commentary on Korean viewers having no legal place to buy, balloons delivering the film north, and only the legal purchase route being blocked; the DPRK-token ban is exempted only for that exact passage; no pirated links; cache v47, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).

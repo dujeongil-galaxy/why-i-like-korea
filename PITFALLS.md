@@ -1350,3 +1350,9 @@
 - **现象**：`56f766e` 只锁了《采访》按钮链接与 `netflix.com` 直链，未对卡片内所有 `<a href>` 做白名单；站长明确「不挂盗版，防止 DCMA 投诉」，并要求韩版备注写入 Sony Pictures Korea 以南北关系为由未正式上映、却未给韩国观众合法选择权的事实。
 - **规则**：按区实查的官方/合法渠道才允许出现在卡片里；`verify-i18n.mjs` 对 `theinterview` 的 `actions + note` 全文抽 `href`，逐条比对 `THE_INTERVIEW_ALLOWED_LINKS`（zh=AFF；en=AFF+Prime/Apple/YouTube/Google Play；ja=AFF+Sony JP；ko=AFF），再叠加 `THE_INTERVIEW_PIRACY_TOKENS`（`magnet:` / `torrent:` / `thepiratebay` / `토렌트` / `磁力` / `무료 다운로드` 等）禁词；`THE_INTERVIEW_KR_NOTE` 逐字锁死韩文备注原文。故障注入新增「删韩文备注」「注入盗版下载链接」两条，均须判红。
 - **本轮踩到的坑**：`DRAMA_NOTE[lang]` 三语红字 AFF 说明内部本身就有 `<a href="https://nfshare.cn/?sid=5rfpUarUEd">여기</a>`，白名单初版只给 zh 放了 `AFF_LINK`，导致 en/ja/ko 误报 3 条「白名单外链接」。白名单须覆盖 `act + note` 全文，因此四语都要含 `AFF_LINK`。另外该 AFF 链接属于「Netflix 只留红字 AFF」口径的合租说明，不是 Netflix 直链，与 `netflix.com` 禁令不冲突。
+
+## 175. 逐字写入的备注若撞上站内全局禁词，用「精确文本豁免」而不是放宽全局禁令
+
+- **现象**：`65a919f` 按站长要求在《采访》韩文备注下方追加「북한 주민이 보려고 하면: 풍선이 집 앞까지 배달해 준다…」一段，直接触发 `verify-i18n.mjs` 原有的 `FORBIDDEN_DPRK = ['북한','北韓','北朝鲜','DPRK','North Korea','조선민주주의인민공화국']` 全局断言（该断言本意是禁止把 DPRK 资源线索写进页面）。
+- **规则**：不能把 `북한` 从 `FORBIDDEN_DPRK` 里删掉，也不能放宽整页检测。做法是：把站长逐字指定的段落定义为常量 `THE_INTERVIEW_KR_NOTE_2`（数组 `.join('<br>')`，与字典 HTML 完全一致），在 `FORBIDDEN_DPRK` 断言里仅对 `ko` 页执行 `page.split(THE_INTERVIEW_KR_NOTE_2).join('')` 后再查禁词；同时新增 `note.includes(THE_INTERVIEW_KR_NOTE_2)` 断言与「删该段须判红」故障注入。这样该段以外任何位置塞入 `북한` 仍判红（自检 `DPRK resource clue injected into Chinese study card` 继续通过）。
+- **防 DMCA 复核**：新增段落含「불법 복제본밖에 볼 수 없게 됐다」是对发行政策的批评，不是盗版引导；`THE_INTERVIEW_PIRACY_TOKENS` 不含该词，链接白名单仍只允许红字 AFF，卡内无新增 `<a href>`。
