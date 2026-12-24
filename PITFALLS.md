@@ -1318,3 +1318,10 @@
 - **现象**：站长看到 `#picks-exception` 独立「不是韩国的 · 一个例外」区块后强烈反对，原话「正常写进视频区行不行，非要单独？……写长期记忆，没有命令不准单独」，并指出「看韩剧」区的片源应去 Netflix 找。
 - **规则**：写入用户长期记忆（硬性）：**没有站长明确命令，不准单独开小标题/独立区块/单独栏**；电影、剧集一律按标准 `pick-card` 写进「看韩剧」视频区，四语字典同步，并挂 Netflix 正规深链（本轮 `https://www.netflix.com/title/70305895`）。校验已改为「禁止 `#picks-exception` 回潮 + 标准卡四语锁」，4 条故障注入覆盖删卡、Netflix ID 漂移、国别备注抹除、独立区块复活。
 - **另一个坑**：新增一对海报（jpg+webp 约 66KB）会把 `assets` 图片总量顶到 9.06MB，超过 `verify-i18n.mjs` 的 9MB 硬闸门（大陆直连加载预算）。按既往做法用 `ffmpeg -c:v libwebp -quality 55..60 -compression_level 6` 重编码最大的几张既有 webp 回落至 8.99MB；注意 ffmpeg 默认 quality 70 输出可能比原图更大，重编码后要逐一核对体积。
+
+## 171. 新增 Netflix 卡必须套站内统一模板，禁自创红字或漏港区合租按钮
+
+- **现象**：`6478f86` 给《采访》写 `picks.theinterview.actions` 时只挂了 Netflix 官方按钮，红字自创「Netflix title 70305895，是否上架取决于所在地区与账号；按所在商店结算 · 请支持正版。」；站长截图质问「其他卡片怎么写的？完全不讲规矩？」。
+- **规则**：中文页凡挂 Netflix 深链的卡，一律与 `drama9` / `drama1` / `kingtheland` / `drama7` / `drama8` 等完全同模板：① `pick-link-sub` 官方 Netflix 按钮；② `pick-link-featured` 港区合租按钮 `https://nfshare.cn/?sid=5rfpUarUEd`，内含 `aff-label-long` 与 `aff-label-short` 两层标签；③ `pick-netflix-note` 必须逐字用 `DRAMA_NOTE.zh`（`到 Netflix 搜索片名观看 · 请支持正版。（上方港区按钮为第三方合租平台，非 Netflix 官方渠道）`）。en/ja/ko 字典同样逐字用 `DRAMA_NOTE[lang]`。仅当该片港台 Netflix 确无条目（如《寄生虫》）才按第 557 行 `NO_NF_CH` 规矩不挂 aff、改本片专属红字。
+- **机器闸门**：`verify-i18n.mjs` 已按 `DRAMA_NOTE[lang]` + `AFF_LINK` + 中文长短标签锁死四语，故障注入第 659 条专门验证「删合租按钮 / 换自创红字」判红。
+- **另一个坑**：压缩既有 webp 时务必把该文件 `git add` 进同一笔提交；`6478f86` 压缩了 `assets/taxidriver-poster.webp` 却漏提交，本地校验按工作区 8.99MB 全绿，推上去的仓库实际 9.01MB，下一轮还原工作区时立刻顶破 9MB 闸门。

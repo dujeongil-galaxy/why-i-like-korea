@@ -136,4 +136,4 @@ python -m http.server 8000
 
 変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。
 
-直近の1件（`6478f86`）：『ザ・インタビュー』の単独例外欄を撤止し、2014 年の標準映画カードとして「K-ドラマ」動画欄に組み込み、Netflix title 70305895 を掲載。注記には「これはアメリカ映画であり、韓国映画ではない」と明記。4 言語同期、キャッシュ v42、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。
+直近の1件（`8e56c7c`）：『ザ・インタビュー』の Netflix カードに香港アカウント共有ボタンを補い、赤い注記と 4 言語の説明を站内標準 `DRAMA_NOTE` テンプレートに統一（自作文言は禁止）。キャッシュ v43、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。

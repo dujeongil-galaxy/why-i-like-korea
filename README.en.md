@@ -136,4 +136,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent (`6478f86`): removed the standalone exception block for "The Interview" and added it as a standard 2014 film card in the Korean drama/video section, linked to Netflix title 70305895 with a note stating it is an American film, not a South Korean one. All four languages in sync, cache v42, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).
+Most recent (`8e56c7c`): added the Hong Kong account-sharing button to the "The Interview" Netflix card and aligned its red note and all four language notes with the standard `DRAMA_NOTE` template (no custom wording); cache v43, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).

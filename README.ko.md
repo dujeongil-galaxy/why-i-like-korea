@@ -136,4 +136,4 @@ python -m http.server 8000
 
 변경 사항과 실제 커밋 번호는 [CHANGELOG.md](CHANGELOG.md)를, 겪은 문제는 [PITFALLS.md](PITFALLS.md)를 참조하세요.
 
-가장 최근 항목(`6478f86`): 《인터뷰》의 별도 예외 영역을 없애고 2014년 표준 영화 카드로 「K-드라마」 동영상 구역에 편입해 Netflix title 70305895를 걸었습니다. 비고에 「이것은 미국 영화이며 한국 영화가 아닙니다」를 명시했으며, 4개 언어 동기화, 캐시 v42, 전체 검증 통과. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.
+가장 최근 항목(`8e56c7c`): 《인터뷰》 Netflix 카드에 홍콩 계정 공유 버튼을 보완하고 빨간 안내문과 4개 언어 설명을 사이트 표준 `DRAMA_NOTE` 템플릿으로 통일했습니다(임의 문구 금지). 캐시 v43, 전체 검증 통과. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.

@@ -135,5 +135,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔（`6478f86`）：《采访（刺杀金正恩）》取消单独例外区块，按 2014 年档标准电影卡写进「看韩剧」视频区、挂 Netflix title 70305895，备注「这是美国电影，不是南韩」；四语同步、缓存 v42、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔（`8e56c7c`）：《采访》Netflix 卡补齐港区合租按钮，红字与四语说明统一套 `DRAMA_NOTE` 站内模板（禁自创）；缓存 v43、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
 

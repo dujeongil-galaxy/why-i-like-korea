@@ -1,3 +1,10 @@
+## 2026-12-24 · 8e56c7c · 《采访》Netflix 卡补齐港区合租按钮与统一红字，对齐站内模板
+
+- 站长看到《采访》卡下方自创红字「Netflix title 70305895，是否上架取决于所在地区与账号；按所在商店结算 · 请支持正版。」后质问「其他卡片怎么写的？完全不讲规矩？」——该卡漏了中文页港区合租按钮，红字也没用站内统一 `DRAMA_NOTE`。
+- 按站内其它 Netflix 卡（`drama9` / `drama1` / `kingtheland` / `drama7` / `drama8` 等）同模板补齐：中文源 `picks.theinterview.actions` 加 `pick-link-featured` 港区合租按钮（`https://nfshare.cn/?sid=5rfpUarUEd`，含 `aff-label-long` / `aff-label-short` 长短标签），红字统一为 `DRAMA_NOTE.zh`；en/ja/ko 字典同步 `DRAMA_NOTE[lang]` 的合租说明。Netflix 深链 `70305895` 与备注「这是美国电影，不是南韩」不变。
+- `verify-i18n.mjs` 四语按区断言改用 `DRAMA_NOTE[lang]` + `AFF_LINK` + 中文长短标签锁，新增 1 条故障注入（去掉合租按钮、换自创红字须判红）；`sw.js` CACHE v42→v43，两处 token 同步。顺带把上轮漏提交、导致图片总量回到 9.01MB 的 `assets/taxidriver-poster.webp` 压缩一并入账（8.98MB）。
+- 校验：`VERIFY OK · 1164 nodes / 152 attrs`、`SELF-TEST 659/659`、`FRIEND-CARDS OK · 8 pages`、`verify-readme-i18n 5/5`。踩坑见 [PITFALLS.md](PITFALLS.md) 第 171 条。
+
 ## 2026-12-24 · 6478f86 · 《采访》改按标准电影卡写进「看韩剧」区并挂 Netflix，取消单独例外区块
 
 - 站长明确否决「不是韩国的 · 一个例外」单独区块：「正常写进视频区行不行，非要单独？……写长期记忆，没有命令不准单独」，并要求「去 Netflix 找东西」。已写入用户长期记忆：新增条目一律写进既有分区与标准卡片，无命令不得单独开区块。
