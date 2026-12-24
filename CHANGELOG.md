@@ -1,3 +1,10 @@
+## 2026-12-24 · 6478f86 · 《采访》改按标准电影卡写进「看韩剧」区并挂 Netflix，取消单独例外区块
+
+- 站长明确否决「不是韩国的 · 一个例外」单独区块：「正常写进视频区行不行，非要单独？……写长期记忆，没有命令不准单独」，并要求「去 Netflix 找东西」。已写入用户长期记忆：新增条目一律写进既有分区与标准卡片，无命令不得单独开区块。
+- 删掉中文源 `#picks-exception` 整块（小标题、栏目说明、learn-list）；在「看韩剧」`picks-dramas` 视频区按 2014 年档（`drama12` 2015 之后、`drama3` 2013 之前）新增标准电影卡 `theinterview`：海报 `assets/theinterview-poster.jpg|webp`（英文维基百科收录的官方海报），四语 8 键字典同步，Netflix 深链 `https://www.netflix.com/title/70305895`（港区等地区 HTTP 200 核实）配 `pick-link-sub` 按钮与 `pick-netflix-note`，`pick-note` 保留「备注：这是美国电影，不是南韩」。
+- 校验：`SORT_RULES.drama.order/year` 加 `theinterview:2014`；新增四语按区断言（禁 `#picks-exception` 回潮、Netflix title ID、按钮样式、地区说明、国别备注、海报引用）+ 4 条故障注入（替换旧 2 条）；`sw.js` CACHE v41→v42，两处 token 同步。图片总量触及 9MB 闸门（9.06MB），重编码新海报与 6 张既有 webp 回落 8.99MB。
+- 校验：`VERIFY OK · 1164 nodes / 152 attrs`、`SELF-TEST 658/658`、`FRIEND-CARDS OK · 8 pages`、`verify-readme-i18n 5/5`。踩坑见 [PITFALLS.md](PITFALLS.md) 第 170 条。
+
 ## 2026-12-24 · 69dec28 · 旅游大亨卡补挂 Zion.T 合作《모마송》官方 MV
 
 - 站长给 YouTube `https://youtu.be/oJYz6XUeLHA?si=9YasLBMRR2MhSRok` 并说明「隶属于 旅游大亨」。oEmbed / noembed 与 YouTube 页元数据核实：标题 `[모두의마블x자이언티] 콜라보레이션 모마송 전격 공개! Full ver.`，频道 넷마블（Netmarble 官方），发布 `2016. 7. 15.`；NamuWiki 交叉核对：《모마송》为《모두의마블》游戏主题曲，2016-07-15 由 Zion.T 演唱官方合作版，2016-10-18 由朴振英 remake（即站内已有 `2lTXrUiOhB4`）。

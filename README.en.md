@@ -136,4 +136,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent (`69dec28`): added Netmarble's official Zion.T collaboration "Moma Song" Full ver. MV (2016-07-15) to the Get Rich mobile game card, with the `si` tracking parameter removed. All four notes state that both MV buttons belong to this game and no separate music card is created; cache v41, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).
+Most recent (`6478f86`): removed the standalone exception block for "The Interview" and added it as a standard 2014 film card in the Korean drama/video section, linked to Netflix title 70305895 with a note stating it is an American film, not a South Korean one. All four languages in sync, cache v42, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).

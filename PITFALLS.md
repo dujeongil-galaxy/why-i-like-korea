@@ -1312,3 +1312,9 @@
 - **现象**：改完旅游大亨卡后跑 `node scripts/build-i18n.mjs` 重建四语页，`verify-i18n.mjs` 立刻报 3 条 `en/ja/ko: picks-exception must not leak into translated pages`——上一轮刚恢复的中文独有 `#picks-exception` 区块被整块复制进了 en/ja/ko 三页。
 - **原因**：`build-i18n.mjs` 按 `data-i18n` 节点替换文本，中文源里没有 `data-i18n` 的纯中文区块被视为「静态骨架」原样保留到生成页；因此中文独有区块（如 `#picks-exception`）每次重建都会泄漏。
 - **规则**：只要中文源存在无 `data-i18n` 的独有区块，跑完 `build-i18n.mjs` 后必须检查并剔除三语页中该区块（本轮从 `id="picks-exception"` 到 `film.teaser` 前整块删掉），再跑全量校验；若改动只涉及已有 `data-i18n` 节点，也可以手工同步四语页与 `assets/i18n.js` 而不重建。断言 `picks-exception must not leak into translated pages` 就是防止这类泄漏的机器闸门，不要放宽。
+
+## 170. 新增条目一律并入既有分区，别擅自单独开区块；新增海报会顶破 9MB 图片闸门
+
+- **现象**：站长看到 `#picks-exception` 独立「不是韩国的 · 一个例外」区块后强烈反对，原话「正常写进视频区行不行，非要单独？……写长期记忆，没有命令不准单独」，并指出「看韩剧」区的片源应去 Netflix 找。
+- **规则**：写入用户长期记忆（硬性）：**没有站长明确命令，不准单独开小标题/独立区块/单独栏**；电影、剧集一律按标准 `pick-card` 写进「看韩剧」视频区，四语字典同步，并挂 Netflix 正规深链（本轮 `https://www.netflix.com/title/70305895`）。校验已改为「禁止 `#picks-exception` 回潮 + 标准卡四语锁」，4 条故障注入覆盖删卡、Netflix ID 漂移、国别备注抹除、独立区块复活。
+- **另一个坑**：新增一对海报（jpg+webp 约 66KB）会把 `assets` 图片总量顶到 9.06MB，超过 `verify-i18n.mjs` 的 9MB 硬闸门（大陆直连加载预算）。按既往做法用 `ffmpeg -c:v libwebp -quality 55..60 -compression_level 6` 重编码最大的几张既有 webp 回落至 8.99MB；注意 ffmpeg 默认 quality 70 输出可能比原图更大，重编码后要逐一核对体积。

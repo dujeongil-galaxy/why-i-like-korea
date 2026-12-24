@@ -136,4 +136,4 @@ python -m http.server 8000
 
 変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。
 
-直近の1件（`69dec28`）：モゥドゥマーブル手游カードに Netmarble 公式の Zion.T コラボ「모마송」Full ver. MV（2016-07-15）を追加（`si` 追跡パラメータは除去）。4 言語の注記で 2 つの MV はいずれも本作所属で音楽カードは別立てしないと明記、キャッシュ v41、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。
+直近の1件（`6478f86`）：『ザ・インタビュー』の単独例外欄を撤止し、2014 年の標準映画カードとして「K-ドラマ」動画欄に組み込み、Netflix title 70305895 を掲載。注記には「これはアメリカ映画であり、韓国映画ではない」と明記。4 言語同期、キャッシュ v42、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。
