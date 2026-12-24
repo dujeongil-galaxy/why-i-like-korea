@@ -136,4 +136,4 @@ python -m http.server 8000
 
 変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。
 
-直近の1件（`8e56c7c`）：『ザ・インタビュー』の Netflix カードに香港アカウント共有ボタンを補い、赤い注記と 4 言語の説明を站内標準 `DRAMA_NOTE` テンプレートに統一（自作文言は禁止）。キャッシュ v43、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。
+直近の1件（`b38bb75`）：README の地域別実査に従い『ザ・インタビュー』の Netflix 掲載を地域ごとに判定。香港地域の中国語ページのみ深リンクとアカウント共有入口を残し、英・日・韓の 3 言語は両方を外して本作専用の非掲載注記に変更。キャッシュ v44、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。

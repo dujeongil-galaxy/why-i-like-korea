@@ -1325,3 +1325,9 @@
 - **规则**：中文页凡挂 Netflix 深链的卡，一律与 `drama9` / `drama1` / `kingtheland` / `drama7` / `drama8` 等完全同模板：① `pick-link-sub` 官方 Netflix 按钮；② `pick-link-featured` 港区合租按钮 `https://nfshare.cn/?sid=5rfpUarUEd`，内含 `aff-label-long` 与 `aff-label-short` 两层标签；③ `pick-netflix-note` 必须逐字用 `DRAMA_NOTE.zh`（`到 Netflix 搜索片名观看 · 请支持正版。（上方港区按钮为第三方合租平台，非 Netflix 官方渠道）`）。en/ja/ko 字典同样逐字用 `DRAMA_NOTE[lang]`。仅当该片港台 Netflix 确无条目（如《寄生虫》）才按第 557 行 `NO_NF_CH` 规矩不挂 aff、改本片专属红字。
 - **机器闸门**：`verify-i18n.mjs` 已按 `DRAMA_NOTE[lang]` + `AFF_LINK` + 中文长短标签锁死四语，故障注入第 659 条专门验证「删合租按钮 / 换自创红字」判红。
 - **另一个坑**：压缩既有 webp 时务必把该文件 `git add` 进同一笔提交；`6478f86` 压缩了 `assets/taxidriver-poster.webp` 却漏提交，本地校验按工作区 8.99MB 全绿，推上去的仓库实际 9.01MB，下一轮还原工作区时立刻顶破 9MB 闸门。
+
+## 172. Netflix 深链不能四语硬套同一 title ID；先按区实查，片名本地化还会导致搜不到
+
+- **现象**：`6478f86` / `8e56c7c` 把 `https://www.netflix.com/title/70305895` 和港区合租按钮挂到《采访》四语页，站长连续质问「难道每个语言，奈飞都能搜得到？」「其他语言片名都不一样，你肯定搜不到咯」。README 第 58 行与细则「购买引导按区实查一次，不给所有语言套同一口径；查不到就不挂」早已写死，§171 的「统一模板」只适用于**该区确有 Netflix** 的卡，不能覆盖按区实查。
+- **规则**：判定 Netflix 是否上架按 **title ID 直查各区条目页** + 站内已知在架/下架条目双向校准（PITFALLS §77 / §80），不是拿英文片名去搜；同时注意各区片名不同（港区《刺殺金正恩》、台区《名嘴出任務》、韩区《인터뷰》、英文 The Interview），「搜不到」和「按 ID 无条目」是两回事，两条都要查清再写文案。本轮实测 `/jp/title/81682438`、`/jp/title/82024852` 均 200 而 `/jp/title/70305895` 404（校准通过），第三方地区目录显示 `70305895` 仅中国香港等 6 区上架，美 / 日 / 韩区无本片 → 只有中文页（港区口径）保留 Netflix + 合租入口 + `DRAMA_NOTE.zh`，其余三语按 `NO_NF_NOTE_TPL` 改本片专属红字，禁挂 Netflix 深链与 `AFF_LINK`。
+- **机器闸门**：`verify-i18n.mjs` 的 `THE_INTERVIEW_NO_NF` 逐语锁 + 按区分支断言 + 故障注入「The Interview Netflix link leaked into non-HK language pages」，防止外三语再次把港区入口套回去。

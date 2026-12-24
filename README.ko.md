@@ -136,4 +136,4 @@ python -m http.server 8000
 
 변경 사항과 실제 커밋 번호는 [CHANGELOG.md](CHANGELOG.md)를, 겪은 문제는 [PITFALLS.md](PITFALLS.md)를 참조하세요.
 
-가장 최근 항목(`8e56c7c`): 《인터뷰》 Netflix 카드에 홍콩 계정 공유 버튼을 보완하고 빨간 안내문과 4개 언어 설명을 사이트 표준 `DRAMA_NOTE` 템플릿으로 통일했습니다(임의 문구 금지). 캐시 v43, 전체 검증 통과. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.
+가장 최근 항목(`b38bb75`): README의 지역별 실사에 따라 《인터뷰》 Netflix 게재 여부를 지역별로 판정했습니다. 홍콩 지역 중국어 페이지만 딥링크와 계정 공유入口를 유지하고, 영·일·한 3개 언어는 둘 다 제거한 뒤 해당 작품 전용 미게재 안내로 바꿨습니다. 캐시 v44, 전체 검증 통과. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.

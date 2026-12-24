@@ -136,4 +136,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent (`8e56c7c`): added the Hong Kong account-sharing button to the "The Interview" Netflix card and aligned its red note and all four language notes with the standard `DRAMA_NOTE` template (no custom wording); cache v43, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).
+Most recent (`b38bb75`): checked "The Interview" Netflix availability by region per README — only the Hong Kong-region Chinese page keeps the Netflix link and account-sharing entry; English, Japanese and Korean pages drop both and use their own no-Netflix notes; cache v44, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).

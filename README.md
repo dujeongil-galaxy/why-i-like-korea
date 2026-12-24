@@ -135,5 +135,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔（`8e56c7c`）：《采访》Netflix 卡补齐港区合租按钮，红字与四语说明统一套 `DRAMA_NOTE` 站内模板（禁自创）；缓存 v43、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔（`b38bb75`）：《采访》Netflix 按 README 按区实查——仅港区中文页保留深链与合租入口，美 / 日 / 韩三语撤掉并改本片专属红字；缓存 v44、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
 
