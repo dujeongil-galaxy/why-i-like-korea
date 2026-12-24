@@ -136,4 +136,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent (`263362f`): at the webmaster's request, restored "The Interview" (2014) in the Chinese-only "Not Korean · One Exception" section, with a note stating it is an American film, not a South Korean one. This block exists only on the Chinese page; the other three languages are unchanged. Cache v40, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).
+Most recent (`69dec28`): added Netmarble's official Zion.T collaboration "Moma Song" Full ver. MV (2016-07-15) to the Get Rich mobile game card, with the `si` tracking parameter removed. All four notes state that both MV buttons belong to this game and no separate music card is created; cache v41, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).

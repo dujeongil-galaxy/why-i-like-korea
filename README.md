@@ -135,5 +135,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔（`263362f`）：按站长改主意恢复中文源「不是韩国的 · 一个例外」里的《采访（刺杀金正恩）》（The Interview，2014），备注写明「这是美国电影，不是南韩」；仅中文页有此区块，三语页不同步，缓存 v40、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔（`69dec28`）：旅游大亨游戏卡补挂 Netmarble 官方 Zion.T 合作《모마송》Full ver. MV（2016-07-15），链接去 `si` 跟踪参数，四语备注写明两个 MV 均隶属本作、不单开音乐卡，缓存 v41、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
 

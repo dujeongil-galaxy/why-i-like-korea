@@ -1306,3 +1306,9 @@
 - **原因**：2026-11-26 历史重写（`git filter-branch`）换了 19 条提交哈希，随后 2026-12-13 重新导入成新克隆，旧历史不在当前 `.git` 里。
 - **规则**：涉及 2026-11-26 前的原文恢复，先查 `D:/backup/a-reason-before-rewrite-20261126.bundle`（`git clone` 到 `D:/WorkBuddy-Cache/tmp/` 再 `git log -S`），本轮在 `3725168` 找到原始 `#picks-exception` 区块全文与精确位置。
 - **口径**：旧决定「该题材本站不再涉及」由站长本人明确推翻，恢复时不能照抄旧文案「挂在这里不是推荐，是勘误」，按新备注「这是美国电影，不是南韩」改；该区块是中文源独有、无 `data-i18n`，三语页不得同步，但四语 README「最近一笔」仍须同步且总行数不超过 140。
+
+## 169. build-i18n.mjs 会把中文源里无 data-i18n 的独有区块复制进三语页
+
+- **现象**：改完旅游大亨卡后跑 `node scripts/build-i18n.mjs` 重建四语页，`verify-i18n.mjs` 立刻报 3 条 `en/ja/ko: picks-exception must not leak into translated pages`——上一轮刚恢复的中文独有 `#picks-exception` 区块被整块复制进了 en/ja/ko 三页。
+- **原因**：`build-i18n.mjs` 按 `data-i18n` 节点替换文本，中文源里没有 `data-i18n` 的纯中文区块被视为「静态骨架」原样保留到生成页；因此中文独有区块（如 `#picks-exception`）每次重建都会泄漏。
+- **规则**：只要中文源存在无 `data-i18n` 的独有区块，跑完 `build-i18n.mjs` 后必须检查并剔除三语页中该区块（本轮从 `id="picks-exception"` 到 `film.teaser` 前整块删掉），再跑全量校验；若改动只涉及已有 `data-i18n` 节点，也可以手工同步四语页与 `assets/i18n.js` 而不重建。断言 `picks-exception must not leak into translated pages` 就是防止这类泄漏的机器闸门，不要放宽。

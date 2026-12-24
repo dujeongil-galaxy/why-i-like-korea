@@ -1,3 +1,10 @@
+## 2026-12-24 · 69dec28 · 旅游大亨卡补挂 Zion.T 合作《모마송》官方 MV
+
+- 站长给 YouTube `https://youtu.be/oJYz6XUeLHA?si=9YasLBMRR2MhSRok` 并说明「隶属于 旅游大亨」。oEmbed / noembed 与 YouTube 页元数据核实：标题 `[모두의마블x자이언티] 콜라보레이션 모마송 전격 공개! Full ver.`，频道 넷마블（Netmarble 官方），发布 `2016. 7. 15.`；NamuWiki 交叉核对：《모마송》为《모두의마블》游戏主题曲，2016-07-15 由 Zion.T 演唱官方合作版，2016-10-18 由朴振英 remake（即站内已有 `2lTXrUiOhB4`）。
+- 按「同一游戏/作品不单独开卡」既有规则（朴振英版 2026-12-07 并入游戏卡、NIKKE OST 2026-12-24 并入游戏卡），在 `picks.modoomarble.actions` 末尾以 `pick-link-secondary` 追加第三个按钮，链接去掉 `si=` 跟踪参数只留 `https://youtu.be/oJYz6XUeLHA`；四语 `picks.modoomarble.note` 写明两个 MV 均隶属本作、为同一主题曲的不同官方演唱版本，不单开音乐卡。
+- `verify-i18n.mjs` 新增四语按区断言（恰好 1 个 Zion.T 按钮、须为 `pick-link-secondary`、禁 `si=`、写明 `2016-07-15`、note 须含「隶属本作 / belong to this game / 本作所属 / 본작 소속」、字典须同步）+ 2 条故障注入；`sw.js` CACHE v40→v41，两处版本 token 同步。
+- 校验：`VERIFY OK · 1158 nodes / 151 attrs`、`SELF-TEST 656/656`、`FRIEND-CARDS OK · 8 pages`、`verify-readme-i18n 5/5`。踩坑见 [PITFALLS.md](PITFALLS.md) 第 169 条。
+
 ## 2026-12-24 · 263362f · 恢复《采访（刺杀金正恩）》推荐条目，备注美国电影非南韩
 
 - 站长改主意「找一下电影《采访（刺杀金正恩）》，我还是想推，备注就是，这是美国电影，不是南韩」，推翻 2026-11-26「该题材本站不再涉及」的旧决定。
