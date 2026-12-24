@@ -3248,6 +3248,12 @@ function verify(state) {
       if (!act.includes(THE_INTERVIEW_NF)) errors.push(lang + ': theinterview 卡缺 Netflix title 70305895');
       if (!/pick-link pick-link-sub/.test(act)) errors.push(lang + ': theinterview Netflix 按钮样式漂移');
       if (!act.includes('pick-netflix-note')) errors.push(lang + ': theinterview 缺 Netflix 地区说明');
+      /* 2026-12-24 站长纠正：与其他 Netflix 卡完全同模板，中文港区合租按钮 + 统一 DRAMA_NOTE，禁自创红字。 */
+      if (!act.includes(DRAMA_NOTE[lang]) || !act.includes(AFF_LINK))
+        errors.push(lang + ': theinterview 须与其他 Netflix 卡同模板（合租入口 + 统一红字 DRAMA_NOTE）');
+      if (lang === 'zh' && (!act.includes('aff-label-long') || !act.includes('aff-label-short')
+                            || !act.includes('pick-link pick-link-featured')))
+        errors.push('zh: theinterview 缺港区合租按钮长短标签');
       if (!note.includes(NO_SOLO[lang])) errors.push(lang + ': theinterview note 须写明美国电影、不是南韩');
       if (!/assets\/theinterview-poster\.(jpg|webp)/.test(page))
         errors.push(lang + ': theinterview 海报引用缺失');
@@ -4610,7 +4616,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v42'",
+      "const CACHE = 'why-i-like-korea-v43'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -7047,7 +7053,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v42', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v43', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
@@ -7431,6 +7437,22 @@ const faults = [
     s.dict.en.html['picks.theinterview.note'] = s.dict.en.html['picks.theinterview.note']
       .replace('American film, not a South Korean one', 'South Korean film');
     s.pages.en = s.pages.en.replace('American film, not a South Korean one', 'South Korean film');
+  } },
+  { name: 'The Interview lost affiliate button or standard DRAMA_NOTE', mutate: s => {
+    const zhAct = 'data-i18n="picks.theinterview.actions">';
+    const at = s.source.indexOf(zhAct);
+    if (at >= 0) {
+      const end = s.source.indexOf('</div>', at);
+      s.source = s.source.slice(0, at) + zhAct
+        + '<a class="pick-link pick-link-sub" href="https://www.netflix.com/title/70305895'
+        + '" target="_blank" rel="noopener noreferrer">在 Netflix 观看（订阅）</a>'
+        + '<p class="pick-netflix-note">自创红字，不讲规矩。</p>'
+        + s.source.slice(end);
+    }
+    s.dict.en.html['picks.theinterview.actions'] = '<a class="pick-link pick-link-sub" href="'
+      + 'https://www.netflix.com/title/70305895' + '" target="_blank" rel="noopener noreferrer">Watch on Netflix (subscription)</a>'
+      + '<p class="pick-netflix-note">Custom note.</p>';
+    s.pages.en = s.pages.en.replace(DRAMA_NOTE.en, 'Custom note.');
   } },
   { name: 'picks-exception solo block reintroduced', mutate: s => {
     s.source = s.source.replace('      <p class="archive-teaser picks-film-teaser reveal">',
