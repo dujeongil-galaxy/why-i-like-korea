@@ -30,6 +30,17 @@
 - 第 03 条四语一致地写明「喜欢不是免检」：喜欢一部分，同时保留自己的判断。这是整页的底线。
 - 译文是人工撰写的自然表达，不是逐字直译；版式小标签（栏目名、理由小标题）在日/韩页也做了本地化，产品名（WorkBuddy / GitHub Pages / TikTok）与来源名保留原文。插画里纸箱上的 `CAT` 属于图案，不翻译。**抖音的国际产品名是 TikTok**：中文源页照写「抖音」，en/ja/ko 译文一律写 `TikTok`，不得回退成 `Douyin` / `더우인` / `抖音（Douyin）`；`v.douyin.com` 是那条原始分享的真实链接域名，属 URL 不是译文，保留不动。`scripts/verify-i18n.mjs` 有专门断言 + 故障注入防回退（站长 2026-11-16 指令）。延伸阅读第二条标签同样按此口径：中文「抖音」，en/ja/ko 一律 `TikTok`，不写 `Douyin` / `더우인`，也不回退成旧标签「近例 / Another / もう一本 / 또 하나」（站长 2026-11-22 指令）。
 
+## 四语言按区查询流程（2026-12-24 站长定，长期有效）
+
+> 核心红线：**禁止只查 Netflix 就交差**，禁止四语套同一口径；订阅按钮只挂非 Netflix 平台，Netflix 只留红字 AFF，四页禁 `netflix.com` 直链；查不到必须写明查过哪些渠道再说查不到。
+
+1. **先确认同一部片**：用原名 + 导演 + 主演 + 年份 + 各区本地化片名核对（避免同名撞片，如 1998《The Interview》）。JustWatch GraphQL `popularTitles(country, filter:{searchQuery})` 拿全局 node ID（`tmNNNNN` / `tsNNNNN`），再用 `node(id:) { content(country, language) { title originalReleaseYear } offers(country, platform: WEB) { monetizationType package { clearName } standardWebURL } }` 对 **HK / US / JP / KR 四区逐区**拉 `FLATRATE / RENT / BUY / FREE`。
+2. **中文（港区）**：保留 `https://nfshare.cn/?sid=5rfpUarUEd` AFF 入口；另查港区 Google Play / YouTube Movies（`gl=HK` 商品页）、Apple TV / iTunes（`lookup?id=&country=HK`）、JustWatch `HK` 与港区本地 OTT。有租买渠道才挂当地官方商品页；查无则不挂按钮，红字注明查过哪些渠道。
+3. **英文（美区）**：逐个查 Prime Video / Amazon（`watch.amazon.com/detail?gti=`）、Apple TV（`itunes.apple.com/lookup` + `tv.apple.com/us/movie/...`）、YouTube Movies（oEmbed 作者须为 `YouTube Movies`，并与 Google Play 同 ID 交叉核对）、Google Play（`gl=US` 商品页须出现 Rent / Buy）；非 Netflix 订阅（如 Sony Pictures Core Amazon Channel）挂 `.pick-link-sub` 并标 `subscription`、位置在租买按钮与红字 AFF 之上。
+4. **日文（日区）**：逐个查 Amazon Japan（`watch.amazon.co.jp` + JustWatch `JP`）、YouTube Movies、Apple TV 日区（`lookup&country=JP`），并单列非 Netflix 订阅（如 Sony Pictures Core Amazon チャンネル）。Amazon 站内搜索若被机器人校验拦截，以 JustWatch + 官方 GTI 商品页为准并在报告里写明。
+5. **韩文（韩区）**：逐个查 YouTube、Google Play（`gl=KR`）、wavve、TVING、Watcha、Coupang Play、Apple TV 韩区与 JustWatch `KR`；无当地渠道就不挂按钮，逐条列明查过的渠道。
+6. **落地与校验**：每条链接 curl / oEmbed / lookup 复核落地页与商品属性；四语更新 `index.html` + `assets/i18n.js` 后跑 `node scripts/build-i18n.mjs`、`node scripts/verify-i18n.mjs`（含按区断言与故障注入）与 `verify-readme-i18n.mjs` 全绿，同步 bump `sw.js` CACHE 版本与校验脚本 token，README 四语同步后再推。实查样例见《采访》卡（`b38bb75` 之后的按区重做）。
+
 ## 校验脚本完整说明
 
 scripts/verify-i18n.mjs       四语一致性 + 附页 + 切换器 + 链接状态 + 归属措辞 + 产品名/read4 标签 + 站长推荐按区主按钮（zh=aff、en=Prime Video、jp=YouTube、ko=YouTube）/三语本地化红字 AFF 入口/港区只中文/预览图/五部剧集时间线（年份倒序、按区购买、竖版海报、按区订阅渠道）/订阅按钮位置与域名白名单/音乐区按区通道（zh=QQ 音乐、外文=YouTube）+ 标准两栏结构 + 年份 2013 锁定/二级菜单三项锚点与标题分类对应/K-pop 游戏占位/六张卡统一标准两栏（竖版海报在左、文字在右，不得回退到特殊堆叠布局）/等高网格 + 海报撑满卡片高度 + 按钮贴底（不留底部空白） + SEO title/description 关键词 + 四语 JSON-LD + sitemap/robots + 极窄屏防溢出校验 + 122 项故障注入自检

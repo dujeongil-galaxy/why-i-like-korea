@@ -64,7 +64,7 @@ This clipping was **sent to the AI by the site owner personally**; the image `as
 - On 2026-12-06 an N.Flying "Rooftop (옥탑방)" card was added: the Chinese page links to the NetEase single, foreign pages to the 1theK official MV. On 2026-12-07 a ZICO "Any song (아무노래)" card was added: the Chinese page links to the resolved QQ Music official MV landing page, foreign pages to the 1theK official YouTube upload. Both cards need a separate "why I recommend it" paragraph and a local thumbnail, generated in all four languages.
 - Item 03 states "liking is not exempt from scrutiny" consistently in all four languages; the appendix clipping is a memory archive, not evidence; the feature report is a standalone Chinese page. Douyin's international name is uniformly written as TikTok, with no fallback to Douyin.
 
-The full detailed rules (including the per-region purchase-button wording, the complete verification-script description, and the original change-accounting details) are in **[README-细则.md](./README-细则.md)**.
+The full detailed rules (including the per-region purchase-button wording, the four-language per-region lookup workflow, the complete verification-script description, and the original change-accounting details) are in **[README-细则.md](./README-细则.md)**.
 
 ## File Structure
 
