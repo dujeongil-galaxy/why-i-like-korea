@@ -136,4 +136,4 @@ python -m http.server 8000
 
 変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。
 
-直近の1件：PC ゲーム欄に『カートライダー：ドリフト（KartRider: Drift）』のカードを Lies of P の直後（2023 年の枠）に追加。リンクはコミュニティサーバー（私設サーバー）のヘルプドキュメントを指し、公式サービスが 2025 年 6 月 16 日に終了したこと、公式チャネルではないことを注記。4 言語同期（英・日・韓の注記には USDT でのゲームアカウント登録に対応し無料ではない旨も記載）、キャッシュ v19、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。
+直近の1件（`7968e08`）：NIKKE の手游カードにゲーム OST「I FEEL SO ALIVE」（LEVEL NINE / Cosmograph、2024-03-14）を追加（音楽カードは別立てせず）。中国語ページは QQ 音楽の楽曲ページ、他 3 言語は YouTube 公式音源を指し、4 言語の注記に本作の楽曲であることを明記。あわせて友リンク同期で剥がされた 4 言語の `data-i18n` を復元、キャッシュ v39、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。

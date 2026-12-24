@@ -1291,3 +1291,11 @@
 - **现象**：把 `why-i-like-korea-v31` 升到 `v32` 后，`VERIFY FAILED (1): sw.js missing token "const CACHE = ...v31"`；把常量改对，自测又变成 `649/650 missed: SW cache bumped back to v11`。
 - **规则**：`verify-i18n.mjs` 里 `sw.js` 缓存版本出现在两处 —— 断言用的 token 常量、以及自测 mutation 的 `replace('why-i-like-korea-vNN', '...v11')` 源串。升版本必须两处一起改，否则 self-test 用例空转成假绿/假红。
 - **验收**：`VERIFY OK` + `SELF-TEST 650/650 injected faults rejected`。
+
+## 167. 友链真源同步会反复剥离 data-i18n；提交前先看 HEAD 与 README 行数闸门
+
+- **现象**：`ca9eb1e` 自动同步友链后，`verify-i18n.mjs` 一次报 124 条「友链标题/站名/描述未翻译」；同时 `c2f4427` 加了一行许可声明，中文 README 变成 141 个 `split('\n')` 元素，触发「README 总行数超过 140」。
+- **原因**：根站 `friendlinks.json` 同步脚本只写中文纯文本，不保留本站四语 `data-i18n` 与 `<span>` 包裹；这已是第四次复发（此前 `f024d36` / `df223d2` / `c4adf25` 均手工恢复过）。README 行数断言按 `split('\n').length > 140` 判，末尾换行也算一个元素。
+- **规则**：每次友链同步后，先比对 `href` 清单是否一致（本轮四页均 35/35 一致），再从最近一次已恢复的提交原样还原四页 `<section id="friend-links">` 区块，绝不手改链接；README 超行数时优先删多余空行，不动正文与四语 URL 计数。
+- **另一个坑**：本 clone 停在 `no branch, rebasing main` 的中断变基状态，直接 commit 会落在 detached HEAD（`7968e08`），push 前必须 `git rebase --quit` → `git branch -f main HEAD` → `git symbolic-ref HEAD refs/heads/main` 挂回 main，否则推不上去。
+- **验收**：`node scripts/verify-i18n.mjs` 输出 `VERIFY OK`（pre-push 钩子用 `timeout 120` 只认这一行，完整自检 650+ 项另需十几分钟），`verify-friend-cards.mjs` 与 `verify-readme-i18n.mjs` 全绿后才 push。

@@ -136,4 +136,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent: added a KartRider: Drift card to the PC games section, right after Lies of P (2023 slot). The link points to the help documentation of a community-run server (a private server), and the note records that the official service shut down on 16 June 2025 and that this is not an official channel. All four languages are in sync (the English, Japanese and Korean notes also say that registering a game account is supported via USDT and is not free); cache v19, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).
+Most recent (`7968e08`): added the game OST "I FEEL SO ALIVE" (LEVEL NINE / Cosmograph, 2024-03-14) to the NIKKE mobile game card instead of a separate music card. The Chinese page links to the QQ Music song page and the other three languages to the official YouTube audio; all four notes state that the track belongs to the game. Also restored the four-language `data-i18n` attributes stripped by a friend-links sync; cache v39, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).

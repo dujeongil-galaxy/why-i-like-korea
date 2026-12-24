@@ -135,5 +135,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔：端游区新增《跑跑卡丁车：漂移》（KartRider: Drift）卡片，排在 Lies of P 之后（2023 年档）；链接指向社区服务器（私服）的帮助文档，备注写明官方已于 2025 年 6 月 16 日停服、非官方渠道；四语同步（英日韩另注明支持用 USDT 注册游戏账户、并非免费），缓存 v19、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔（`7968e08`）：NIKKE 手游卡补挂游戏原声《I FEEL SO ALIVE》（LEVEL NINE / Cosmograph，2024-03-14），不单开音乐卡；中文页挂 QQ 音乐单曲落地页，外文页挂 YouTube 官方音源，四语 note 写明归属本作；同时恢复被友链同步剥离的四语 `data-i18n`，缓存 v39、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
 

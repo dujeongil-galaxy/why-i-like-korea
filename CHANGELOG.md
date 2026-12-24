@@ -1,3 +1,11 @@
+## 2026-12-24 · 7968e08 · NIKKE 游戏原声《I FEEL SO ALIVE》+ 友链四语 i18n 回归修复
+
+- 站长发来 QQ 音乐短链 `https://c6.y.qq.com/base/fcgi-bin/u?__=TNrY8HUdUbNy`，明确「隶属于游戏」并指定本站。展开短链得 `songid=476695936`，QQ 音乐元数据核实为 LEVEL NINE / Cosmograph《I FEEL SO ALIVE》，专辑 `I FEEL SO ALIVE (승리의 여신 : 니케 OST)`，发行 2024-03-14；noembed 核实 YouTube `N1Cn_WNgaGc` 为 LEVEL NINE - Topic 官方音源。
+- 按「同一游戏/作品不单独开卡」既有规则（参考《旅游大亨之歌》并入游戏卡、《永恒轮回》挂《Eternal world》原声），把这首歌挂进手游区现有 NIKKE 卡 `picks.nikke.actions` 第四个按钮（`pick-link-sub`），不改排序、不新增封面：中文页挂展开后的 QQ 音乐单曲页 `https://y.qq.com/n/ryqq_v2/songDetail/476695936`（HTTP 200，不用短链），en/ja/ko 挂 `https://youtu.be/N1Cn_WNgaGc`，四语 note 写明「隶属本作 / belongs to this game / 本作の楽曲 / 본작의 곡」与发行日。
+- 修复基线回归：`ca9eb1e` 友链真源同步再次剥离四语 `data-i18n` 属性，导致 `verify-i18n.mjs` 报 124 条友链 i18n 错误；按 `df223d2` 恢复四页友链区块（href 清单逐页一致，35/35）。另 `c2f4427` 新增许可声明把中文 README 顶到 141 个 `split('\n')` 元素，触发「总行数超过 140」断言，删掉一处多余空行回落 140。
+- `verify-i18n.mjs` 新增 NIKKE OST 按区链接锁（中文页禁 YouTube/QQ 短链，外文页禁大陆通道、须有 `pick-link-sub`），新增 2 条故障注入；`sw.js` CACHE v38→v39，校验脚本版本 token 与自测 mutation 源串两处同步。
+- 校验：`VERIFY OK · 1158 translated nodes / 151 translated attributes`、`FRIEND-CARDS OK · 8 pages`、`verify-readme-i18n 5/5`；四语 README「最近一笔」同步。踩坑与推送前检查见 [PITFALLS.md](PITFALLS.md) 第 167 条。
+
 ## 2026-12-20 · f762bd0 · drhong 海外三语改挂官方 MV
 
 - 站长只丢来一条 YouTube 链接 `https://youtu.be/-GAnSvc-vxc`。核到 oEmbed 元数据：`JOJUBONG - Do you know Dr. Hong? (Official Video)`，频道 YOU Entertainment —— 正是上一轮 drhong 卡缺的官方 MV（当时核不到 ID，四语统一走 B 站兜底）。
