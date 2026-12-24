@@ -417,9 +417,10 @@ const PC_GAME_DATE = { lineage2: '2003-10-01', bnb: '2003-04-01' };
 const SORT_RULES = {
   drama: { grid: 'picks-dramas', end: 'picks-kpop',
     order: ['drama9','drama1','drama10','kingtheland','film','drama7','drama8','parasite','taxidriver','drama11','drama13','taeyang',
-            'drama2','drama12','drama3','drama14','drama4','dakter','theattorney','drama6','drama5'],
+            'drama2','drama12','theinterview','drama3','drama14','drama4','dakter','theattorney','drama6','drama5'],
     year: { drama9:2025, drama1:2023, drama10:2023, kingtheland:2023, film:2020, drama7:2020, drama8:2020,
-            parasite:2019, taxidriver:2017, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015, drama3:2013,
+            parasite:2019, taxidriver:2017, drama11:2016, drama13:2016, taeyang:2016, drama2:2015, drama12:2015,
+            theinterview:2014, drama3:2013,
             drama14:2013, drama4:2013, dakter:2013, theattorney:2013, drama6:2012, drama5:2003 } },
   music: { grid: 'picks-kpop',
     order: [
@@ -3231,24 +3232,28 @@ function verify(state) {
     }
   }
 
-  /* 2026-12-24 站长改主意：《采访（刺杀金正恩）》重新推，仅中文源例外区块，备注锁死国别。 */
+  /* 2026-12-24 站长定：《采访（刺杀金正恩）》按正常电影卡写进「看韩剧」视频区，
+     不单独开「不是韩国的 · 一个例外」区块；挂 Netflix title 70305895，备注写明美国电影非南韩。 */
   {
-    const excAt = source.indexOf('<p class="picks-subhead picks-subhead-platform" id="picks-exception">');
-    if (excAt < 0) errors.push('zh: picks-exception section missing (The Interview)');
-    else {
-      const teaserAt = source.indexOf('data-i18n="film.teaser"', excAt);
-      const exc = source.slice(excAt, teaserAt > excAt ? teaserAt : excAt + 1200);
-      if (!exc.includes('《采访（刺杀金正恩）》（The Interview）'))
-        errors.push('zh: picks-exception title lost The Interview');
-      if (!exc.includes('这是美国电影，不是南韩'))
-        errors.push('zh: picks-exception note lost US-not-Korea disclaimer');
-      if (/data-i18n/.test(exc)) errors.push('zh: picks-exception must stay zh-only (no data-i18n)');
+    const THE_INTERVIEW_NF = 'https://www.netflix.com/title/70305895';
+    const NO_SOLO = { zh: '这是美国电影，不是南韩', en: 'American film, not a South Korean one',
+      ja: 'アメリカ映画であり、韓国映画ではありません', ko: '미국 영화이며 한국 영화가 아닙니다' };
+    for (const lang of ['zh', ...LANGS]) {
+      const page = lang === 'zh' ? source : (pages[lang] || '');
+      if (page.includes('picks-exception') || page.includes('不是韩国的 · 一个例外'))
+        errors.push(lang + ': 禁止单独开「不是韩国的 · 一个例外」区块，须写进视频区常规卡');
+      const nodes = extractNodes(page);
+      const act = nodes['picks.theinterview.actions'] || '';
+      const note = nodes['picks.theinterview.note'] || '';
+      if (!act.includes(THE_INTERVIEW_NF)) errors.push(lang + ': theinterview 卡缺 Netflix title 70305895');
+      if (!/pick-link pick-link-sub/.test(act)) errors.push(lang + ': theinterview Netflix 按钮样式漂移');
+      if (!act.includes('pick-netflix-note')) errors.push(lang + ': theinterview 缺 Netflix 地区说明');
+      if (!note.includes(NO_SOLO[lang])) errors.push(lang + ': theinterview note 须写明美国电影、不是南韩');
+      if (!/assets\/theinterview-poster\.(jpg|webp)/.test(page))
+        errors.push(lang + ': theinterview 海报引用缺失');
     }
-    for (const lang of LANGS) {
-      const page = pages[lang] || '';
-      if (page.includes('picks-exception') || page.includes('The Interview'))
-        errors.push(lang + ': picks-exception must not leak into translated pages');
-    }
+    if (!source.includes('src="assets/theinterview-poster.jpg"') || !source.includes('srcset="assets/theinterview-poster.webp"'))
+      errors.push('zh: theinterview 海报 jpg/webp 未引用');
   }
 
   /* ---------- 影片档案：不得照抄线索站「只写剧情片」的说法 ---------- */
@@ -4605,7 +4610,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v41'",
+      "const CACHE = 'why-i-like-korea-v42'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -7042,7 +7047,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v41', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v42', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
@@ -7411,14 +7416,25 @@ const faults = [
     }
   } },
 
-  /* 2026-12-24：《采访（刺杀金正恩）》例外区块被删或备注改错必须判红 */
-  { name: 'The Interview exception block deleted', mutate: s => {
-    const at = s.source.indexOf('<p class="picks-subhead picks-subhead-platform" id="picks-exception">');
-    const end = s.source.indexOf('data-i18n="film.teaser"', at);
-    if (at >= 0 && end > at) s.source = s.source.slice(0, at) + s.source.slice(end);
+  /* 2026-12-24：《采访》标准电影卡不得被删、Netflix ID 不得漂移、国别备注不得抹、独立区块不得回潮 */
+  { name: 'The Interview standard card removed from drama grid', mutate: s => {
+    s.source = s.source.replace(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.theinterview\.label">[\s\S]*?<\/article>\s*/, '');
+  } },
+  { name: 'The Interview Netflix title drifted', mutate: s => {
+    s.source = s.source.replace('https://www.netflix.com/title/70305895', 'https://www.netflix.com/title/00000000');
+    s.pages.en = s.pages.en.replace('https://www.netflix.com/title/70305895', 'https://www.netflix.com/title/00000000');
+    s.dict.en.html['picks.theinterview.actions'] = s.dict.en.html['picks.theinterview.actions']
+      .replace('https://www.netflix.com/title/70305895', 'https://www.netflix.com/title/00000000');
   } },
   { name: 'The Interview note lost US-not-Korea disclaimer', mutate: s => {
-    s.source = s.source.replace('备注：这是美国电影，不是南韩。', '备注：韩国电影。');
+    s.source = s.source.replace('这是美国电影，不是南韩', '这是韩国电影');
+    s.dict.en.html['picks.theinterview.note'] = s.dict.en.html['picks.theinterview.note']
+      .replace('American film, not a South Korean one', 'South Korean film');
+    s.pages.en = s.pages.en.replace('American film, not a South Korean one', 'South Korean film');
+  } },
+  { name: 'picks-exception solo block reintroduced', mutate: s => {
+    s.source = s.source.replace('      <p class="archive-teaser picks-film-teaser reveal">',
+      '      <p class="picks-subhead picks-subhead-platform" id="picks-exception">不是韩国的 · 一个例外</p>\n      <p class="archive-teaser picks-film-teaser reveal">');
   } },
 
   /* 2026-12-07 Service Worker 四语缓存 */
