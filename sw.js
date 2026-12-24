@@ -23,7 +23,7 @@
    2026-12-22: v36 — 首屏弹窗开启时 header 提到遮罩之上，导航一次点击即可直达目标区块，bump 清旧页。
    2026-12-24: v39 — NIKKE 手游卡补挂游戏原声《I FEEL SO ALIVE》（中文 QQ 音乐 / 外文 YouTube），并恢复被友链同步剥离的四语 data-i18n，bump 清旧页。
    */
-const CACHE = 'why-i-like-korea-v43';
+const CACHE = 'why-i-like-korea-v44';
 const PRECACHE = [
   './', './en/', './ja/', './ko/',
   './assets/styles.css', './assets/app.js', './assets/i18n.js', './assets/pinyin.js',

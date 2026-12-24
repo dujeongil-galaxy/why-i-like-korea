@@ -553,6 +553,14 @@ const DRAMA_NOTE = {
   ja: '中国大陸からご覧になる場合は、<a href="https://nfshare.cn/?sid=5rfpUarUEd" target="_blank" rel="noopener noreferrer">こちら</a>（第三者のアカウント共有サービス経由、Netflix 公式窓口ではありません）から Netflix にアクセスできます。',
   ko: '중국 본토 시청자는 <a href="https://nfshare.cn/?sid=5rfpUarUEd" target="_blank" rel="noopener noreferrer">여기</a>(제3자 계정 공유 서비스, Netflix 공식 채널 아님)를 눌러 Netflix에 접속하세요.'
 };
+/* 2026-12-24 按区实查：《采访》Netflix title 70305895 仅中国香港等 6 区上架，
+   美 / 日 / 韩区均无本片（日区 title 页 404）；这三语不挂 Netflix 深链与港区合租入口，
+   红字写本片专属说明（沿用 NO_NF_NOTE_TPL 口径，逐语锁定）。 */
+const THE_INTERVIEW_NO_NF = {
+  en: 'Not on Netflix in this region — this site does not link a Netflix entry; use Amazon Video or Apple TV Store (rent/buy), or Tubi (free with ads) instead (billed by the store in your country).',
+  ja: 'この地域の Netflix には掲載がありません（本站では Netflix の入口を掲載しません）。Sony Pictures Core Amazon Channel または Amazon（レンタル・購入）をご利用ください（お住まいの地域のストアで決済されます）。',
+  ko: '이 지역 Netflix에는 없습니다(本站는 Netflix 入口를 걸지 않습니다). 정식 배급 채널에서 대여·구매 여부를 확인해 주세요(결제·가격은 계정 지역 기준).'
+};
 
 /* 2026-11-27 站长新规：查不到 Netflix 的卡，一律按《医生》卡那条规矩办——
    不挂 Netflix 入口，也不挂第三方合租平台（AFF）入口，红字换成本片专属说明，
@@ -3233,7 +3241,8 @@ function verify(state) {
   }
 
   /* 2026-12-24 站长定：《采访（刺杀金正恩）》按正常电影卡写进「看韩剧」视频区，
-     不单独开「不是韩国的 · 一个例外」区块；挂 Netflix title 70305895，备注写明美国电影非南韩。 */
+     不单独开「不是韩国的 · 一个例外」区块；仅中文页（港区在架）挂 Netflix title 70305895 与港区合租入口，
+     美 / 日 / 韩区 Netflix 无本片，三语只写本片专属无 Netflix 说明；备注写明美国电影非南韩。 */
   {
     const THE_INTERVIEW_NF = 'https://www.netflix.com/title/70305895';
     const NO_SOLO = { zh: '这是美国电影，不是南韩', en: 'American film, not a South Korean one',
@@ -3245,15 +3254,23 @@ function verify(state) {
       const nodes = extractNodes(page);
       const act = nodes['picks.theinterview.actions'] || '';
       const note = nodes['picks.theinterview.note'] || '';
-      if (!act.includes(THE_INTERVIEW_NF)) errors.push(lang + ': theinterview 卡缺 Netflix title 70305895');
-      if (!/pick-link pick-link-sub/.test(act)) errors.push(lang + ': theinterview Netflix 按钮样式漂移');
       if (!act.includes('pick-netflix-note')) errors.push(lang + ': theinterview 缺 Netflix 地区说明');
-      /* 2026-12-24 站长纠正：与其他 Netflix 卡完全同模板，中文港区合租按钮 + 统一 DRAMA_NOTE，禁自创红字。 */
-      if (!act.includes(DRAMA_NOTE[lang]) || !act.includes(AFF_LINK))
-        errors.push(lang + ': theinterview 须与其他 Netflix 卡同模板（合租入口 + 统一红字 DRAMA_NOTE）');
-      if (lang === 'zh' && (!act.includes('aff-label-long') || !act.includes('aff-label-short')
-                            || !act.includes('pick-link pick-link-featured')))
-        errors.push('zh: theinterview 缺港区合租按钮长短标签');
+      if (lang === 'zh') {
+        /* 港区 Netflix 上架（2026-07-30 起，含中文字幕），与其他 Netflix 卡完全同模板。 */
+        if (!act.includes(THE_INTERVIEW_NF)) errors.push('zh: theinterview 卡缺 Netflix title 70305895');
+        if (!/pick-link pick-link-sub/.test(act)) errors.push('zh: theinterview Netflix 按钮样式漂移');
+        if (!act.includes(DRAMA_NOTE.zh) || !act.includes(AFF_LINK))
+          errors.push('zh: theinterview 须与其他 Netflix 卡同模板（合租入口 + 统一红字 DRAMA_NOTE）');
+        if (!act.includes('aff-label-long') || !act.includes('aff-label-short')
+            || !act.includes('pick-link pick-link-featured'))
+          errors.push('zh: theinterview 缺港区合租按钮长短标签');
+      } else {
+        /* 按 README「按区实查、查不到就不挂」：美 / 日 / 韩区 Netflix 无本片，禁挂深链与港区合租入口。 */
+        if (act.includes(THE_INTERVIEW_NF) || act.includes(AFF_LINK) || /pick-link/.test(act))
+          errors.push(lang + ': theinterview 美/日/韩区 Netflix 无本片，禁挂 Netflix 深链与合租入口');
+        if (!act.includes('<p class="pick-netflix-note">' + THE_INTERVIEW_NO_NF[lang] + '</p>'))
+          errors.push(lang + ': theinterview 红字须写本片专属无 Netflix 说明');
+      }
       if (!note.includes(NO_SOLO[lang])) errors.push(lang + ': theinterview note 须写明美国电影、不是南韩');
       if (!/assets\/theinterview-poster\.(jpg|webp)/.test(page))
         errors.push(lang + ': theinterview 海报引用缺失');
@@ -4616,7 +4633,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v43'",
+      "const CACHE = 'why-i-like-korea-v44'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -7053,7 +7070,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v43', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v44', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
@@ -7428,9 +7445,6 @@ const faults = [
   } },
   { name: 'The Interview Netflix title drifted', mutate: s => {
     s.source = s.source.replace('https://www.netflix.com/title/70305895', 'https://www.netflix.com/title/00000000');
-    s.pages.en = s.pages.en.replace('https://www.netflix.com/title/70305895', 'https://www.netflix.com/title/00000000');
-    s.dict.en.html['picks.theinterview.actions'] = s.dict.en.html['picks.theinterview.actions']
-      .replace('https://www.netflix.com/title/70305895', 'https://www.netflix.com/title/00000000');
   } },
   { name: 'The Interview note lost US-not-Korea disclaimer', mutate: s => {
     s.source = s.source.replace('这是美国电影，不是南韩', '这是韩国电影');
@@ -7449,10 +7463,16 @@ const faults = [
         + '<p class="pick-netflix-note">自创红字，不讲规矩。</p>'
         + s.source.slice(end);
     }
-    s.dict.en.html['picks.theinterview.actions'] = '<a class="pick-link pick-link-sub" href="'
-      + 'https://www.netflix.com/title/70305895' + '" target="_blank" rel="noopener noreferrer">Watch on Netflix (subscription)</a>'
-      + '<p class="pick-netflix-note">Custom note.</p>';
-    s.pages.en = s.pages.en.replace(DRAMA_NOTE.en, 'Custom note.');
+  } },
+  { name: 'The Interview Netflix link leaked into non-HK language pages', mutate: s => {
+    for (const lang of LANGS) {
+      const injected = '<a class="pick-link pick-link-sub" href="https://www.netflix.com/title/70305895'
+        + '" target="_blank" rel="noopener noreferrer">Watch on Netflix (subscription)</a>'
+        + '<p class="pick-netflix-note">' + DRAMA_NOTE[lang] + '</p>';
+      s.dict[lang].html['picks.theinterview.actions'] = injected;
+      s.pages[lang] = s.pages[lang].replace(
+        '<p class="pick-netflix-note">' + THE_INTERVIEW_NO_NF[lang] + '</p>', injected);
+    }
   } },
   { name: 'picks-exception solo block reintroduced', mutate: s => {
     s.source = s.source.replace('      <p class="archive-teaser picks-film-teaser reveal">',
