@@ -4584,7 +4584,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v38'",
+      "const CACHE = 'why-i-like-korea-v39'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -4707,6 +4707,29 @@ function verify(state) {
       if (!/Black Survival|黑色幸存者|블랙 서바이벌/.test(nodes['picks.eternalreturn.desc'] || ''))
         errors.push(lang + ': 永恒轮回 desc 须补前身 Black Survival');
     }
+  }
+
+  /* 1d-6. 2026-12-24 NIKKE 游戏原声《I FEEL SO ALIVE》（隶属于游戏，不单开音乐卡）：
+     中文页 QQ 音乐展开后的单曲落地页，外文页官方 YouTube 音源；四语 note 写明归属本作。 */
+  const NIKKE_OST_ZH = 'https://y.qq.com/n/ryqq_v2/songDetail/476695936';
+  const NIKKE_OST_YT = 'https://youtu.be/N1Cn_WNgaGc';
+  const zhNikkeAct = zhNodes['picks.nikke.actions'] || '';
+  if (!zhNikkeAct.includes(NIKKE_OST_ZH))
+    errors.push('zh: NIKKE 卡缺游戏原声 QQ 音乐单曲链接');
+  if (/youtu\.?be|c6\.y\.qq\.com/.test(zhNikkeAct))
+    errors.push('zh: NIKKE 卡不得挂 YouTube 或 QQ 短链');
+  if (!/I FEEL SO ALIVE/.test(zhNodes['picks.nikke.note'] || ''))
+    errors.push('zh: NIKKE note 须写明游戏原声《I FEEL SO ALIVE》');
+  for (const lang of LANGS) {
+    const nikkeNodes = extractNodes(state.pages[lang] || '');
+    const act = nikkeNodes['picks.nikke.actions'] || '';
+    const note = nikkeNodes['picks.nikke.note'] || '';
+    if (!act.includes(NIKKE_OST_YT) || !act.includes('class="pick-link pick-link-sub"'))
+      errors.push(lang + ': NIKKE 卡缺游戏原声 YouTube 副按钮');
+    if (act.includes('y.qq.com') || act.includes('music.163.com'))
+      errors.push(lang + ': NIKKE 卡外文页不得挂大陆通道');
+    if (!/I FEEL SO ALIVE/.test(note))
+      errors.push(lang + ': NIKKE note 须写明游戏原声曲名');
   }
 
   /* 1e. 2026-12-06 N.Flying《Rooftop》推荐卡：四语齐全、独立推荐理由、分区链接、素材。 */
@@ -5612,6 +5635,14 @@ const faults = [
   { name: 'mobile game QooApp channel stripped from Chinese source', mutate: s => {
     s.source = s.source.replace(/data-i18n="picks\.nikke\.actions">[\s\S]*?qoo-app\.com[^"]*"[^>]*>[^<]*<\/a>/,
       'data-i18n="picks.nikke.actions">');
+  } },
+  { name: 'NIKKE game OST QQ link stripped from Chinese source', mutate: s => {
+    s.source = s.source.replace(/<a class="pick-link pick-link-sub" href="https:\/\/y\.qq\.com\/n\/ryqq_v2\/songDetail\/476695936"[^>]*>[^<]*<\/a>/, '');
+  } },
+  { name: 'NIKKE game OST YouTube link stripped from English page', mutate: s => {
+    s.pages.en = s.pages.en.replace(/<a class="pick-link pick-link-sub" href="https:\/\/youtu\.be\/N1Cn_WNgaGc"[^>]*>[^<]*<\/a>/, '');
+    s.dict.en.html['picks.nikke.actions'] = s.dict.en.html['picks.nikke.actions']
+      .replace(/<a class="pick-link pick-link-sub" href="https:\/\/youtu\.be\/N1Cn_WNgaGc"[^>]*>[^<]*<\/a>/, '');
   } },
   { name: 'game imageAlt left untranslated in Japanese', mutate: s => {
     s.dict.ja.attr['picks.liesofp.imageAlt'] = 'Lies of P 游戏海报';
@@ -6958,7 +6989,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v38', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v39', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
