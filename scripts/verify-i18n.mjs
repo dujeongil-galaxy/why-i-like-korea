@@ -377,6 +377,7 @@ const FORBIDDEN_DPRK = ['북한','北韓','北朝鲜','DPRK','North Korea','조�
 const PC_GAME_SLUGS = ['sololeveling', 'stellarblade', 'liesofp', 'blessunleashed', 'eternalreturn', 'pubg'];
 const MOBILE_GAME_SLUGS = ['browndust', 'nikke'];
 const MOMA_MV_YT = 'https://youtu.be/2lTXrUiOhB4';
+const MOMA_ZIONT_YT = 'https://youtu.be/oJYz6XUeLHA';
 const GAME_SLUGS = [...PC_GAME_SLUGS, ...MOBILE_GAME_SLUGS];
 const GAME_IMAGE = {
   sololeveling: 'assets/sololeveling-poster.jpg',
@@ -4604,7 +4605,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v40'",
+      "const CACHE = 'why-i-like-korea-v41'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -4699,6 +4700,27 @@ function verify(state) {
         errors.push(p + ': MV 按钮必须是 pick-link-secondary 附加按钮');
       if (/si=/.test(mvButtons[0] || '')) errors.push(p + ': MV 按钮不得带 si 跟踪');
       if (/i\.y\.qq\.com|songid=/.test(act)) errors.push(p + ': 游戏卡禁挂 QQ 音乐单曲页');
+    }
+    /* 2026-12-24 站长：Zion.T 合作《모마송》Full ver.（2016-07-15）同样隶属《旅游大亨》，
+       四语以 pick-link-secondary 附加按钮挂进游戏卡，note 写明隶属本作，不单开音乐卡。 */
+    {
+      const MOMA_BELONG = { zh: '隶属本作', en: 'belong to this game', ja: '本作所属', ko: '본작 소속' };
+      const ZIONT_RE = /<a class="pick-link pick-link-secondary" href="https:\/\/youtu\.be\/oJYz6XUeLHA"[^>]*>[\s\S]*?<\/a>/;
+      for (const p of ['zh', ...LANGS]) {
+        const html = p === 'zh' ? state.source : (state.pages[p] || '');
+        const act = extractNodes(html)['picks.modoomarble.actions'] || '';
+        const note = extractNodes(html)['picks.modoomarble.note'] || '';
+        const zButtons = act.split('<a').slice(1).filter(a => a.includes(MOMA_ZIONT_YT));
+        if (zButtons.length !== 1)
+          errors.push(p + ': 旅游大亨卡应恰好 1 个 Zion.T 合作 MV 按钮，实际 ' + zButtons.length);
+        if (!/pick-link pick-link-secondary/.test(zButtons[0] || ''))
+          errors.push(p + ': Zion.T MV 按钮必须是 pick-link-secondary 附加按钮');
+        if (/si=/.test(zButtons[0] || '')) errors.push(p + ': Zion.T MV 按钮不得带 si 跟踪');
+        if (!/2016-07-15/.test(act)) errors.push(p + ': Zion.T MV 按钮须写明发行日 2016-07-15');
+        if (!note.includes(MOMA_BELONG[p])) errors.push(p + ': 旅游大亨 note 须写明 MV 隶属本作');
+        if (p !== 'zh' && !state.dict[p].html['picks.modoomarble.actions'].match(ZIONT_RE))
+          errors.push(p + ': i18n.js 字典缺 Zion.T 合作 MV 按钮');
+      }
     }
     /* 中文源禁 YouTube：独岛政治议题卡 + 旅游大亨卡（MV 附加按钮）+ AI 创作视频卡，三个整卡白名单外一律禁挂。 */
     const afterRemove = state.source.replace(DOKDO_CARD_RE, '').replace(MOMA_GAME_CARD_RE_TOP, '').replace(/<article class="pick-card ai-video-card">[\s\S]*?<\/article>/, '').replace(CP_CARD_RE_TOP, '').replace(OC_CARD_RE_TOP, '').replace(BBONGPOP_CARD_RE, '');
@@ -5663,6 +5685,17 @@ const faults = [
     s.pages.en = s.pages.en.replace(/<a class="pick-link pick-link-sub" href="https:\/\/youtu\.be\/N1Cn_WNgaGc"[^>]*>[^<]*<\/a>/, '');
     s.dict.en.html['picks.nikke.actions'] = s.dict.en.html['picks.nikke.actions']
       .replace(/<a class="pick-link pick-link-sub" href="https:\/\/youtu\.be\/N1Cn_WNgaGc"[^>]*>[^<]*<\/a>/, '');
+  } },
+  { name: 'ModooMarble Zion.T collab MV stripped from English page', mutate: s => {
+    const re = /<a class="pick-link pick-link-secondary" href="https:\/\/youtu\.be\/oJYz6XUeLHA"[^>]*>[\s\S]*?<\/a>/;
+    s.pages.en = s.pages.en.replace(re, '');
+    s.dict.en.html['picks.modoomarble.actions'] = s.dict.en.html['picks.modoomarble.actions'].replace(re, '');
+  } },
+  { name: 'ModooMarble note lost MV-belongs-to-this-game disclaimer', mutate: s => {
+    s.source = s.source.replace('下方两个 MV 均隶属本作', '下方两个 MV 与本作无关');
+    s.dict.en.html['picks.modoomarble.note'] = s.dict.en.html['picks.modoomarble.note']
+      .replace('Both MV buttons belong to this game', 'Unrelated MV buttons');
+    s.pages.en = s.pages.en.replace('Both MV buttons belong to this game', 'Unrelated MV buttons');
   } },
   { name: 'game imageAlt left untranslated in Japanese', mutate: s => {
     s.dict.ja.attr['picks.liesofp.imageAlt'] = 'Lies of P 游戏海报';
@@ -7009,7 +7042,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v40', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v41', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
