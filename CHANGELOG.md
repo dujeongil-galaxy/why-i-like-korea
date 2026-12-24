@@ -1,3 +1,11 @@
+## 2026-12-24 · 263362f · 恢复《采访（刺杀金正恩）》推荐条目，备注美国电影非南韩
+
+- 站长改主意「找一下电影《采访（刺杀金正恩）》，我还是想推，备注就是，这是美国电影，不是南韩」，推翻 2026-11-26「该题材本站不再涉及」的旧决定。
+- 从重写前备份 `D:/backup/a-reason-before-rewrite-20261126.bundle` 的 `3725168` 找到原始 `#picks-exception` 区块（中文源独有、无 `data-i18n`、en/ja/ko 三页本来就没有），按原位恢复在 `#picks-learn` 之后、`film.teaser` 之前。
+- 口径按新要求调整：栏目说明由「挂在这里不是推荐，是勘误」改为「站长想推、却被反复错认成韩国作品的电影，国别先写清楚」；条目标题用《采访（刺杀金正恩）》（The Interview）· 美国 · 2014；`learn-item-note` 精确写「备注：这是美国电影，不是南韩。」；简介保留索尼影业出品、英语对白等事实并注明虚构作品不代表本站评价；未挂观看链接。
+- `verify-i18n.mjs` 新增按区断言（区块存在、标题与国别备注不得改、无 `data-i18n`、不得泄漏到三语页）+ 2 条故障注入；`sw.js` CACHE v39→v40，校验脚本两处版本 token 同步。
+- 校验：`VERIFY OK · 1158 nodes / 151 attrs`、`SELF-TEST 654/654`、`FRIEND-CARDS OK · 8 pages`、`verify-readme-i18n 5/5`。踩坑与决策回溯见 [PITFALLS.md](PITFALLS.md) 第 168 条。
+
 ## 2026-12-24 · 7968e08 · NIKKE 游戏原声《I FEEL SO ALIVE》+ 友链四语 i18n 回归修复
 
 - 站长发来 QQ 音乐短链 `https://c6.y.qq.com/base/fcgi-bin/u?__=TNrY8HUdUbNy`，明确「隶属于游戏」并指定本站。展开短链得 `songid=476695936`，QQ 音乐元数据核实为 LEVEL NINE / Cosmograph《I FEEL SO ALIVE》，专辑 `I FEEL SO ALIVE (승리의 여신 : 니케 OST)`，发行 2024-03-14；noembed 核实 YouTube `N1Cn_WNgaGc` 为 LEVEL NINE - Topic 官方音源。

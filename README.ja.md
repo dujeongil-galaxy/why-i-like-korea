@@ -136,4 +136,4 @@ python -m http.server 8000
 
 変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。
 
-直近の1件（`7968e08`）：NIKKE の手游カードにゲーム OST「I FEEL SO ALIVE」（LEVEL NINE / Cosmograph、2024-03-14）を追加（音楽カードは別立てせず）。中国語ページは QQ 音楽の楽曲ページ、他 3 言語は YouTube 公式音源を指し、4 言語の注記に本作の楽曲であることを明記。あわせて友リンク同期で剥がされた 4 言語の `data-i18n` を復元、キャッシュ v39、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。
+直近の1件（`263362f`）：運営者の意向で、中国語ページ限定の「韓国ではない · 一つの例外」欄に『ザ・インタビュー』（The Interview、2014）を復活させ、注記に「これはアメリカ映画であり、韓国映画ではない」と明記。この欄は中国語ページのみで他 3 言語は同期しません。キャッシュ v40、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。

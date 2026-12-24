@@ -1299,3 +1299,10 @@
 - **规则**：每次友链同步后，先比对 `href` 清单是否一致（本轮四页均 35/35 一致），再从最近一次已恢复的提交原样还原四页 `<section id="friend-links">` 区块，绝不手改链接；README 超行数时优先删多余空行，不动正文与四语 URL 计数。
 - **另一个坑**：本 clone 停在 `no branch, rebasing main` 的中断变基状态，直接 commit 会落在 detached HEAD（`7968e08`），push 前必须 `git rebase --quit` → `git branch -f main HEAD` → `git symbolic-ref HEAD refs/heads/main` 挂回 main，否则推不上去。
 - **验收**：`node scripts/verify-i18n.mjs` 输出 `VERIFY OK`（pre-push 钩子用 `timeout 120` 只认这一行，完整自检 650+ 项另需十几分钟），`verify-friend-cards.mjs` 与 `verify-readme-i18n.mjs` 全绿后才 push。
+
+## 168. 当前仓库历史不含 2026-11-26 前的删除现场；恢复旧条目要从重写前 bundle 找
+
+- **现象**：站长要求重新推《采访（刺杀金正恩）》，但 `D:/github-repos/why-i-like-korea` 的 `git log -S "刺杀金正恩" --all` 只命中 `3b4517f`（2026-12-13 全量导入），找不到 2026-11-26 删除该条目的提交与原文；`CHANGELOG.md` 第 1081 行只记了「连小标题、栏目说明一起删」。
+- **原因**：2026-11-26 历史重写（`git filter-branch`）换了 19 条提交哈希，随后 2026-12-13 重新导入成新克隆，旧历史不在当前 `.git` 里。
+- **规则**：涉及 2026-11-26 前的原文恢复，先查 `D:/backup/a-reason-before-rewrite-20261126.bundle`（`git clone` 到 `D:/WorkBuddy-Cache/tmp/` 再 `git log -S`），本轮在 `3725168` 找到原始 `#picks-exception` 区块全文与精确位置。
+- **口径**：旧决定「该题材本站不再涉及」由站长本人明确推翻，恢复时不能照抄旧文案「挂在这里不是推荐，是勘误」，按新备注「这是美国电影，不是南韩」改；该区块是中文源独有、无 `data-i18n`，三语页不得同步，但四语 README「最近一笔」仍须同步且总行数不超过 140。

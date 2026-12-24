@@ -136,4 +136,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent (`7968e08`): added the game OST "I FEEL SO ALIVE" (LEVEL NINE / Cosmograph, 2024-03-14) to the NIKKE mobile game card instead of a separate music card. The Chinese page links to the QQ Music song page and the other three languages to the official YouTube audio; all four notes state that the track belongs to the game. Also restored the four-language `data-i18n` attributes stripped by a friend-links sync; cache v39, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).
+Most recent (`263362f`): at the webmaster's request, restored "The Interview" (2014) in the Chinese-only "Not Korean · One Exception" section, with a note stating it is an American film, not a South Korean one. This block exists only on the Chinese page; the other three languages are unchanged. Cache v40, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).

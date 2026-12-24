@@ -135,5 +135,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔（`7968e08`）：NIKKE 手游卡补挂游戏原声《I FEEL SO ALIVE》（LEVEL NINE / Cosmograph，2024-03-14），不单开音乐卡；中文页挂 QQ 音乐单曲落地页，外文页挂 YouTube 官方音源，四语 note 写明归属本作；同时恢复被友链同步剥离的四语 `data-i18n`，缓存 v39、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔（`263362f`）：按站长改主意恢复中文源「不是韩国的 · 一个例外」里的《采访（刺杀金正恩）》（The Interview，2014），备注写明「这是美国电影，不是南韩」；仅中文页有此区块，三语页不同步，缓存 v40、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
 
