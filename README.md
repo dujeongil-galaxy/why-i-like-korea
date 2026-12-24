@@ -135,5 +135,5 @@ python -m http.server 8000
 
 改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
 
-最近一笔（`56f766e`）：《采访》按 README 细则逐区重做——四页禁 netflix.com 直链、Netflix 只留红字 AFF；美区挂 Prime / Apple TV / YouTube / Google Play 与非 Netflix 订阅、日区挂 Amazon 定額制、港韩查无租买写明渠道；缓存 v45、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
+最近一笔（`3735223`）：《采访》韩版补记 Sony Pictures Korea 以南北关系为由未在韩国正式上映、却未照顾韩国观众合法选择权；四语加「官方链接白名单 + 盗版 token」双闸门防 DMCA 投诉，不挂盗版；缓存 v46、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
 

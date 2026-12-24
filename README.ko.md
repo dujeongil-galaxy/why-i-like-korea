@@ -136,4 +136,4 @@ python -m http.server 8000
 
 변경 사항과 실제 커밋 번호는 [CHANGELOG.md](CHANGELOG.md)를, 겪은 문제는 [PITFALLS.md](PITFALLS.md)를 참조하세요.
 
-가장 최근 항목(`56f766e`): README 세부 규칙에 따라 《인터뷰》를 지역별로 실사해 다시 만들었습니다. 4개 언어 모두 netflix.com 직링크를 금지하고 Netflix는 붉은색 AFF 안내로만 남겼습니다. 미국은 Prime / Apple TV / YouTube / Google Play와 비-Netflix 정액제, 일본은 Amazon 정액제, 홍콩·한국은 확인한 채널을 적고 구매 버튼은 걸지 않았습니다. 캐시 v45, 전체 검증 통과. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.
+가장 최근 항목(`3735223`): 《인터뷰》 한국어 비고에 소니픽처스코리아가 남북 관계를 이유로 한국 정식 개봉을 하지 않으면서 한국 관객의 합법적 선택권은 배려하지 않았다는 내용을 추가했습니다. 4개 언어에 공식 링크 화이트리스트와 불법 복제 토큰 차단 이중 게이트를 적용해 DMCA 신고를 예방하며 불법 복제본은 걸지 않습니다. 캐시 v46, 전체 검증 통과. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.

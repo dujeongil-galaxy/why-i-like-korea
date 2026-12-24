@@ -1,3 +1,9 @@
+## 2026-12-25 · 3735223 · 《采访》韩版补 Sony Pictures Korea 未正式上映备注，四语加防 DMCA 盗版闸门
+
+- 站长确认「南韩不上架这部电影」属实后定：「不挂盗版，防止 DCMA 投诉」，并指定韩文备注原文：`소니픽처스코리아는 ‘남북 관계를 고려했다’는 이유로 이 영화를 한국에서 정식 개봉하지 않았다. 남북 관계는 그렇게 배려하면서, 정작 한국 관객이 합법적으로 볼 선택권은 배려하지 않은 것이다. 부끄러운 줄 알아야 한다. JustWatch, Google Play, YouTube, wavve, TVING, Watcha, Coupang Play, iTunes(KR)를 확인했으나, 한국에서 이용할 수 있는 정식 시청 경로는 확인되지 않았다.`
+- 落地：`assets/i18n.js` `ko` 的 `picks.theinterview.note` 追加上述原文（保留原「不提供、不链接盗版」声明），`node scripts/build-i18n.mjs` 重生成 `ko/index.html`；`verify-i18n.mjs` 新增 `THE_INTERVIEW_KR_NOTE`、`THE_INTERVIEW_ALLOWED_LINKS`（逐区按钮链接 + 红字 AFF）、`THE_INTERVIEW_PIRACY_TOKENS` 双闸门，锁死《采访》卡不挂盗版/未审核链接，并新增 2 条故障注入（删韩文备注、注入盗版下载链接）；`sw.js` CACHE v45→v46（两处 token 同步）；`README-细则.md` 红线与韩区流程补记「只挂合法渠道、防 DMCA」与发行方放弃上映的备注口径。
+- 校验：`VERIFY OK · 1164 nodes / 152 attrs`、`SELF-TEST 663/663`、`FRIENDLINKS OK`、`FRIEND-CARDS OK · 8 pages`、`verify-readme-i18n 5/5`。踩坑见 [PITFALLS.md](PITFALLS.md) 第 174 条。
+
 ## 2026-12-24 · 56f766e · 《采访》按 README 细则逐区重做：四页禁 netflix.com，按区挂当地官方渠道
 
 - 站长否决上一版「只查了 Netflix，违反 README 细则」，要求按中文（港区）/ 英文（美区）/ 日文（日区）/ 韩文（韩区）逐区实查租买与订阅，订阅按钮只挂非 Netflix 平台，Netflix 只留红字 AFF，四页禁 `netflix.com` 直链；查不到必须写明查过哪些渠道。

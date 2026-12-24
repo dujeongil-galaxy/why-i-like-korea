@@ -1344,3 +1344,9 @@
   - `amazon.co.jp/s?k=...&i=instant-video` 被机器人校验拦成错误页；改以 JustWatch JP offers + `watch.amazon.co.jp/detail?gti=...` 商品页为准，并在报告里写明。
   - 红字追加本区说明时，必须**完整保留** `DRAMA_NOTE[lang]` 原文再接新句；把原文的 `）` 改成 `；` 会让 `act.includes(DRAMA_NOTE.zh)` 判红。
 - **机器闸门**：`verify-i18n.mjs` 已按四语逐区锁死链接与按钮数量，断言 `theinterview` 的 `actions` 不含 `netflix.com`、订阅按钮在租买与红字之上；故障注入验证「重挂 Netflix 深链 / 删红字 AFF / 美日订阅漂移」全部判红。
+
+## 174. 防 DMCA 要用「链接白名单 + 盗版 token」双闸门；红字 AFF 自身也含链接，别把白名单写窄
+
+- **现象**：`56f766e` 只锁了《采访》按钮链接与 `netflix.com` 直链，未对卡片内所有 `<a href>` 做白名单；站长明确「不挂盗版，防止 DCMA 投诉」，并要求韩版备注写入 Sony Pictures Korea 以南北关系为由未正式上映、却未给韩国观众合法选择权的事实。
+- **规则**：按区实查的官方/合法渠道才允许出现在卡片里；`verify-i18n.mjs` 对 `theinterview` 的 `actions + note` 全文抽 `href`，逐条比对 `THE_INTERVIEW_ALLOWED_LINKS`（zh=AFF；en=AFF+Prime/Apple/YouTube/Google Play；ja=AFF+Sony JP；ko=AFF），再叠加 `THE_INTERVIEW_PIRACY_TOKENS`（`magnet:` / `torrent:` / `thepiratebay` / `토렌트` / `磁力` / `무료 다운로드` 等）禁词；`THE_INTERVIEW_KR_NOTE` 逐字锁死韩文备注原文。故障注入新增「删韩文备注」「注入盗版下载链接」两条，均须判红。
+- **本轮踩到的坑**：`DRAMA_NOTE[lang]` 三语红字 AFF 说明内部本身就有 `<a href="https://nfshare.cn/?sid=5rfpUarUEd">여기</a>`，白名单初版只给 zh 放了 `AFF_LINK`，导致 en/ja/ko 误报 3 条「白名单外链接」。白名单须覆盖 `act + note` 全文，因此四语都要含 `AFF_LINK`。另外该 AFF 链接属于「Netflix 只留红字 AFF」口径的合租说明，不是 Netflix 直链，与 `netflix.com` 禁令不冲突。

@@ -136,4 +136,4 @@ python -m http.server 8000
 
 Changes and real commit hashes are in [CHANGELOG.md](CHANGELOG.md), pitfalls in [PITFALLS.md](PITFALLS.md).
 
-Most recent (`56f766e`): rebuilt "The Interview" per region per README rules — no netflix.com direct links on any of the four pages, Netflix only as the red AFF note; US lists Prime Video / Apple TV / YouTube / Google Play plus a non-Netflix subscription, JP lists the Amazon subscription channel, HK and KR list the checked channels with no rent/buy buttons; cache v45, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).
+Most recent (`3735223`): the Korean note on "The Interview" now states that Sony Pictures Korea skipped a local release citing inter-Korean relations without giving Korean viewers a legal option; all four pages add an official-link whitelist plus piracy-token gate against DMCA claims, no pirated links; cache v46, all checks pass. See [CHANGELOG.md](./CHANGELOG.md).
