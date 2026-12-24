@@ -3230,6 +3230,26 @@ function verify(state) {
     }
   }
 
+  /* 2026-12-24 站长改主意：《采访（刺杀金正恩）》重新推，仅中文源例外区块，备注锁死国别。 */
+  {
+    const excAt = source.indexOf('<p class="picks-subhead picks-subhead-platform" id="picks-exception">');
+    if (excAt < 0) errors.push('zh: picks-exception section missing (The Interview)');
+    else {
+      const teaserAt = source.indexOf('data-i18n="film.teaser"', excAt);
+      const exc = source.slice(excAt, teaserAt > excAt ? teaserAt : excAt + 1200);
+      if (!exc.includes('《采访（刺杀金正恩）》（The Interview）'))
+        errors.push('zh: picks-exception title lost The Interview');
+      if (!exc.includes('这是美国电影，不是南韩'))
+        errors.push('zh: picks-exception note lost US-not-Korea disclaimer');
+      if (/data-i18n/.test(exc)) errors.push('zh: picks-exception must stay zh-only (no data-i18n)');
+    }
+    for (const lang of LANGS) {
+      const page = pages[lang] || '';
+      if (page.includes('picks-exception') || page.includes('The Interview'))
+        errors.push(lang + ': picks-exception must not leak into translated pages');
+    }
+  }
+
   /* ---------- 影片档案：不得照抄线索站「只写剧情片」的说法 ---------- */
   if (!source.includes(FILM_SECTION)) errors.push('zh: film-note section missing');
   if (source.includes('data-i18n="nav.film"')) errors.push('zh: nav film link must be removed (moved to games teaser)');
@@ -4584,7 +4604,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v39'",
+      "const CACHE = 'why-i-like-korea-v40'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -6989,7 +7009,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v39', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v40', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
@@ -7356,6 +7376,16 @@ const faults = [
       s.pages[lang] = (s.pages[lang] || '')
         .split('amzn1.dv.gti.12b18190-a046-7ce5-2005-7a0dd263ec4a').join('amzn1.dv.gti.3a505a12-509d-4f34-af76-47f0ea441f72');
     }
+  } },
+
+  /* 2026-12-24：《采访（刺杀金正恩）》例外区块被删或备注改错必须判红 */
+  { name: 'The Interview exception block deleted', mutate: s => {
+    const at = s.source.indexOf('<p class="picks-subhead picks-subhead-platform" id="picks-exception">');
+    const end = s.source.indexOf('data-i18n="film.teaser"', at);
+    if (at >= 0 && end > at) s.source = s.source.slice(0, at) + s.source.slice(end);
+  } },
+  { name: 'The Interview note lost US-not-Korea disclaimer', mutate: s => {
+    s.source = s.source.replace('备注：这是美国电影，不是南韩。', '备注：韩国电影。');
   } },
 
   /* 2026-12-07 Service Worker 四语缓存 */
