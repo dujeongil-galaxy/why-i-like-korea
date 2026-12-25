@@ -38,8 +38,10 @@
 2. **中文（港区）**：保留 `https://nfshare.cn/?sid=5rfpUarUEd` AFF 入口；另查港区 Google Play / YouTube Movies（`gl=HK` 商品页）、Apple TV / iTunes（`lookup?id=&country=HK`）、JustWatch `HK` 与港区本地 OTT。有租买渠道才挂当地官方商品页；查无则不挂按钮，红字注明查过哪些渠道。
 3. **英文（美区）**：逐个查 Prime Video / Amazon（`watch.amazon.com/detail?gti=`）、Apple TV（`itunes.apple.com/lookup` + `tv.apple.com/us/movie/...`）、YouTube Movies（oEmbed 作者须为 `YouTube Movies`，并与 Google Play 同 ID 交叉核对）、Google Play（`gl=US` 商品页须出现 Rent / Buy）；非 Netflix 订阅（如 Sony Pictures Core Amazon Channel）挂 `.pick-link-sub` 并标 `subscription`、位置在租买按钮与红字 AFF 之上。
 4. **日文（日区）**：逐个查 Amazon Japan（`watch.amazon.co.jp` + JustWatch `JP`）、YouTube Movies、Apple TV 日区（`lookup&country=JP`），并单列非 Netflix 订阅（如 Sony Pictures Core Amazon チャンネル）。Amazon 站内搜索若被机器人校验拦截，以 JustWatch + 官方 GTI 商品页为准并在报告里写明。
-5. **韩文（韩区）**：逐个查 YouTube、Google Play（`gl=KR`）、wavve、TVING、Watcha、Coupang Play、Apple TV 韩区与 JustWatch `KR`；无当地渠道就不挂按钮，逐条列明查过的渠道。若发行方明确放弃韩国正式上映（如《采访》Sony Pictures Korea 以「남북 관계를 고려했다」为由未在韩国开映），在韩文备注保留该事实与「韩国观众合法选择权」的说明，仍**不挂任何非官方渠道**。
-6. **落地与校验**：每条链接 curl / oEmbed / lookup 复核落地页与商品属性；四语更新 `index.html` + `assets/i18n.js` 后跑 `node scripts/build-i18n.mjs`、`node scripts/verify-i18n.mjs`（含按区断言与故障注入）与 `verify-readme-i18n.mjs` 全绿，同步 bump `sw.js` CACHE 版本与校验脚本 token，README 四语同步后再推。实查样例见《采访》卡（`b38bb75` 之后的按区重做）。
+5. **韩文（韩区）**：逐个查 YouTube、Google Play（`gl=KR`）、wavve、TVING、Watcha、Coupang Play、Apple TV 韩区与 JustWatch `KR`；无当地渠道就不挂按钮，逐条列明查过的渠道。若发行方明确放弃韩国正式上映（如《采访》Sony Pictures Korea 以「남북 관계를 고려했다」为由未在韩国开映），在韩文备注保留该事实与「韩国观众合法选择权」的说明，仍**不挂任何非官方渠道**。站长逐字指定的备注若含 `북한` 等 `FORBIDDEN_DPRK` 词，只对该精确段落豁免，其余位置禁令不动（见 PITFALLS §175）。
+6. **落地与校验**：每条链接 curl / oEmbed / lookup 复核落地页与商品属性；四语更新 `index.html` + `assets/i18n.js` 后跑 `node scripts/build-i18n.mjs`、`node scripts/verify-i18n.mjs`（含按区断言与故障注入）与 `verify-readme-i18n.mjs` 全绿，同步 bump `sw.js` CACHE 版本与校验脚本 token，README 四语同步后再推。实查样例见《采访》卡（`b38bb75` 起按区重做，现行版本 `65a919f`）。
+
+**查询接口避坑速查**（详见 [PITFALLS.md](PITFALLS.md) §173）：① 本机代理下 `itunes.apple.com/search` 对所有词都返回 0，改用 `lookup?id=<已知 ID>&country=<区>` 逐区判定，ID 从 JustWatch / 网页索引取；② `tv.apple.com/<country>/movie/...` 从本机代理一律 404，不能用 curl 状态码判死链，以 iTunes lookup + JustWatch + 索引页交叉核对；③ Google Play 商品页必须带 `gl=<区>`，否则按出口 IP 误判；④ YouTube 付费电影不出现在普通搜索里，用 `youtube.com/oembed` 确认作者 `YouTube Movies` 并与 Google Play 同 ID 交叉核对；⑤ `amazon.co.jp/s?k=...&i=instant-video` 会被机器人校验拦截，改以 JustWatch JP offers + `watch.amazon.co.jp/detail?gti=...` 商品页为准并在报告里写明。
 
 ## 校验脚本完整说明
 
