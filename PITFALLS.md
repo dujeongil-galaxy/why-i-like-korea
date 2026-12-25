@@ -1356,3 +1356,8 @@
 - **现象**：`65a919f` 按站长要求在《采访》韩文备注下方追加「북한 주민이 보려고 하면: 풍선이 집 앞까지 배달해 준다…」一段，直接触发 `verify-i18n.mjs` 原有的 `FORBIDDEN_DPRK = ['북한','北韓','北朝鲜','DPRK','North Korea','조선민주주의인민공화국']` 全局断言（该断言本意是禁止把 DPRK 资源线索写进页面）。
 - **规则**：不能把 `북한` 从 `FORBIDDEN_DPRK` 里删掉，也不能放宽整页检测。做法是：把站长逐字指定的段落定义为常量 `THE_INTERVIEW_KR_NOTE_2`（数组 `.join('<br>')`，与字典 HTML 完全一致），在 `FORBIDDEN_DPRK` 断言里仅对 `ko` 页执行 `page.split(THE_INTERVIEW_KR_NOTE_2).join('')` 后再查禁词；同时新增 `note.includes(THE_INTERVIEW_KR_NOTE_2)` 断言与「删该段须判红」故障注入。这样该段以外任何位置塞入 `북한` 仍判红（自检 `DPRK resource clue injected into Chinese study card` 继续通过）。
 - **防 DMCA 复核**：新增段落含「불법 복제본밖에 볼 수 없게 됐다」是对发行政策的批评，不是盗版引导；`THE_INTERVIEW_PIRACY_TOKENS` 不含该词，链接白名单仍只允许红字 AFF，卡内无新增 `<a href>`。
+
+## 176. 根站友链自动同步会剥掉四语 `data-i18n` 属性，导致全站校验 123 项判红
+
+- **现象**：远端 `cea5ff8`（`chore(friendlinks): 友链区块同步根站真源`，提交信息标「自动生成，请勿手改」）从根站 `friendlinks.json` 同步四语友链区块时，把 `#friend-links` 内所有 `data-i18n` / `data-i18n-aria-label` 属性与 `<span>` 包裹剥掉，29 条链接、5 个分类和 174 个字典键一条没变，却让 `verify-i18n.mjs` 报 123 项（en 友链站名/描述未翻译、中文文案残留；ja 标题未翻译），pre-push 钩子拒推后续提交。
+- **规则**：友链真源同步后必须先跑 `node scripts/verify-i18n.mjs`；若只是剥了 i18n 属性、链接与分类未变，用 `git checkout <同步提交>^ -- index.html en/index.html ja/index.html ko/index.html` 恢复属性即可（内容零丢失），不要手改友链文案。根治需修根站同步脚本，让生成的 `#friend-links` 区块保留 `data-i18n` 键。
