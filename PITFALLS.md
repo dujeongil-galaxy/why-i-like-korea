@@ -1361,4 +1361,4 @@
 
 - **现象**：远端 `cea5ff8`（`chore(friendlinks): 友链区块同步根站真源`，提交信息标「自动生成，请勿手改」）从根站 `friendlinks.json` 同步四语友链区块时，把 `#friend-links` 内所有 `data-i18n` / `data-i18n-aria-label` 属性与 `<span>` 包裹剥掉，29 条链接、5 个分类和 174 个字典键一条没变，却让 `verify-i18n.mjs` 报 123 项（en 友链站名/描述未翻译、中文文案残留；ja 标题未翻译），pre-push 钩子拒推后续提交。
 - **规则**：友链真源同步后必须先跑 `node scripts/verify-i18n.mjs`；若只是剥了 i18n 属性、链接与分类未变，用 `git checkout <同步提交>^ -- index.html en/index.html ja/index.html ko/index.html` 恢复属性即可（内容零丢失），不要手改友链文案。
-- **根治（根站 `ad8d758`）**：根站 `friendlinks.json` 新增 `i18nProfiles`（登记本站字典路径、四语页面映射与 76 处 `data-i18n` 键位），`gen-friendlinks.mjs` 修 `detectI18n()` 的 600 字上限 bug 并按目标语言从本站字典渲染译文，`sync-friendlinks.mjs` 透传 `profile / dict / lang`。本地逐字回归确认四语区块与同步前一致、`patchHtml` 判 `unchanged`，以后真源同步不会再剥键位。
+- **根治（根站 `ad8d758`）**：根站 `friendlinks.json` 新增 `i18nProfiles`（登记本站字典路径、四语页面映射与 76 处 `data-i18n` 键位），`gen-friendlinks.mjs` 修 `detectI18n()` 的 600 字上限 bug 并按目标语言从本站字典渲染译文，`sync-friendlinks.mjs` 透传 `profile / dict / lang`。本地逐字回归确认四语区块与同步前一致、`patchHtml` 判 `unchanged`，以后真源同步不会再剥键位。 全仓排查发现 crab-pain 同类历史遗留（8cfee1b 剥掉 7 处键位），已随根站 `6919756` 一并纳入 i18nProfiles 并恢复四页（crab-pain `db4f5a7`）。
