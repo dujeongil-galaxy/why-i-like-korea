@@ -4825,21 +4825,32 @@ function verify(state) {
           errors.push(p + ': i18n.js 字典缺 Zion.T 合作 MV 按钮');
       }
     }
-    /* 2026-12-26 站长整合：旅游大亨备注补入名字沿革、平台开放模式、宣传曲与停服格局；
-       国服已停运 / 台服由 LINE 运营 / 福利最好的是韩服 三项口径必须写死并四语同步。 */
+    /* 2026-12-26 站长整合：旅游大亨备注覆盖大陆停服 / 台湾地区 LINE 运营 / 韩服福利最优
+       等全部要点，但必须用本站自己的话组织，严禁逐字复制站长口述原句；四语同步。 */
     {
       const zhNoteMoma = extractNodes(state.source)['picks.modoomarble.note'] || '';
-      const needZhMoma = ['国服已停运', '台服由 LINE 运营', '福利最好的是韩服',
-        '모두의마블 for Kakao', "Everybody's Marble", 'N2PLAY', 'CJ E&amp;M',
-        'Netmarble', '天天富翁', '2019 年 8 月停服', 'KakaoTalk', '反面教材',
-        '朴振英（10-18）', 'Zion.T（7-15）', '记下这些不是为它说好话'];
+      const needZhMoma = ['大陆服早已在 2019 年 8 月关停', '台湾地区那边的版本由 LINE 接手经营',
+        '韩国原服最舍得给', '모두의마블 for Kakao', "Everybody's Marble", 'N2PLAY',
+        'CJ E&amp;M', 'Netmarble', '天天富翁', '2019 年 8 月停服', 'KakaoTalk',
+        '朴振英（10-18）', 'Zion.T（7-15）', '并非替它翻案'];
       const missZhMoma = needZhMoma.filter(k => !zhNoteMoma.includes(k));
       if (missZhMoma.length)
         errors.push('zh: 旅游大亨备注缺站长整合要点 -> ' + missZhMoma.join(' / '));
+      if (!/反面教材|反例/.test(zhNoteMoma))
+        errors.push('zh: 旅游大亨备注缺平台反面教材/反例口径');
+      const copyPasteZhMoma = ['国服已停运，台服由 LINE 运营，福利最好的是韩服',
+        '它红起来的那个年代，KakaoTalk 游戏平台是完全开放的接入模式',
+        '写在这里不是替它辩护', '停服的那种游戏，记忆里剩下的往往不是它本身'];
+      const copiedZhMoma = copyPasteZhMoma.filter(k => zhNoteMoma.includes(k));
+      if (copiedZhMoma.length)
+        errors.push('zh: 旅游大亨备注逐字复制站长原话 -> ' + copiedZhMoma.join(' / '));
       const needTransMoma = {
-        en: ['has shut down', 'LINE-operated', 'best perks', "Everybody's Marble", '2019'],
-        ja: ['サービス終了', 'LINE が運営', '特典が最も充実', "Everybody's Marble", '2019 年 8 月'],
-        ko: ['서비스를 종료', 'LINE가 운영', '혜택이 가장', "Everybody's Marble", '2019년 8월']
+        en: ['long gone', 'LINE still looks after', 'most generous events and perks',
+          "Everybody's Marble", '2019'],
+        ja: ['幕を下ろしました', 'LINE が引き継いだ', '一段抜けています',
+          "Everybody's Marble", '2019 年 8 月'],
+        ko: ['문을 닫았습니다', 'LINE이 이어받은', '가장 후합니다',
+          "Everybody's Marble", '2019년 8월']
       };
       for (const p of LANGS) {
         const note = extractNodes(state.pages[p] || '')['picks.modoomarble.note'] || '';
@@ -5824,10 +5835,14 @@ const faults = [
     s.pages.en = s.pages.en.replace('Both MV buttons belong to this game', 'Unrelated MV buttons');
   } },
   { name: 'ModooMarble note lost server-status and perks disclaimer', mutate: s => {
-    s.source = s.source.replace('国服已停运，台服由 LINE 运营，福利最好的是韩服。', '');
+    s.source = s.source.replace('现在想回去玩，大陆服早已在 2019 年 8 月关停，台湾地区那边的版本由 LINE 接手经营，论活动与福利力度还是韩国原服最舍得给。', '');
     s.dict.en.html['picks.modoomarble.note'] = s.dict.en.html['picks.modoomarble.note']
-      .replace('the Korean server has the best perks', '');
-    s.pages.en = s.pages.en.replace('the Korean server has the best perks', '');
+      .replace('and the Korean original is the one that hands out the most generous events and perks', '');
+    s.pages.en = s.pages.en.replace('and the Korean original is the one that hands out the most generous events and perks', '');
+  } },
+  { name: 'ModooMarble note copy-pastes stationmaster wording', mutate: s => {
+    s.source = s.source.replace('现在想回去玩，',
+      '国服已停运，台服由 LINE 运营，福利最好的是韩服。现在想回去玩，');
   } },
   { name: 'game imageAlt left untranslated in Japanese', mutate: s => {
     s.dict.ja.attr['picks.liesofp.imageAlt'] = 'Lies of P 游戏海报';
