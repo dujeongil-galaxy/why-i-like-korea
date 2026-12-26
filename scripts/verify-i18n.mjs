@@ -4825,6 +4825,29 @@ function verify(state) {
           errors.push(p + ': i18n.js 字典缺 Zion.T 合作 MV 按钮');
       }
     }
+    /* 2026-12-26 站长整合：旅游大亨备注补入名字沿革、平台开放模式、宣传曲与停服格局；
+       国服已停运 / 台服由 LINE 运营 / 福利最好的是韩服 三项口径必须写死并四语同步。 */
+    {
+      const zhNoteMoma = extractNodes(state.source)['picks.modoomarble.note'] || '';
+      const needZhMoma = ['国服已停运', '台服由 LINE 运营', '福利最好的是韩服',
+        '모두의마블 for Kakao', "Everybody's Marble", 'N2PLAY', 'CJ E&amp;M',
+        'Netmarble', '天天富翁', '2019 年 8 月停服', 'KakaoTalk', '反面教材',
+        '朴振英（10-18）', 'Zion.T（7-15）', '记下这些不是为它说好话'];
+      const missZhMoma = needZhMoma.filter(k => !zhNoteMoma.includes(k));
+      if (missZhMoma.length)
+        errors.push('zh: 旅游大亨备注缺站长整合要点 -> ' + missZhMoma.join(' / '));
+      const needTransMoma = {
+        en: ['has shut down', 'LINE-operated', 'best perks', "Everybody's Marble", '2019'],
+        ja: ['サービス終了', 'LINE が運営', '特典が最も充実', "Everybody's Marble", '2019 年 8 月'],
+        ko: ['서비스를 종료', 'LINE가 운영', '혜택이 가장', "Everybody's Marble", '2019년 8월']
+      };
+      for (const p of LANGS) {
+        const note = extractNodes(state.pages[p] || '')['picks.modoomarble.note'] || '';
+        const miss = needTransMoma[p].filter(k => !note.includes(k));
+        if (miss.length)
+          errors.push(p + ': 旅游大亨备注未同步停服/LINE/韩服福利口径 -> ' + miss.join(' / '));
+      }
+    }
     /* 中文源禁 YouTube：独岛政治议题卡 + 旅游大亨卡（MV 附加按钮）+ AI 创作视频卡，三个整卡白名单外一律禁挂。 */
     const afterRemove = state.source.replace(DOKDO_CARD_RE, '').replace(MOMA_GAME_CARD_RE_TOP, '').replace(/<article class="pick-card ai-video-card">[\s\S]*?<\/article>/, '').replace(CP_CARD_RE_TOP, '').replace(OC_CARD_RE_TOP, '').replace(BBONGPOP_CARD_RE, '');
     for (const link of ['https://youtu.be/', 'youtube.com/watch'])
@@ -5799,6 +5822,12 @@ const faults = [
     s.dict.en.html['picks.modoomarble.note'] = s.dict.en.html['picks.modoomarble.note']
       .replace('Both MV buttons belong to this game', 'Unrelated MV buttons');
     s.pages.en = s.pages.en.replace('Both MV buttons belong to this game', 'Unrelated MV buttons');
+  } },
+  { name: 'ModooMarble note lost server-status and perks disclaimer', mutate: s => {
+    s.source = s.source.replace('国服已停运，台服由 LINE 运营，福利最好的是韩服。', '');
+    s.dict.en.html['picks.modoomarble.note'] = s.dict.en.html['picks.modoomarble.note']
+      .replace('the Korean server has the best perks', '');
+    s.pages.en = s.pages.en.replace('the Korean server has the best perks', '');
   } },
   { name: 'game imageAlt left untranslated in Japanese', mutate: s => {
     s.dict.ja.attr['picks.liesofp.imageAlt'] = 'Lies of P 游戏海报';
