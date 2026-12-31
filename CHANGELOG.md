@@ -1,3 +1,12 @@
+## 2027-01-01 · 4481d79 · 1theK 与 MelOn 合并为左右结构平台合卡
+
+- 站长截图反馈两张 K-POP 平台卡上下摞着「太乱了」：合并成一张 `platform-duo-card` 合卡（`picks.1thek.label` 做卡标签），卡内 `.platform-duo` 两栏——左 1theK「看」入口、右 MelOn「听」入口，各栏封面（platform-cover，360px 上限不变）+ 标题 + 描述 + 为什么推荐 + 按钮 + 备注。1theK 附页 `#1thek-note` 移到合卡之后（点「附页」按钮就地展开），仍锁在端游之前。
+- CSS：`assets/styles.css` 新增 `.platform-duo`（宽屏 `1fr 1fr` 网格、gap 32px），`@media (max-width: 720px)` 收回单列。
+- 字典：`picks.melon.label` 三语键随独立卡取消而删除（其余 melon 键原样复用，字典零新增）；`build-i18n.mjs` 重建 en/ja/ko（1163 nodes / 152 attrs）。
+- 校验同步（`verify-i18n.mjs`）：① platform-cover 断言改为「合卡内须同时有两张 platform-cover 封面」；② MelOn 区块重写——合卡须在独岛卡之后、附页之前，附页在合卡之后、端游之前，合卡内 1theK 栏在左 MelOn 栏在右，MelOn 栏外链锁定 melon.com；③ K-pop 区「为什么推荐」普查改为按 slug 的 why 键直接提取（合卡内按 article 边界匹配会错抓 1theK 的 why）；④ 故障注入两条换新——MelOn 栏整栏删除判红、左右两栏对调（title 键互换）判红。`picks.melon.label` 从三语字典删除后 key-set 校验通过。
+- `sw.js` `CACHE` v49 → v50（HTML/CSS 变更 bump 清旧页），verify 的 SW token 与故障注入字符串同步。
+- 校验：`verify-i18n.mjs` VERIFY OK（1163 nodes / 152 attrs，含全部故障注入）、`verify-friendlinks.mjs` OK、`verify-friend-cards.mjs` OK · 8 pages、`verify-readme-i18n.mjs` VERIFY OK（5/5 故障注入）全绿后才提交。
+
 ## 2027-01-01 · 86750b1 · AI 视频卡挪进常规音乐区
 
 - 站长指令「扔进常规音乐区」：`ai-video-card`（조선힙스터《도포자락 Flow》）原先是 grid 外独立卡（独岛卡之后、1theK 平台卡之前），现挪进 `#picks-kpop` 常规音乐网格，按发行日降序排在永卓（2026-09-15）与 한그루브（2026-04-08）之间（本曲 2026-04-28）。卡体 `ai-video-card` class 保留，360px 缩图 CSS 与 AI 徽标不受影响。
