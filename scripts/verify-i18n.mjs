@@ -1200,13 +1200,12 @@ function verify(state) {
      同属 grid 外独立卡，一起缩到 360px，避免换区后又嫌大。 */
   if (!/\.gta-army-card\s+\.pick-image-poster,\s*\.ai-video-card\s+\.pick-image-poster\s*\{[^}]*width:\s*min\(360px,\s*100%\)/.test(state.css))
     errors.push('css: GTA / AI 独立卡封面须缩到 min(360px, 100%)，不许铺满整卡');
-  const platformCoverRe = /<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.(1thek|melon)\.label">[\s\S]*?<img class="pick-image pick-image-poster([^"]*)"/g;
-  const platformCovers = [...source.matchAll(platformCoverRe)];
-  if (platformCovers.length !== 2)
-    errors.push('zh: 1theK / MelOn 两张平台卡都须有 platform-cover 标记（实际 ' + platformCovers.length + '）');
-  for (const m of platformCovers) {
-    if (!/\bplatform-cover\b/.test(m[2])) errors.push('zh: ' + m[1] + ' 卡缺 platform-cover class');
-  }
+  /* 2027-01-01 站长截图反馈两张平台卡上下摞着太乱：合并为一张左右结构合卡
+     （platform-duo-card），合卡内须同时带 1theK + MelOn 两张 platform-cover 封面。 */
+  const duoCardRe = /<article class="pick-card platform-duo-card">[\s\S]*?<\/article>/;
+  const duoCardCovers = ((source.match(duoCardRe) || [])[0] || '').match(/class="pick-image pick-image-poster platform-cover"/g) || [];
+  if (duoCardCovers.length !== 2)
+    errors.push('zh: 平台合卡须同时带 1theK + MelOn 两张 platform-cover 封面（实际 ' + duoCardCovers.length + '）');
   for (const lang of LANGS) {
     const page = pages[lang] || '';
     if (!page.includes(LYRICS_YT_URL)) errors.push(lang + ': 独岛卡缺原视频 YouTube 链接');
@@ -3461,40 +3460,46 @@ function verify(state) {
   checkOfficialPCGames(state, errors);
 
   /* 2026-12-01 站长：1theK 下方新增 MelOn 平台卡（Kakao 系，MelOn 管听 / 1theK 管看）。
-     MelOn 卡在 1theK 附页之后、端游之前；官网链接锁定 melon.com；封面用官方 logo。
-     网易云合作只写在 1theK 卡备注，不得写到 MelOn 卡（站长 2026-12-01 明确）。 */
+     2027-01-01 站长截图反馈两卡上下摞着太乱：合并成一张左右结构合卡（左 1theK、右 MelOn）。
+     合卡在独岛卡之后、1theK 附页之前；附页在合卡之后、端游之前。
+     MelOn 官网链接锁定 melon.com；封面用官方 logo。
+     网易云合作只写在 1theK 栏备注，不得写到 MelOn 栏（站长 2026-12-01 明确）。 */
   const MELON_SITE = 'https://www.melon.com/';
   const MELON_COVER = 'assets/melon-logo.jpg';
   const MELON_NETEASE = {
     zh: '网易云音乐', en: 'NetEase Cloud Music', ja: '網易雲音楽', ko: 'NetEase Cloud Music'
   };
-  const melonAt = source.indexOf('data-i18n="picks.melon.label"');
+  const duoCardRe2 = /<article class="pick-card platform-duo-card">[\s\S]*?<\/article>/;
+  const duoCard2 = (source.match(duoCardRe2) || [])[0] || '';
+  if (!duoCard2) {
+    errors.push('zh: K-POP 平台合卡缺失');
+  } else {
+    const oneThekTitleAt = duoCard2.indexOf('data-i18n="picks.1thek.title"');
+    const melonTitleAt = duoCard2.indexOf('data-i18n="picks.melon.title"');
+    if (!(oneThekTitleAt >= 0 && melonTitleAt > oneThekTitleAt))
+      errors.push('zh: 合卡内须 1theK 栏在左、MelOn 栏在右');
+    const melonCol = duoCard2.slice(duoCard2.lastIndexOf('<div class="platform-col">', melonTitleAt));
+    const melonHrefs = [...melonCol.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+    if (melonHrefs.length !== 1 || melonHrefs[0] !== MELON_SITE)
+      errors.push('zh: MelOn 栏外链必须锁定官网 https://www.melon.com/');
+    if (!melonCol.includes('src="' + MELON_COVER + '"'))
+      errors.push('zh: MelOn 栏缺官方 logo 封面');
+  }
+  const duoAt = source.indexOf('class="pick-card platform-duo-card"');
+  const dokAt2 = source.indexOf('class="pick-card dokdo-card"');
   const oneThekNoteAt = source.indexOf('id="1thek-note"');
   const pcSubAt = source.indexOf('class="picks-subhead picks-subhead-platform" data-i18n="nav.picks.game.pc"');
-  if (melonAt < 0) errors.push('zh: MelOn 平台卡缺失');
-  if (melonAt >= 0 && (melonAt < oneThekNoteAt || melonAt > pcSubAt))
-    errors.push('zh: MelOn 卡必须在 1theK 附页之后、端游之前');
-  if (!source.includes('src="' + MELON_COVER + '"')) errors.push('zh: MelOn 卡缺官方 logo 封面');
+  if (!(dokAt2 >= 0 && dokAt2 < duoAt && duoAt < oneThekNoteAt && oneThekNoteAt < pcSubAt))
+    errors.push('zh: 平台合卡须在独岛卡之后，1theK 附页在合卡之后、端游之前');
   if (!fs.existsSync(path.join(ROOT, MELON_COVER))) errors.push('picks: MelOn logo 文件缺失');
-  const melonCardRe = /<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.melon\.label">[\s\S]*?<\/article>/;
-  const melonCard = (source.match(melonCardRe) || [])[0] || '';
-  if (!melonCard) {
-    errors.push('zh: MelOn 卡结构缺失');
-  } else {
-    const melonHrefs = [...melonCard.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
-    if (melonHrefs.length !== 1 || melonHrefs[0] !== MELON_SITE)
-      errors.push('zh: MelOn 卡外链必须锁定官网 https://www.melon.com/');
-    if (/class="pick-poster-row"/.test(melonCard) === false)
-      errors.push('zh: MelOn 卡必须复用标准两栏结构');
-  }
   for (const lang of LANGS.concat(['zh'])) {
     const p = lang === 'zh' ? source : (state.pages[lang] || '');
-    const labelKey = 'picks.melon.label';
+    const titleKey = 'picks.melon.title';
     const d = state.dict[lang];
     const nodes = extractNodes(p);
-    if (!nodes[labelKey]) errors.push(lang + ': MelOn 卡文案缺失');
+    if (!nodes[titleKey]) errors.push(lang + ': MelOn 栏文案缺失');
     if (lang !== 'zh') {
-      for (const suffix of ['.label', '.title', '.desc', '.actions', '.note', '.imageCredit']) {
+      for (const suffix of ['.title', '.desc', '.actions', '.note', '.imageCredit']) {
         if (!(d.html || {})['picks.melon' + suffix]) errors.push(lang + ': MelOn 字典键缺失 -> ' + suffix);
       }
       if (!(d.attr || {})['picks.melon.imageAlt']) errors.push(lang + ': MelOn imageAlt 缺失');
@@ -4708,7 +4713,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v49'",
+      "const CACHE = 'why-i-like-korea-v50'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -5114,11 +5119,13 @@ function verify(state) {
       const region = source.slice(kStart, kEnd);
       const found = [...region.matchAll(/data-i18n="picks\.([a-z0-9]+)\.label"/g)].map(m => m[1]);
       for (const slug of WHY_SLUGS) {
-        if (!found.includes(slug)) { errors.push('zh: ' + slug + ' card missing from music grid'); continue; }
-        const cardRe = new RegExp('<article[^>]*>[\\s\\S]*?data-i18n="picks\\.' + slug +
-          '\\.label"[\\s\\S]*?<\\/article>');
-        const card = (region.match(cardRe) || [])[0] || '';
-        const why = (card.match(/<p class="pick-why" data-i18n="picks\.[a-z0-9]+\.why">([\s\S]*?)<\/p>/) || [])[1] || '';
+        /* 2027-01-01 起 1theK + MelOn 合为一张左右结构合卡：melon 无独立 label，
+           改按 why 键认卡；why 段落直接按 slug 键在区域内提取，不再依赖 article 边界
+           （合卡里按 article 匹配会错抓 1theK 的 why）。 */
+        const hasCard = found.includes(slug) || region.includes('data-i18n="picks.' + slug + '.why"');
+        if (!hasCard) { errors.push('zh: ' + slug + ' card missing from music grid'); continue; }
+        const why = (region.match(new RegExp('<p class="pick-why" data-i18n="picks\\.' + slug +
+          '\\.why">([\\s\\S]*?)<\\/p>')) || [])[1] || '';
         if (!why) errors.push('zh: ' + slug + ' must carry a .pick-why paragraph');
         else if (!why.includes('<strong>为什么推荐</strong>'))
           errors.push('zh: ' + slug + ' why label missing');
@@ -6713,15 +6720,17 @@ const faults = [
     const mm = s.source.match(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.minty\.label">[\s\S]*?<\/article>\s*/);
     if (gm && mm) s.source = s.source.replace(gm[0], '').replace(mm[0], mm[0] + gm[0]);
   } },
-  { name: 'MelOn card removed from Chinese source', mutate: s => {
-    s.source = s.source.replace(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.melon\.label">[\s\S]*?<\/article>\s*/, '');
+  { name: 'MelOn column removed from platform duo card', mutate: s => {
+    const t = s.source.indexOf('data-i18n="picks.melon.title"');
+    if (t < 0) return;
+    const cs = s.source.lastIndexOf('<div class="platform-col">', t);
+    const ce = s.source.indexOf('</article>', t);
+    s.source = s.source.slice(0, cs) + s.source.slice(ce);
   } },
-  { name: 'MelOn card moved before 1theK appendix', mutate: s => {
-    const mc = s.source.match(/<article class="pick-card">\s*<p class="pick-card-label" data-i18n="picks\.melon\.label">[\s\S]*?<\/article>\s*/);
-    if (mc) {
-      s.source = s.source.replace(mc[0], '').replace('<section class="one-thek-note" id="1thek-note">',
-        mc[0] + '<section class="one-thek-note" id="1thek-note">');
-    }
+  { name: 'platform duo columns swapped (MelOn ahead of 1theK)', mutate: s => {
+    s.source = s.source.replace('data-i18n="picks.1thek.title"', 'data-i18n="picks.__duo__.title"')
+      .replace('data-i18n="picks.melon.title"', 'data-i18n="picks.1thek.title"')
+      .replace('data-i18n="picks.__duo__.title"', 'data-i18n="picks.melon.title"');
   } },
   { name: 'MelOn official site link swapped to a search page', mutate: s => {
     s.source = s.source.replace('href="https://www.melon.com/"', 'href="https://www.melon.com/search/"');
@@ -7189,7 +7198,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v49', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v50', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');

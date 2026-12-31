@@ -691,6 +691,12 @@ html[lang="ko"] .section-kicker, html[lang="ko"] .reason-en { font-family: var(-
 /* K-POP 平台卡（1theK / MelOn）：同 Dokdo，横图铺满约 700px 太抢眼，
    站长 2026-12-03 指出「还是那么大」——一并缩成 360px。 */
 .pick-image-poster.platform-cover { width: min(360px, 100%); }
+/* 2027-01-01 站长截图反馈：1theK 与 MelOn 两张平台卡上下摞着「太乱了」——
+   合并成一张左右结构合卡（左 1theK 管看 / 右 MelOn 管听），宽屏两栏、720px 以下收回单列。 */
+.platform-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 18px; }
+.platform-duo .platform-col { min-width: 0; }
+.platform-duo .platform-col > .pick-title { margin-top: 14px; }
+@media (max-width: 720px) { .platform-duo { grid-template-columns: 1fr; gap: 26px; } }
 /* 站长 2026-12-06 截图反馈：GTA 국군 独立卡横图铺满整卡「太大了」；
    도깨비비트 AI 视频卡同属 grid 外独立卡，一起缩到 360px，避免换区后又嫌大。 */
 .gta-army-card .pick-image-poster,
