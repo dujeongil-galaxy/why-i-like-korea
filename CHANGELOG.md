@@ -1,3 +1,11 @@
+## 2027-01-01 · 812a544 · 友链真源同步欠账修复：四语字典补键、友链块重渲、README 同构精简
+
+- 背景：根仓友链自动同步（bb637c6 等）把社会类扩到 14 站、数据类 4 站后，本站校验欠账爆发：`verify-i18n.mjs` 13 项红（`fl_cat_note_4/14` 缺、`fl_cat_note_6/10` 残留、formulas 卡中文描述漏进译文页、README 超 140 行）+ `verify-readme-i18n.mjs` 6 项红（en/ja/ko README 缺友链段）。
+- 字典：`assets/i18n.js` en/ja/ko 删 `fl_cat_note_6/10`、补 `fl_cat_note_4/14`，新增 `friendLinks.formulas.desc` 三语译文（1164 nodes / 152 attrs）。
+- 友链块：按根仓 `gen-friendlinks.mjs` 渲染器（sync 同款逻辑）重渲四语友链块，formulas 卡 desc 补 data-i18n；根仓真源 `friendlinks.json` 同步登记 `i18nProfiles.why-i-like-korea.sites.investment-formulas.desc` 与 `readmeMaxLines: 140`（防同步再撑爆 README）。
+- README：四语同构精简（文件结构摘要化、提交身份并入本地预览与部署节，SEO/附页压缩），en/ja/ko 末尾补四分类友链段；四份 README 16 节 / 37 链接 / 2 围栏 / 6 表行一致，中文 README 恰 140 行。
+- 校验：`verify-i18n.mjs` VERIFY OK、`verify-readme-i18n.mjs` VERIFY OK（含 5/5 故障注入）、`verify-friend-cards.mjs` OK。
+
 ## 2027-01-01 · 8974c07 · 首页新增背景音乐《云华歌行》；年龄下拉补 2027
 
 - 按站长要求给首页加 BGM：新增 `assets/yunhua-gexing-bgm.mp3`（洛天依 / 言和 / 网易阴阳师手游《云华歌行》）与 `assets/bgm.js` 单实例播放器（设计参照双休购首页 BGM：手机端左下角常驻悬浮按钮点一下开 / 关，桌面端不显示图标；期望状态存 `localStorage['korea-bgm']`，只有点按钮才写；pagehide 只暂停不改状态，pageshow / 标签页重新可见时恢复；被拦截时首个用户手势补播），`index.html` 挂 `<script src="assets/bgm.js?v=1" defer>`，`build-i18n.mjs` 重建 en/ja/ko 自动带 `../` 前缀；`bgm.js` 按 `location.pathname` 判定 `/en|ja|ko/` 取 `../assets/yunhua-gexing-bgm.mp3`，aria-label 按 `<html lang>` 四语切换。
