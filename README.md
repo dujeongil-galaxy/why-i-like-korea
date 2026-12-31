@@ -177,6 +177,8 @@ python -m http.server 8000
 - [深圳“网约车拒绝逆行”争议： 交警核查后的后续](https://dujeongil-galaxy.github.io/shenzhen-wrong-way-case/)
 - [宗教治国与女性地位](https://dujeongil-galaxy.github.io/theocracy-and-women/)
 - [HPV疫苗：家长签字拒绝后学校仍施压](https://dujeongil-galaxy.github.io/hpv-vaccine-school-pressure/)
+- [致 你](https://dujeongil-galaxy.github.io/workbuddy-to-you-2026/)
+- [05后女生的隐私与消费观](https://dujeongil-galaxy.github.io/privacy-and-consumption/)
 
 ### 数据 · 观察 · 随笔
 
