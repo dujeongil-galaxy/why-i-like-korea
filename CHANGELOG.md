@@ -1,3 +1,11 @@
+## 2027-01-01 · 86750b1 · AI 视频卡挪进常规音乐区
+
+- 站长指令「扔进常规音乐区」：`ai-video-card`（조선힙스터《도포자락 Flow》）原先是 grid 外独立卡（独岛卡之后、1theK 平台卡之前），现挪进 `#picks-kpop` 常规音乐网格，按发行日降序排在永卓（2026-09-15）与 한그루브（2026-04-08）之间（本曲 2026-04-28）。卡体 `ai-video-card` class 保留，360px 缩图 CSS 与 AI 徽标不受影响。
+- 排序校验同步：`verify-i18n.mjs` 的 `SORT_RULES.music.order` 在 `youngtak` 与 `hangroove` 之间插入 `aivideo`，`year.aivideo: 2026`、`MUSIC_DATE.aivideo: '2026-04-28'`（`MUSIC_DATE_TEXT` 不动，避免逐字断言扩大面）。
+- `sw.js` `CACHE` `why-i-like-korea-v48` → `v49`（HTML 变更 bump 清旧页），`verify-i18n.mjs` 的 SW token 与「SW cache bumped back to v11」故障注入字符串同步改 v49。
+- 四语页面：`build-i18n.mjs` 重建 en/ja/ko（1164 translated nodes / 152 attrs），四语网格同步变位。
+- 校验：`verify-i18n.mjs` VERIFY OK、`verify-friendlinks.mjs` OK、`verify-friend-cards.mjs` OK · 8 pages、`verify-readme-i18n.mjs` VERIFY OK（5/5 故障注入）全绿后才提交；推前复核一次。
+
 ## 2027-01-01 · 812a544 · 友链真源同步欠账修复：四语字典补键、友链块重渲、README 同构精简
 
 - 背景：根仓友链自动同步（bb637c6 等）把社会类扩到 14 站、数据类 4 站后，本站校验欠账爆发：`verify-i18n.mjs` 13 项红（`fl_cat_note_4/14` 缺、`fl_cat_note_6/10` 残留、formulas 卡中文描述漏进译文页、README 超 140 行）+ `verify-readme-i18n.mjs` 6 项红（en/ja/ko README 缺友链段）。
