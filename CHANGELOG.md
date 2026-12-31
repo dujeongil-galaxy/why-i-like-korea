@@ -1,3 +1,10 @@
+## 2027-01-01 · 8974c07 · 首页新增背景音乐《云华歌行》；年龄下拉补 2027
+
+- 按站长要求给首页加 BGM：新增 `assets/yunhua-gexing-bgm.mp3`（洛天依 / 言和 / 网易阴阳师手游《云华歌行》）与 `assets/bgm.js` 单实例播放器（设计参照双休购首页 BGM：手机端左下角常驻悬浮按钮点一下开 / 关，桌面端不显示图标；期望状态存 `localStorage['korea-bgm']`，只有点按钮才写；pagehide 只暂停不改状态，pageshow / 标签页重新可见时恢复；被拦截时首个用户手势补播），`index.html` 挂 `<script src="assets/bgm.js?v=1" defer>`，`build-i18n.mjs` 重建 en/ja/ko 自动带 `../` 前缀；`bgm.js` 按 `location.pathname` 判定 `/en|ja|ko/` 取 `../assets/yunhua-gexing-bgm.mp3`，aria-label 按 `<html lang>` 四语切换。
+- 跨年续期：四个年龄弹窗的年份下拉止于 2026，`verify-i18n.mjs` 按当前年份（2027）断言导致 `zh/en/ja/ko` 全红；在 `index.html` 四处 `<option value="2026">` 后补 `2027` 并重建三语页。
+- `sw.js` `CACHE` 由 `why-i-like-korea-v47` 升到 `why-i-like-korea-v48`（HTML 变更须 bump 清旧页），`verify-i18n.mjs` 的 SW token 与故障注入字符串同步改 v48。
+- 校验：`build-i18n.mjs` 重建、`verify-i18n.mjs` VERIFY OK（1163 nodes / 152 attrs）、`verify-friend-cards.mjs`、`verify-readme-i18n.mjs` 全绿。
+
 ## 2026-12-25 · 65a919f · 《采访》韩版备注追加「气球送片 / 韩国观众合法选片权」评论
 
 - 站长要求在上一轮韩文备注下面直接追加以下原文（逐字照录）：
