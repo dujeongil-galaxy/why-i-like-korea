@@ -32,7 +32,6 @@
 - **언어마다 JSON-LD 하나**(`WebSite`): `inLanguage` / `url` / `keywords`를 각각 현지화하며 언어를 섞지 않습니다.
 - **`sitemap.xml`**에 4개 언어 + `hreflang`(`x-default` 포함)을 수록하고, `robots.txt`가 이를 가리킵니다. 네 페이지 head 모두 `<link rel="sitemap">`을 갖습니다.
 - 2026-12-04에 저장소 이름을 `why-i-like-korea`(으)로 변경하고, 도메인 접미사와 4개 언어의 canonical / og:url / hreflang을 동기화했습니다. 이전 slug가 되살아나는 것은 검증 주입으로 차단합니다.
-- AI 요약에 포함될지는 검색 엔진이 결정하며, 사이트에서는 구조화 데이터, 키워드, 진입점만 탄탄하게 만듭니다.
 
 **중국어 원문은 삭제하지 않았고, 두 번째 사본으로 복제하지도 않았습니다**: `index.html`이 유일한 중국어 원본 문안이며, 중국어 페이지는 여전히 기본 홈 페이지입니다.
 
@@ -49,9 +48,7 @@
 
 ## 부록: 거의 찾을 뻔한 오래된 신문
 
-'추가 읽기' 뒤, 푸터 앞에 배치하며 책 끝에 끼워 넣은 신문 스크랩처럼 **위의 네 가지 이유에 포함되지 않습니다**. '추가 읽기' 끝에 사이트 내 링크 한 줄이 이를 가리킵니다.
-
-이 스크랩은 **사이트 운영자 본인이 AI에게 보낸 것**이며, 이미지 `assets/clipping-hkcd.jpg`는 원 그대로 보존했습니다(수정하지 않았고 출처와 저작권을 표기). 페이지에는 이 화면에서 확인할 수 있는 범위만 명확히 적었습니다. 캡처는 제목에서 끝나고 본문은 포함되지 않았으며 이미지에 명시적 게시 날짜도 없습니다. 같은 주제의 공개 보도 보관 링크 세 개를 덧붙였으나 단서일 뿐입니다. 페이지는 2026-11-13 기준 접근 가능 상태를 항목별로 표기했습니다(人民网, 山西新闻网는 접근 불가, 凤凰网만 정상적으로 읽을 수 있음). 접근 불가한 링크는 삭제하지 않고 단서로 남겼습니다. 4개 언어의 문구는 제목을 그대로 옮기지 않고, 사건을 평가하지 않으며, 대신 결론을 내리지도 않습니다. 또한 '세부 내용을 확인하지 않으며, 그 표현을 보증하지 않고, 어떤 입장도 대변하지 않는다'고 명확히 밝혔습니다. 부록 서두는 4개 언어 모두 귀속 관계가 '사이트 운영자 → AI'임을 통일되게 밝혔습니다(`站长给 AI 的` / `gave this screenshot to the AI` / `AI に渡した` / `AI에게 건넨`). 1인칭 '나'는 쓰지 않습니다. 웹페이지는 사이트 운영자 본인이 말하는 것이 아니기 때문입니다.
+'추가 읽기' 뒤, 푸터 앞에 배치하며 책 끝에 끼워 넣은 신문 스크랩처럼 **위의 네 가지 이유에 포함되지 않습니다**. '추가 읽기' 끝에 사이트 내 링크 한 줄이 이를 가리킵니다.이 스크랩은 **사이트 운영자 본인이 AI에게 보낸 것**이며, 이미지 `assets/clipping-hkcd.jpg`는 원 그대로 보존했습니다(수정하지 않았고 출처와 저작권을 표기). 페이지에는 이 화면에서 확인할 수 있는 범위만 명확히 적었습니다. 캡처는 제목에서 끝나고 본문은 포함되지 않았으며 이미지에 명시적 게시 날짜도 없습니다. 같은 주제의 공개 보도 보관 링크 세 개를 덧붙였으나 단서일 뿐입니다. 페이지는 2026-11-13 기준 접근 가능 상태를 항목별로 표기했습니다(人民网, 山西新闻网는 접근 불가, 凤凰网만 정상적으로 읽을 수 있음). 접근 불가한 링크는 삭제하지 않고 단서로 남겼습니다. 4개 언어의 문구는 제목을 그대로 옮기지 않고, 사건을 평가하지 않으며, 대신 결론을 내리지도 않습니다. 또한 '세부 내용을 확인하지 않으며, 그 표현을 보증하지 않고, 어떤 입장도 대변하지 않는다'고 명확히 밝혔습니다. 부록 서두는 4개 언어 모두 귀속 관계가 '사이트 운영자 → AI'임을 통일되게 밝혔습니다(`站长给 AI 的` / `gave this screenshot to the AI` / `AI に渡した` / `AI에게 건넨`). 1인칭 '나'는 쓰지 않습니다. 웹페이지는 사이트 운영자 본인이 말하는 것이 아니기 때문입니다.
 
 ## 콘텐츠 경계(중요)
 
@@ -68,72 +65,76 @@
 
 ## 파일 구조
 
-```
-index.html                     유일한 중국어 원본 문안(data-i18n 훅, 언어 전환기, hreflang 포함)
-en/index.html                  영어 정적 페이지(스크립트 생성, 수동 수정 금지)
-ja/index.html                  일본어 정적 페이지(스크립트 생성, 수동 수정 금지)
-ko/index.html                  한국어 정적 페이지(스크립트 생성, 수동 수정 금지)
-report/minty/index.html        중국어 특집 보도: Minty／'You Do'／나이 논란(독립 단일 페이지, 현재 미번역)
-report/bolbbalgan4/index.html     중국어 특집 보도: Bolbbalgan4／2019년 멤버 변동(독립 단일 페이지, 현재 미번역, YouTube 출처 인용)
-.githooks/pre-commit           커밋 신원 검사: 이전 계정 이메일 dujeongil@users.noreply.github.com 차단
-HASH-MAP.md                    2026-11-26 기록 재작성의 이전→새 커밋 대조
-README-细则.md                콘텐츠 경계와 추천 규칙 전문 보관(README에는 요약만)
-assets/styles.css              스타일, 반응형, 언어별 글꼴 스택, 다크 모드, 모션 효과 낮추기
-assets/i18n.js                 en/ja/ko 번역 + 4개 언어 속성 / 런타임 문구
-assets/app.js                  스크롤 페이드인 / 점등 카운트 / 이유 카드 / 복사
-assets/clipping-hkcd.jpg       부록 스크랩(사이트 운영자가 AI에게 보낸 것, 원 그대로 수정하지 않음)
-favicon.svg                    고양이 발바닥 아이콘
-sitemap.xml                    4개 언어 주소 + hreflang(x-default는 중국어 가리킴)
-robots.txt                     크롤링 허용 및 sitemap.xml 가리킴
-scripts/build-i18n.mjs         index.html + 사전으로 세 언어 페이지 생성
-scripts/verify-i18n.mjs        4개 언어 일관성 / 추천 영역 지역별 링크 / 음악 영역 지역별 채널 / 탐색 메뉴 / SEO / JSON-LD / sitemap / 초좁은 화면 오버플로 방지 등의 단언과 결함 주입 자체 검사(전체 목록은 README-细则.md 참조)
-.nojekyll                      GitHub Pages가 Jekyll을 건너뛰도록
-CHANGELOG.md / PITFALLS.md     변경 기록과 주의 사항 기록
-```
+`index.html`이 유일한 중국어 소스 문안이고, `en/index.html`、`ja/index.html`、`ko/index.html` 为脚本生成页（勿手改）은 스크립트 생성 페이지(수동 편집 금지). `assets/i18n.js`에 en/ja/ko 번역문과 4개 언어 속성을 수록. `assets/app.js`, `assets/styles.css`, `sw.js`가 인터랙션과 오프라인 캐시를 담당. 전체 파일 목록은 [README-细则.md](./README-细则.md)를 참조.
 
 ## 문구를 수정한 뒤 할 일
 
-중국어는 `index.html`만, 다른 언어는 `assets/i18n.js`만 수정하세요. **`en/`, `ja/`, `ko/` 안의 HTML을 직접 편집하지 마세요**(덮어써집니다):
+중국어는 `index.html`만, 다른 언어는 `assets/i18n.js`만 수정한다. `en/`, `ja/`, `ko/` 안의 HTML은 직접 편집하지 않는다(덮어써짐):
 
 ```bash
-node scripts/build-i18n.mjs     # 세 언어 페이지 다시 생성
-node scripts/verify-i18n.mjs    # 검증. 고의로 틀리게 만든 자체 검사 포함, 반드시 594/594가 실패로 판정되어야 함
+node scripts/build-i18n.mjs     # 3개 언어 페이지 재생성
+node scripts/verify-i18n.mjs    # 검증. 일부러 틀리게 만드는 자기 검증 포함, 594/594 적색 판정이어야 함
 ```
+## 로컬 미리보기와 배포
 
-검증은 4개 언어 key가 빠짐없는지(98개 노드 / 12개 속성), 중국어가 삭제되지 않았는지, 생성 페이지가 사전과 글자 단위로 일치하는지, 리소스 경로 / 언어 전환 링크 / canonical이 올바른지 확인합니다. 또한 부록 절, 경계 선언, 스크랩 이미지 귀속 문구, 세 개의 보관 링크와 그 상태 표시가 4개 언어에 모두 있는지, SEO 키워드, 4개 언어 JSON-LD의 언어/주소, sitemap의 4개 언어 진입점과 robots가 가리키는 대상까지 확인합니다.
 
-**실제 사이트 검증 문제 해결(2026-12-07 사이트 운영자 확인, 장기 유효)**: 로컬 `curl`로 GitHub Pages / raw / API에 접속했을 때 `http=000`(종료 코드 35, `CRYPT_E_NO_REVOCATION_CHECK`)가 나오면 schannel 인증서 폐기 검사 실패와 DNS가 GitHub 도메인을 루프백 주소로 해석한 것이 원인이며, **사이트가 배포되지 않았다는 뜻이 아닙니다**. 000이 나오면 먼저 PowerShell의 `Invoke-WebRequest -UseBasicParsing` 또는 헤드리스 Edge로 재확인하고, HTTP 200이며 실제 페이지가 로컬 생성 파일과 바이트 단위로 일치하는지 확인한 뒤 판단하세요. curl의 000만으로 배포 실패를 단정하지 마세요.
 
-## 커밋 신원(클론마다 한 번 설정)
-
-2026-11-25에 15개의 커밋이 이전 형식 noreply 주소 `dujeongil@users.noreply.github.com`을 사용했습니다. GitHub가 이를 10년간 쓰지 않은 `dujeongil` 계정에 매핑하여 기여도 페이지에 이름이 하나 더 생겼습니다. 현재 저장소에는 pre-commit 훅이 있어 이메일이 틀리면 바로 차단합니다:
-
-```bash
-git config --local user.email "dujeongil-galaxy@users.noreply.github.com"
-git config --local core.hooksPath .githooks
-```
-
-더 안전한 방법은 GitHub 설정에 있는 숫자 ID가 포함된 noreply를 쓰는 것입니다. 이전 계정의 그 15개 커밋은 2026-11-26에 기록을 다시 써서 새 계정으로 옮겼으며, 해시 대조는 [HASH-MAP.md](HASH-MAP.md)를 참조하세요.
-
-## 로컬 미리보기
-
-모든 리소스가 상대 경로이므로 중국어 페이지는 `index.html`을 더블클릭하면 바로 볼 수 있습니다. 언어 페이지도 해당 파일을 바로 열면 됩니다. 온라인 하위 경로를 완전히 재현하려면:
-
-```bash
-python -m http.server 8000
-# http://localhost:8000/  ·  /en/  ·  /ja/  ·  /ko/
-```
-
-## 기술과 배포
-
-- 순수 정적 HTML / CSS / JS이며 **서드파티 라이브러리, 네트워크 요청, 추적 코드가 없습니다**(빌드 스크립트는 개발할 때만 실행됩니다).
-- '불 켜 두기'의 카운트는 방문자 본인의 `localStorage`에만 기록되고 업로드되지 않으며, 페이지에도 이 점을 명확히 밝혔습니다.
-- 사용자 입력은 `textContent`로 렌더링하고 `innerHTML`에 넣지 않습니다. 사전 안의 HTML 조각은 사람이 관리하는 신뢰할 수 있는 콘텐츠이며, 검증 스크립트가 실행 가능한 태그를 차단합니다.
-- 반응형, 키보드 포커스, 본문 건너뛰기, `prefers-reduced-motion`, 시스템 다크 모드를 지원합니다.
-- GitHub Pages는 **main 브랜치 / 루트 디렉터리**에서 게시합니다. 네 개의 진입점이 한 번의 푸시로 모두 업데이트됩니다.
+- 커밋 이메일은 `dujeongil-galaxy@users.noreply.github.com`을 사용하며, `.githooks/pre-commit`이 구계정 이메일을 차단한다(구계정 15건은 2026-11-26에 히스토리 재작성, 대조는 [HASH-MAP.md](HASH-MAP.md)).
+완전한 정적 HTML / CSS / JS. 서드파티 라이브러리 없음, 네트워크 요청 없음, 트래킹 없음. 입력은 `textContent`로 렌더링하며 키보드 포커스, `prefers-reduced-motion`, 시스템 다크 모드를 지원. "불 켜주기" 카운트는 방문자 자신의 `localStorage`에만 저장되고 업로드되지 않음.
+- 모든 리소스는 상대 경로. `index.html`을 더블클릭하면 바로 미리보기. 온라인 하위 경로를 재현하려면 `python -m http.server 8000`(`/en/ /ja/ /ko/`). GitHub Pages는 main 브랜치 루트에서 배포하며 한 번의 push로 4개 언어가 모두 갱신됨.
 
 ## 변경 기록
 
-변경 사항과 실제 커밋 번호는 [CHANGELOG.md](CHANGELOG.md)를, 겪은 문제는 [PITFALLS.md](PITFALLS.md)를 참조하세요.
+변경 내역과 실제 커밋 해시는 [CHANGELOG.md](CHANGELOG.md)를, 빠진 함정은 [PITFALLS.md](PITFALLS.md)를 참조. 문구 규칙(2026-12-26 사이트 주 지정: 요점은 자기 말로 정리하고 그대로 복사 금지)은 [README-细则.md](./README-细则.md)를 참조.
 
-가장 최근 항목(`65a919f`): 《인터뷰》 한국어 비고에 ‘돈 내고 살 곳이 없다 / 풍선이 북으로 배달한다 / 막아낸 것은 정식 구매 길뿐’이라는 논평을 이어 추가했습니다. DPRK 금지어는 해당 문단에만 정확히 예외 적용하며 불법 복제 링크는 걸지 않습니다. 캐시 v47, 전체 검증 통과. 자세한 내용은 [CHANGELOG.md](./CHANGELOG.md)를 참조하세요.문구 규칙 (2026-12-26 사이트 주인 제정): 핵심을 주고 정리를 요청하면 사이트 자체 문장으로 다시 쓰며 원문을 그대로 붙여 넣지 않는다. 최종 원고나 한 글자도 바꾸지 말라고 명시된 경우에만 그대로 옮기고, 사실·입장을 증감하지 않으며 4개 언어 동기화와 검증으로 고정한다.
+## 친구 링크
+
+같은 계정의 다른 프로젝트(GitHub Pages가 있으면 사이트, 없으면 저장소 페이지). 개설 시점이 오래된 순.
+
+### 教程 · 工具 · 理财
+
+- [投资理财五个公式笔记](https://github.com/dujeongil-galaxy/investment-formulas/blob/main/formulas.md)
+- [Git 与 GitHub 中文教程](https://github.com/dujeongil-galaxy/git-github-tutorial)
+- [Visa / Mastercard 多币种余额账本](https://dujeongil-galaxy.github.io/visa-mastercard-balance-ledger/)
+- [Android 每日打卡提醒](https://github.com/dujeongil-galaxy/android-daily-checkin-reminder)
+- [计算机网络入门教程](https://dujeongil-galaxy.github.io/computer-network-beginner-guide/)
+- [Windows 安装原理](https://dujeongil-galaxy.github.io/windows-install-principle/)
+- [hosts 文件科普](https://dujeongil-galaxy.github.io/hosts-file-explained/)
+
+### 安全 · 维权 · 应急
+
+- [隧道火灾怎么逃生](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
+- [隧道 · 九十秒](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
+- [12321 投诉骚扰电话指南](https://dujeongil-galaxy.github.io/12321-complaint-guide/)
+- [南京 2·23 高层火灾复盘](https://dujeongil-galaxy.github.io/nanjing-223-highrise-fire/)
+- [车主年检维权指南](https://dujeongil-galaxy.github.io/baoli-nianjian-weiquan/)
+- [手机被盗应急指南](https://dujeongil-galaxy.github.io/phone-stolen-emergency-guide/)
+- [职业学校学生权益保护指南](https://dujeongil-galaxy.github.io/vocational-student-rights/)
+
+### 社会事件 · 公共议题
+
+- [莆田系医院名单查询](https://dujeongil-galaxy.github.io/putian-hospital-list/)
+- [螃蟹有痛觉吗？](https://dujeongil-galaxy.github.io/crab-pain/)
+- [两起恶性事件记录](https://dujeongil-galaxy.github.io/jp-attacks/)
+- [戒网瘾学校之后](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
+- [师生冲突对比](https://dujeongil-galaxy.github.io/teacher-student-conflict-cases/)
+- [家庭教育 · Switch 退货话题讨论](https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/)
+- [家庭教育 · 女儿勇敢自信话题](https://dujeongil-galaxy.github.io/daughter-brave-over-docile/)
+- [吉首校园正当防卫案](https://dujeongil-galaxy.github.io/jishou-defense-case/)
+- [医生该救谁](https://dujeongil-galaxy.github.io/doctor-and-the-accused/)
+- [家庭教育 · 懂事孩子吃亏话题](https://dujeongil-galaxy.github.io/docile-kid-loses-out/)
+- [深圳“网约车拒绝逆行”争议： 交警核查后的后续](https://dujeongil-galaxy.github.io/shenzhen-wrong-way-case/)
+- [宗教治国与女性地位](https://dujeongil-galaxy.github.io/theocracy-and-women/)
+- [HPV疫苗：家长签字拒绝后学校仍施压](https://dujeongil-galaxy.github.io/hpv-vaccine-school-pressure/)
+- [05后女生的隐私与消费观](https://dujeongil-galaxy.github.io/privacy-and-consumption/)
+
+### 数据 · 观察 · 随笔
+
+- [车载 ETC 与 NOA 收费对比](https://dujeongil-galaxy.github.io/etc-fee-comparison/)
+- [双休购 ShuangxiuGo](https://dujeongil-galaxy.github.io/shuangxiugou/)
+- [婚恋数据溯源核查](https://dujeongil-galaxy.github.io/dating-data-factcheck/)
+- [成都地铁 16 年](https://dujeongil-galaxy.github.io/chengdu-metro-16-years/)
+
+### 站点入口
+
+- [站点首页](https://dujeongil-galaxy.github.io/) —— 같은 계정의 모든 프로젝트의 입구

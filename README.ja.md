@@ -32,7 +32,6 @@
 - **言語ごとに1つの JSON-LD**（`WebSite`）：`inLanguage` / `url` / `keywords` をそれぞれローカライズし、言語を混ぜない。
 - **`sitemap.xml`** は4言語 + `hreflang`（`x-default` を含む）を収録し、`robots.txt` がそれを指す。4ページの head はいずれも `<link rel="sitemap">` を持つ。
 - 2026-12-04 にリポジトリ名を `why-i-like-korea` に変更。ドメインのサフィックスと4言語の canonical / og:url / hreflang を同期させた。古いスラッグの復活は検証用の注入でブロックされる。
-- AI 要約に採用されるかどうかは検索エンジンが決めることであり、サイト側は構造化データ、キーワード、導入口をしっかり整えるだけである。
 
 **中国語の原文は削除しておらず、2部目として複製してもいない**：`index.html` が唯一の中国語ソース文案であり、中国語ページは今もデフォルトのトップページである。
 
@@ -49,9 +48,7 @@
 
 ## 付録：もう少しで見つからなかった古い記事
 
-「参考文献」の後、フッターの前に置かれている。本の末尾に挟まれた切り抜きのようで、**上記4つの理由には含まれない**。「参考文献」の末尾に、そこへ誘導するサイト内リンクが1行ある。
-
-この切り抜きは**サイト主本人が AI に送った**もので、画像 `assets/clipping-hkcd.jpg` はそのまま保持されている（未変更、出典と著作権を明記）。ページには、この1画面で確認できる範囲だけが書かれている：スクリーンショットはタイトルで止まり、本文は含まれておらず、画像には明確な公開日もない。さらに同題の公開報道のアーカイブリンクを3件添えているが、あくまで手がかりとしてのみ；ページには 2026-11-13 時点のアクセス可否が1件ずつ明記されている（人民網と山西新聞網は既に無効、鳳凰網のみ依然として正常に読める）。無効になったリンクは削除せず、手がかりとして残す。4言語の文はいずれもタイトルを繰り返さず、事件を評価せず、代わりに結論を下さず、「詳細を確認せず、その表現を保証せず、いかなる立場も代表しない」と明記している。付録の導入文は4言語で帰属の連鎖を「サイト主 → AI」（`站长给 AI 的` / `gave this screenshot to the AI` / `AI に渡した` / `AI에게 건넨`）と統一して書き、一人称「私」は使わない——ウェブページはサイト主本人が話しているわけではないからだ。
+「参考文献」の後、フッターの前に置かれている。本の末尾に挟まれた切り抜きのようで、**上記4つの理由には含まれない**。「参考文献」の末尾に、そこへ誘導するサイト内リンクが1行ある。この切り抜きは**サイト主本人が AI に送った**もので、画像 `assets/clipping-hkcd.jpg` はそのまま保持されている（未変更、出典と著作権を明記）。ページには、この1画面で確認できる範囲だけが書かれている：スクリーンショットはタイトルで止まり、本文は含まれておらず、画像には明確な公開日もない。さらに同題の公開報道のアーカイブリンクを3件添えているが、あくまで手がかりとしてのみ；ページには 2026-11-13 時点のアクセス可否が1件ずつ明記されている（人民網と山西新聞網は既に無効、鳳凰網のみ依然として正常に読める）。無効になったリンクは削除せず、手がかりとして残す。4言語の文はいずれもタイトルを繰り返さず、事件を評価せず、代わりに結論を下さず、「詳細を確認せず、その表現を保証せず、いかなる立場も代表しない」と明記している。付録の導入文は4言語で帰属の連鎖を「サイト主 → AI」（`站长给 AI 的` / `gave this screenshot to the AI` / `AI に渡した` / `AI에게 건넨`）と統一して書き、一人称「私」は使わない——ウェブページはサイト主本人が話しているわけではないからだ。
 
 ## コンテンツの境界（重要）
 
@@ -68,72 +65,76 @@
 
 ## ファイル構成
 
-```
-index.html                    唯一の中国語ソース文案（data-i18n フック、言語切り替え、hreflang を含む）
-en/index.html                 英語の静的ページ（スクリプト生成、手動編集禁止）
-ja/index.html                 日本語の静的ページ（スクリプト生成、手動編集禁止）
-ko/index.html                 韓国語の静的ページ（スクリプト生成、手動編集禁止）
-report/minty/index.html       中国語の特集記事：Minty／『You Do』／年齢騒動（独立した単一ページ、当面は未翻訳）
-report/bolbbalgan4/index.html     中国語の特集記事：Bolbbalgan4／2019 年のメンバー変更（独立した単一ページ、当面は未翻訳、YouTube 出典を引用）
-.githooks/pre-commit          コミット時の身分チェック：旧アカウントのメール dujeongil@users.noreply.github.com をブロック
-HASH-MAP.md                   2026-11-26 の履歴書き換えにおける旧→新コミットの対応表
-README-细则.md               コンテンツの境界と推奨ルールの全文アーカイブ（README には要約のみ）
-assets/styles.css             スタイル、レスポンシブ、言語別フォントスタック、ダークモード、モーション低減
-assets/i18n.js                en/ja/ko の訳文 + 4言語の属性 / 実行時の文言
-assets/app.js                 スクロール時のフェードイン / 点灯カウント / 理由カード / コピー
-assets/clipping-hkcd.jpg      付録の切り抜き（サイト主が AI に送ったもの、そのまま未変更）
-favicon.svg                   猫の肉球アイコン
-sitemap.xml                   4言語のアドレス + hreflang（x-default は中国語を指す）
-robots.txt                    クロールを許可し、sitemap.xml を指す
-scripts/build-i18n.mjs        index.html + 辞書から3つの言語ページを生成
-scripts/verify-i18n.mjs       4言語の一貫性 / 推奨セクションの地域別リンク / 音楽セクションの地域別チャンネル / ナビゲーションメニュー / SEO / JSON-LD / sitemap / 極端に狭い画面でのオーバーフロー防止などのアサーションと故障注入による自己検証（完全な一覧は README-细则.md を参照）
-.nojekyll                     GitHub Pages に Jekyll をスキップさせる
-CHANGELOG.md / PITFALLS.md    変更の記録と陥った罠の記録
-```
+`index.html` が唯一の中国語ソース文案。`en/index.html`、`ja/index.html`、`ko/index.html` 为脚本生成页（勿手改） はスクリプト生成ページ（手動編集禁止）。 `assets/i18n.js` は en/ja/ko の訳文と 4 言語属性を収録。`assets/app.js`、`assets/styles.css`、`sw.js` がインタラクションとオフラインキャッシュを担当。完全なファイル一覧は [README-细则.md](./README-细则.md) を参照。
 
 ## 文案を変更した後の手順
 
-中国語は `index.html` のみ、他の言語は `assets/i18n.js` のみを変更する。**`en/`、`ja/`、`ko/` 内の HTML を直接編集しないこと**（上書きされるため）：
+中国語は `index.html` のみ、他の言語は `assets/i18n.js` のみを変更する。`en/`、`ja/`、`ko/` 内の HTML は直接編集しない（上書きされる）：
 
 ```bash
 node scripts/build-i18n.mjs     # 3つの言語ページを再生成
 node scripts/verify-i18n.mjs    # 検証。わざと間違いを作る自己検証を含み、594/594 が赤判定であること
 ```
+## ローカルプレビューとデプロイ
 
-検証では、4言語のキーが揃っているか（98ノード / 12属性）、中国語が削除されていないか、生成ページが辞書と文字単位で一致しているか、リソースパス / 言語切り替えリンク / canonical が正しいか、付録の章、境界の声明、切り抜き画像の帰属に関する文言、3件のアーカイブリンクとその状態表示が4言語すべてに揃っているか、さらに SEO キーワード、4言語の JSON-LD の言語 / アドレス、sitemap の4言語入口と robots の参照先をチェックする。
 
-**公開ページ検証のトラブルシューティング（2026-12-07 站长確認、長期有効）**：ローカルの `curl` で GitHub Pages / raw / API にアクセスすると `http=000`（終了コード 35、`CRYPT_E_NO_REVOCATION_CHECK`）になる場合、schannel の証明書失効チェック失敗と DNS が GitHub ドメインをループバックアドレスに解決することが原因で、**公開されていないという意味ではありません**。000 が出たらまず PowerShell の `Invoke-WebRequest -UseBasicParsing` か Edge のヘッドレスブラウザで再確認し、HTTP 200 かつ公開ページがローカル生成ファイルとバイト単位で一致することを確認してから判断する。curl の 000 だけで公開失敗と決めつけてはならない。
 
-## コミット時の身分（clone ごとに1回設定）
-
-2026-11-25 に15件のコミットが古い形式の noreply アドレス `dujeongil@users.noreply.github.com` を使った。GitHub はこれを10年使っていない `dujeongil` アカウントにマッピングするため、コントリビューションページに名前が一つ余分に現れた。現在リポジトリには pre-commit フックが同梱され、メールアドレスが正しくなければ即座にブロックする：
-
-```bash
-git config --local user.email "dujeongil-galaxy@users.noreply.github.com"
-git config --local core.hooksPath .githooks
-```
-
-より確実なのは、GitHub の設定にある数字 ID 付き noreply を使う写法だ。旧アカウントの15件は 2026-11-26 に履歴を書き換えて新アカウントに移しており、ハッシュの対応は [HASH-MAP.md](HASH-MAP.md) を参照。
-
-## ローカルプレビュー
-
-すべてのリソースは相対パスなので、中国語ページは `index.html` をダブルクリックするだけで見られる。言語ページも対応するファイルを直接開ける。オンラインのサブパスを完全に再現したい場合は：
-
-```bash
-python -m http.server 8000
-# http://localhost:8000/  ·  /en/  ·  /ja/  ·  /ko/
-```
-
-## 技術とデプロイ
-
-- 完全な静的 HTML / CSS / JS。**サードパーティ製ライブラリなし、ネットワークリクエストなし、トラッキングなし**（ビルドスクリプトは開発時のみ実行）。
-- 「灯りを残す」のカウントは訪問者自身の `localStorage` にだけ書き込まれ、アップロードされない。その旨もページに明記されている。
-- ユーザー入力は `textContent` で描画し、`innerHTML` には入れない。辞書内の HTML 断片は人手で管理された信頼できる内容であり、検証スクリプトが実行可能なマークアップをブロックする。
-- レスポンシブ、キーボードフォーカス、本文へのジャンプ、`prefers-reduced-motion`、システムのダークモードに対応。
-- GitHub Pages は **main ブランチ / ルートディレクトリ** から公開。4つの入口は1回の push でまとめて更新される。
+- コミットメールは `dujeongil-galaxy@users.noreply.github.com` を使い、`.githooks/pre-commit` が旧アカウントのメールをブロックする（旧 15 件は 2026-11-26 に履歴書き換え済み、対応は [HASH-MAP.md](HASH-MAP.md)）。
+完全な静的 HTML / CSS / JS。サードパーティ製ライブラリなし、ネットワークリクエストなし、トラッキングなし。入力は `textContent` で描画し、キーボードフォーカス、`prefers-reduced-motion`、システムのダークモードに対応。「灯りを残す」のカウントは訪問者自身の `localStorage` にだけ書き込まれ、アップロードされない。
+- すべてのリソースは相対パス。`index.html` をダブルクリックでプレビュー。オンラインのサブパスを再現するには `python -m http.server 8000`（`/en/ /ja/ /ko/`）。GitHub Pages は main ブランチのルートから公開し、1 回の push で 4 言語すべてが更新される。
 
 ## 変更の記録
 
-変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。
+変更と実際のコミット番号は [CHANGELOG.md](CHANGELOG.md) を、陥った罠は [PITFALLS.md](PITFALLS.md) を参照。文案ルール（2026-12-26 サイト主が制定：要点は自分の言葉でまとめ、逐語コピー禁止）は [README-细则.md](./README-细则.md) を参照。
 
-直近の1件（`65a919f`）：『ザ・インタビュー』韓国語版の注記に「合法的に買う場所がない／風船で北へ届く／塞がれたのは正版購入経路だけ」という評論を続けて追記。DPRK 語禁止はその該当箇所のみ厳密に免除し、海賊版リンクは掲載しない。キャッシュ v47、全検証パス。詳細は [CHANGELOG.md](./CHANGELOG.md)。文案ルール（2026-12-26 サイト主が制定）：要点提示を「まとめる」よう指示された場合はサイト側の言葉で書き直し、原話の逐語貼り付けを禁じる。完成稿・一字不変と明示された場合のみ原文を写し、事実や立場を増減させず4言語同期と検証で担保する。
+## フレンドリンク
+
+同じアカウントの他のプロジェクト（GitHub Pages があればサイト、なければリポジトリページ）。立ち上げが古い順。
+
+### 教程 · 工具 · 理财
+
+- [投资理财五个公式笔记](https://github.com/dujeongil-galaxy/investment-formulas/blob/main/formulas.md)
+- [Git 与 GitHub 中文教程](https://github.com/dujeongil-galaxy/git-github-tutorial)
+- [Visa / Mastercard 多币种余额账本](https://dujeongil-galaxy.github.io/visa-mastercard-balance-ledger/)
+- [Android 每日打卡提醒](https://github.com/dujeongil-galaxy/android-daily-checkin-reminder)
+- [计算机网络入门教程](https://dujeongil-galaxy.github.io/computer-network-beginner-guide/)
+- [Windows 安装原理](https://dujeongil-galaxy.github.io/windows-install-principle/)
+- [hosts 文件科普](https://dujeongil-galaxy.github.io/hosts-file-explained/)
+
+### 安全 · 维权 · 应急
+
+- [隧道火灾怎么逃生](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
+- [隧道 · 九十秒](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
+- [12321 投诉骚扰电话指南](https://dujeongil-galaxy.github.io/12321-complaint-guide/)
+- [南京 2·23 高层火灾复盘](https://dujeongil-galaxy.github.io/nanjing-223-highrise-fire/)
+- [车主年检维权指南](https://dujeongil-galaxy.github.io/baoli-nianjian-weiquan/)
+- [手机被盗应急指南](https://dujeongil-galaxy.github.io/phone-stolen-emergency-guide/)
+- [职业学校学生权益保护指南](https://dujeongil-galaxy.github.io/vocational-student-rights/)
+
+### 社会事件 · 公共议题
+
+- [莆田系医院名单查询](https://dujeongil-galaxy.github.io/putian-hospital-list/)
+- [螃蟹有痛觉吗？](https://dujeongil-galaxy.github.io/crab-pain/)
+- [两起恶性事件记录](https://dujeongil-galaxy.github.io/jp-attacks/)
+- [戒网瘾学校之后](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
+- [师生冲突对比](https://dujeongil-galaxy.github.io/teacher-student-conflict-cases/)
+- [家庭教育 · Switch 退货话题讨论](https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/)
+- [家庭教育 · 女儿勇敢自信话题](https://dujeongil-galaxy.github.io/daughter-brave-over-docile/)
+- [吉首校园正当防卫案](https://dujeongil-galaxy.github.io/jishou-defense-case/)
+- [医生该救谁](https://dujeongil-galaxy.github.io/doctor-and-the-accused/)
+- [家庭教育 · 懂事孩子吃亏话题](https://dujeongil-galaxy.github.io/docile-kid-loses-out/)
+- [深圳“网约车拒绝逆行”争议： 交警核查后的后续](https://dujeongil-galaxy.github.io/shenzhen-wrong-way-case/)
+- [宗教治国与女性地位](https://dujeongil-galaxy.github.io/theocracy-and-women/)
+- [HPV疫苗：家长签字拒绝后学校仍施压](https://dujeongil-galaxy.github.io/hpv-vaccine-school-pressure/)
+- [05后女生的隐私与消费观](https://dujeongil-galaxy.github.io/privacy-and-consumption/)
+
+### 数据 · 观察 · 随笔
+
+- [车载 ETC 与 NOA 收费对比](https://dujeongil-galaxy.github.io/etc-fee-comparison/)
+- [双休购 ShuangxiuGo](https://dujeongil-galaxy.github.io/shuangxiugou/)
+- [婚恋数据溯源核查](https://dujeongil-galaxy.github.io/dating-data-factcheck/)
+- [成都地铁 16 年](https://dujeongil-galaxy.github.io/chengdu-metro-16-years/)
+
+### 站点入口
+
+- [站点首页](https://dujeongil-galaxy.github.io/) —— 同じアカウントの全プロジェクトの入口

@@ -31,7 +31,6 @@
 - **每语一段 JSON-LD**（`WebSite`）：`inLanguage` / `url` / `keywords` 各自本地化，不混语言。
 - **`sitemap.xml`** 收录四语 + `hreflang`（含 `x-default`），`robots.txt` 指向它；四页 head 均有 `<link rel="sitemap">`。
 - 2026-12-04 仓库改名 `why-i-like-korea`，域名后缀与四语 canonical / og:url / hreflang 同步；旧 slug 回潮由校验注入拦截。
-- 是否进入 AI 摘要由搜索引擎决定，站内只负责把结构化数据、关键词和入口做扎实。
 
 **中文原文没有删除、也没有复制成第二份**：`index.html` 是唯一中文源文案，中文页仍是默认首页。
 
@@ -48,9 +47,7 @@
 
 ## 附页：一页差点找不到的旧报
 
-放在「延伸阅读」之后、页脚之前，像夹在书末的一张剪报，**不属于上面四条理由**。「延伸阅读」末尾有一行站内链接引过去。
-
-这张剪报由**站长本人发给 AI**，图片 `assets/clipping-hkcd.jpg` 原样保留（未修改，标注来源与版权），页面只写清这一屏能确认的范围：截图止于标题、未包含正文、图上没有明确发布日期。另附三条同题公开报道存档链接，仅作线索；页面逐条标注了 2026-11-13 的可访问状态（人民网、山西新闻网已失效，仅凤凰网仍可正常阅读），失效链接不删除、保留作线索。四种语言的文字都不复述标题、不评价事件、不替它下结论，并明确声明「不核实其中细节、不为其表述背书、也不代表任何立场」。附页引言四语统一写清归属链是「站长 → AI」（`站长给 AI 的` / `gave this screenshot to the AI` / `AI に渡した` / `AI에게 건넨`），不用第一人称「我」——网页不是站长本人在说话。
+放在「延伸阅读」之后、页脚之前，像夹在书末的一张剪报，**不属于上面四条理由**。「延伸阅读」末尾有一行站内链接引过去。这张剪报由**站长本人发给 AI**，图片 `assets/clipping-hkcd.jpg` 原样保留（未修改，标注来源与版权），页面只写清这一屏能确认的范围：截图止于标题、未包含正文、图上没有明确发布日期。另附三条同题公开报道存档链接，仅作线索；页面逐条标注了 2026-11-13 的可访问状态（人民网、山西新闻网已失效，仅凤凰网仍可正常阅读），失效链接不删除、保留作线索。四种语言的文字都不复述标题、不评价事件、不替它下结论，并明确声明「不核实其中细节、不为其表述背书、也不代表任何立场」。附页引言四语统一写清归属链是「站长 → AI」（`站长给 AI 的` / `gave this screenshot to the AI` / `AI に渡した` / `AI에게 건넨`），不用第一人称「我」——网页不是站长本人在说话。
 
 ## 内容边界（重要）
 
@@ -67,76 +64,27 @@
 
 ## 文件结构
 
-```
-index.html                    唯一中文源文案（含 data-i18n 钩子、语言切换器、hreflang）
-en/index.html                 英文静态页（脚本生成，勿手改）
-ja/index.html                 日文静态页（脚本生成，勿手改）
-ko/index.html                 韩文静态页（脚本生成，勿手改）
-report/minty/index.html       中文专题报道：Minty／《You Do》／年龄风波（独立单页，暂不翻译）
-report/bolbbalgan4/index.html    中文专题报道：脸红的思春期／2019 年成员变动（独立单页，暂不翻译，引用 YouTube 来源）
-.githooks/pre-commit          提交身份检查：拦截旧号邮箱 dujeongil@users.noreply.github.com
-HASH-MAP.md                   2026-11-26 历史重写的旧→新提交对照
-README-细则.md               内容边界与推荐规则全文归档（README 只留摘要）
-assets/styles.css             样式、响应式、语言字体栈、暗色模式、动效降级
-assets/i18n.js                en/ja/ko 译文 + 四语属性 / 运行时文案
-assets/app.js                 滚动淡入 / 点灯计数 / 理由卡片 / 复制
-assets/clipping-hkcd.jpg      附页剪报（站长发给 AI，原样未修改）
-favicon.svg                   猫爪图标
-sitemap.xml                   四语地址 + hreflang（x-default 指中文）
-robots.txt                    允许抓取并指向 sitemap.xml
-scripts/build-i18n.mjs        由 index.html + 字典生成三张语言页
-scripts/verify-i18n.mjs       四语一致性 / 推荐区按区链接 / 音乐区按区通道 / 导航菜单 / SEO / JSON-LD / sitemap / 极窄屏防溢出等断言与故障注入自检（完整清单见 README-细则.md）
-.nojekyll                     让 GitHub Pages 跳过 Jekyll
-CHANGELOG.md / PITFALLS.md    改动记账与踩坑记录
-```
+`index.html` 为唯一中文源文案，`en/index.html`、`ja/index.html`、`ko/index.html` 为脚本生成页（勿手改） 为脚本生成页（勿手改）；`assets/i18n.js` 收录 en/ja/ko 译文与四语属性，`assets/app.js`、`assets/styles.css`、`sw.js` 负责交互与离线缓存；完整文件清单见 [README-细则.md](./README-细则.md)。
 
 ## 改文案之后怎么做
 
-中文只改 `index.html`，其他语言只改 `assets/i18n.js`，**不要直接编辑 `en/`、`ja/`、`ko/` 里的 HTML**（它们会被覆盖）：
+中文只改 `index.html`，其他语言只改 `assets/i18n.js`，不要直接编辑 `en/`、`ja/`、`ko/` 里的 HTML（会被覆盖）：
 
 ```bash
 node scripts/build-i18n.mjs     # 重新生成三张语言页
 node scripts/verify-i18n.mjs    # 校验；内含故意造错的自检，必须 594/594 判红
 ```
+## 本地预览与部署
 
-校验会检查四语 key 是否齐全（98 个节点 / 12 个属性）、中文是否被删、生成页是否与字典逐字一致、资源路径 / 语言切换链接 / canonical 是否正确，附页章节、边界声明、剪报图片归属措辞、三条存档链接及其状态标记在四语里是否都在，以及 SEO 关键词、四语 JSON-LD 的语言/地址、sitemap 四语入口与 robots 指向。
 
-**线上验收排障（2026-12-07 站长确认，长期有效）**：本机 `curl` 访问 GitHub Pages / raw / API 返回 `http=000`、退出码 35，报 `CRYPT_E_NO_REVOCATION_CHECK`，是 schannel 证书吊销检查失败叠加 DNS 把 GitHub 域名解析到回环地址，**不代表线上没发布**。遇到 000 先用 PowerShell `Invoke-WebRequest -UseBasicParsing` 或 Edge 无头浏览器复测，确认 HTTP 200 且线上页面与本地生成文件逐字节一致后再下结论；不得凭 curl 的 000 判定线上失败。
 
-## 提交身份（每个 clone 设一次）
-
-2026-11-25 有 15 条提交用了旧式 noreply 地址 `dujeongil@users.noreply.github.com`，GitHub 会把它映射到十年没用的 `dujeongil` 账户，贡献页因此多出一个名字。仓库现在带一个 pre-commit 钩子，邮箱不对直接拦下：
-
-```bash
-git config --local user.email "dujeongil-galaxy@users.noreply.github.com"
-git config --local core.hooksPath .githooks
-```
-
-更稳的写法是 GitHub 设置里带数字 ID 的 noreply。旧号那 15 条已于 2026-11-26 重写历史归到新号，哈希对照见 [HASH-MAP.md](HASH-MAP.md)。
-
-## 本地预览
-
-所有资源都是相对路径，中文页直接双击 `index.html` 就能看；语言页也可以直接打开对应文件。若想完整模拟线上子路径：
-
-```bash
-python -m http.server 8000
-# http://localhost:8000/  ·  /en/  ·  /ja/  ·  /ko/
-```
-
-## 技术与部署
-
-- 纯静态 HTML / CSS / JS，**无第三方库、无网络请求、无埋点**（构建脚本只在开发时跑）。
-- 「留一盏灯」的计数只写在访问者自己的 `localStorage`，不上传，且页面已明确说明这一点。
-- 用户输入用 `textContent` 渲染，不进 `innerHTML`；字典里的 HTML 片段是人工维护的可信内容，校验脚本会拦截可执行标记。
-- 支持响应式、键盘焦点、跳转正文、`prefers-reduced-motion` 与系统暗色模式。
-- GitHub Pages 从 **main 分支 / 根目录** 发布；四个入口一次推送全部更新。
+- 提交邮箱用 `dujeongil-galaxy@users.noreply.github.com`，`.githooks/pre-commit` 拦截旧号邮箱（旧号 15 条已于 2026-11-26 重写归新号，对照见 [HASH-MAP.md](HASH-MAP.md)）。
+纯静态 HTML / CSS / JS，无第三方库、无网络请求、无埋点；输入用 `textContent` 渲染，支持键盘焦点、`prefers-reduced-motion` 与系统暗色模式；「留一盏灯」计数只存访问者自己的 `localStorage`，不上传。
+- 所有资源均为相对路径，双击 `index.html` 直接预览；完整模拟线上子路径用 `python -m http.server 8000`（`/en/ /ja/ /ko/`）；GitHub Pages 从 main 分支根目录发布，一次推送四语全更新。
 
 ## 记账
 
-改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)。
-
-最近一笔（`65a919f`）：《采访》韩版备注续加「有钱无处买 / 气球送片 / 只挡住正版」评论，仅对该段精确豁免 DPRK 禁词；仍不挂盗版，缓存 v47、校验全绿。详见 [CHANGELOG.md](./CHANGELOG.md)。
-文案纪律（2026-12-26 站长定）：站长给要点要求整合时，页面文案须自行组织，禁止逐字复制粘贴原话；只有明确交付定稿/一字不动时才照抄，改写不得增减事实与立场，多语同步并加校验红线。
+改动与真实提交号见 [CHANGELOG.md](CHANGELOG.md)，踩过的坑见 [PITFALLS.md](PITFALLS.md)；文案纪律（2026-12-26 站长定：要点整合须自行组织，禁止逐字复制）见 [README-细则.md](./README-细则.md)。
 
 ## 友链
 
