@@ -369,6 +369,39 @@ const MUSIC_DATE_TEXT = { troublemaker:'2011-12-01', universe:'2016-08-29', jiso
   aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
   notasingleday:'2006-10-13', imcoming:'2006-09-21', yenacatchcatch:'2026-03-11', lalalsquareeyes:'2023-04-29', iublueming:'2019-11-18', kdapopstars:'2018-11-03', harigwiyomi:'2013-02-18', narshapiripapa:'2010-07-08', asmrzgoodnight:'2024-02-29', parkhyemyeok:'2009-03-24',
   chaeyeon:'2019-08-20', jyphoney:'2001-06-07', hongjinyoung:'2014-11-06', drhong:'2023-07-05', uzikoppa:'2023-06-10', sistar:'2015-06-22', bjedg:'2019-08-27', tiramisu:'2015-04-29', somtang:'2014-02-05', wiggle:'2015-01-05', chong:'2008-11-13', sixbomb:'2016-02-19', delulu:'2026-01-26', luxury:'2006-02-28', kwill:'2012-10-11', sonpdambi:'2012-11-12' };
+
+const RELEASE_DATE = {
+  drama9:{date:'2025-08-23',kind:'drama'}, drama1:{date:'2023-04-15',kind:'drama'}, drama10:{date:'2023-12-15',kind:'drama'}, kingtheland:{date:'2023-06-17',kind:'drama'},
+  film:{date:'2020-09-02',kind:'drama'}, drama7:{date:'2020-12-12',kind:'drama'}, drama8:{date:'2020-02-22',kind:'drama'}, parasite:{date:'2019-05-30',kind:'drama'},
+  taxidriver:{date:'2017-08-02',kind:'drama'}, drama11:{date:'2016-07-11',kind:'drama'}, drama13:{date:'2016-05-13',kind:'drama'}, taeyang:{date:'2016-02-24',kind:'drama'},
+  drama2:{date:'2015-10-05',kind:'drama'}, drama12:{date:'2015-05-29',kind:'drama'}, theinterview:{date:'2014-12-24',kind:'drama'}, drama3:{date:'2013-12-18',kind:'drama'},
+  drama14:{date:'2013-10-28',kind:'drama'}, drama4:{date:'2013-10-09',kind:'drama'}, dakter:{date:'2013-06-20',kind:'drama'}, theattorney:{date:'2013-12-18',kind:'drama'},
+  drama6:{date:'2012-01-04',kind:'drama'}, drama5:{date:'2003-09-15',kind:'drama'}, dokdo:{date:'2025-11-08',kind:'music'}, troublemaker:{date:'2011-12-01',kind:'music'},
+  universe:{date:'2016-08-29',kind:'music'}, jisoo:{date:'2026-10-29',kind:'music'}, kara:{date:'2009-07-30',kind:'music'}, akmu:{date:'2017-07-20',kind:'music'},
+  rgp:{date:'2015-03-13',kind:'music'}, youngtak:{date:'2026-09-15',kind:'music'}, aivideo:{date:'2026-04-28',kind:'music'}, jangminho:{date:'2026-11-24',kind:'music'},
+  kissoflifegreedy:{date:'2026-11-25',kind:'music'}, hangroove:{date:'2026-04-08',kind:'music'}, jangdanrabbit:{date:'2025-08-14',kind:'music'}, dreamcatcherjazzbar:{date:'2020-02-18',kind:'music'},
+  girlcrush:{date:'2023-02-05',kind:'music'}, minnie:{date:'2023-01-26',kind:'music'}, seoeve:{date:'2024',kind:'music'}, zicoanysong:{date:'2020-01-13',kind:'music'},
+  jflaoshape:{date:'2017-01-13',kind:'music'}, leejunghyunwa:{date:'1999-10-02',kind:'music'}, nflyingrooftop:{date:'2019-01-02',kind:'music'}, kcm:{date:'2010-06',kind:'music'},
+  minty:{date:'2019',kind:'music'}, sospecial:{date:'2018',kind:'music'}, ussoboy:{date:'2017-11-16',kind:'music'}, misskorea:{date:'2017-09-20',kind:'music'},
+  catallena:{date:'2014-03-12',kind:'music'}, fiestar:{date:'2013-11-01',kind:'music'}, music1:{date:'2013-10-30',kind:'music'}, study:{date:'2013-07-11',kind:'music'},
+  crayonpop:{date:'2013-06-20',kind:'music'}, jeonwondiary:{date:'2013-04-29',kind:'music'}, fourminute:{date:'2013-04-26',kind:'music'}, psy:{date:'2012-07-15',kind:'music'},
+  daybyday:{date:'2012-07-03',kind:'music'}, jjarappappa:{date:'2012',kind:'music'}, ugogirl:{date:'2008-07-14',kind:'music'}, nobody:{date:'2008-09-22',kind:'music'},
+  bulkot:{date:'2004-03-26',kind:'music'}, milksong:{date:'2004',kind:'music'}, waxsubway:{date:'2002-07-04',kind:'music'}, aileenono:{date:'2013-07-12',kind:'music'},
+  apinknono:{date:'2013-07-05',kind:'music'}, losingmymind:{date:'2010-08-04',kind:'music'}, twopmtiktok:{date:'2010-01-12',kind:'music'}, notasingleday:{date:'2006-10-13',kind:'music'},
+  imcoming:{date:'2006-09-21',kind:'music'}, parkhyemyeok:{date:'2009-03-24',kind:'music'}, chaeyeon:{date:'2019-08-20',kind:'music'}, jyphoney:{date:'2001-06-07',kind:'music'},
+  hongjinyoung:{date:'2014-11-06',kind:'music'}, drhong:{date:'2023-07-05',kind:'music'}, uzikoppa:{date:'2023-06-10',kind:'music'}, sistar:{date:'2015-06-22',kind:'music'},
+  bjedg:{date:'2019-08-27',kind:'music'}, tiramisu:{date:'2015-04-29',kind:'music'}, somtang:{date:'2014-02-05',kind:'music'}, wiggle:{date:'2015-01-05',kind:'music'},
+  chong:{date:'2008-11-13',kind:'music'}, sixbomb:{date:'2016-02-19',kind:'music'}, delulu:{date:'2026-01-26',kind:'music'}, luxury:{date:'2006-02-28',kind:'music'},
+  kwill:{date:'2012-10-11',kind:'music'}, sonpdambi:{date:'2012-11-12',kind:'music'}, yenacatchcatch:{date:'2026-03-11',kind:'music'}, lalalsquareeyes:{date:'2023-04-29',kind:'music'},
+  iublueming:{date:'2019-11-18',kind:'music'}, kdapopstars:{date:'2018-11-03',kind:'music'}, harigwiyomi:{date:'2013-02-18',kind:'music'}, narshapiripapa:{date:'2010-07-08',kind:'music'},
+  asmrzgoodnight:{date:'2024-02-29',kind:'music'}, namgyuri:{date:'2026-12-09',kind:'music'}, bbongpop:{date:'2025-12-16',kind:'music'}, bestie:{date:'2026-11-20',kind:'music'},
+  sololeveling:{date:'2025-11-24',kind:'game'}, stellarblade:{date:'2024-04-26',kind:'game'}, liesofp:{date:'2023-09-18',kind:'game'}, kartriderdrift:{date:'2023-01-12',kind:'game'},
+  rbeat:{date:'2022-04-07',kind:'game'}, blessunleashed:{date:'2021-08-06',kind:'game'}, eternalreturn:{date:'2020-10-14',kind:'game'}, pubg:{date:'2017-03-23',kind:'game'},
+  bladeandsoul:{date:'2012-06-21',kind:'game'}, kart:{date:'2006-03-17',kind:'game'}, audition:{date:'2005-05-12',kind:'game'}, lineage2:{date:'2003-10-01',kind:'game'},
+  bnb:{date:'2003-04-01',kind:'game'}, sevenknights:{date:'2025-05-15',kind:'game'}, browndust:{date:'2023-06-22',kind:'game'}, nikke:{date:'2022-11-04',kind:'game'},
+  modoomarble:{date:'2013-06-11',kind:'game'}, one:{date:'2015',kind:'platform'}, wemix:{date:'2019',kind:'platform'}, msu:{date:'2025',kind:'platform'},
+  planetarium:{date:'2019',kind:'platform'}, gtaarmy:{date:'2013',kind:'video'}
+};
 const MUSIC_DISAMBIG = { zh:'不是李孝利', en:'not Lee Hyori',
   ja:'イ・ヒョリではありません', ko:'이효리가 아닙니다' };
 /* 站长红线：本站不推北韩相关资源，四语页面都不给这类线索。 */
@@ -3264,6 +3297,32 @@ function verify(state) {
           errors.push(lang + ': ' + slug + ' exact release date ' + MUSIC_DATE_TEXT[slug] + ' missing');
       }
     }
+  /* 2027-01-01 站长指令：全站视频/音乐/游戏卡片统一标注首发日期（链游平台仅标上线年份）。
+     每张卡片的 pick-release-date 行与四语译文都必须锁住同一日期，漏标/错标即判红。 */
+  {
+    const dateNodes = extractNodes(state.source);
+    const slugs = Object.keys(RELEASE_DATE);
+    for (const slug of slugs) {
+      const key = "picks." + slug + ".releaseDate";
+      const info = RELEASE_DATE[slug];
+      const d = info.date;
+      const zh = dateNodes[key] || "";
+      const zhToken = info.kind === "platform" ? d + " 年"
+        : (d.length === 4 ? d + " 年" : (d.length === 7 ? d.slice(0,4) + " 年 " + Number(d.slice(5,7)) + " 月" : d));
+      if (!zh.includes(zhToken)) errors.push("zh: " + slug + " release date line wrong -> " + zh);
+      for (const lang of LANGS) {
+        const nodes = extractNodes(state.pages[lang] || "");
+        const line = nodes[key] || "";
+        const token = (d.length === 10) ? d : d.slice(0,4);
+        if (!line.includes(token)) errors.push(lang + ": " + slug + " release date line missing " + token);
+      }
+    }
+    for (const lang of ["zh", ...LANGS]) {
+      const page = lang === "zh" ? state.source : (state.pages[lang] || "");
+      const n = (page.match(/class="pick-release-date"/g) || []).length;
+      if (n !== slugs.length) errors.push(lang + ": pick-release-date count " + n + " != " + slugs.length);
+    }
+  }
     for (const lang of ['zh', ...LANGS]) {
       const page = lang === 'zh' ? state.source : (state.pages[lang] || '');
       /* 仅豁免站长逐字指定的《采访》韩文备注第二段，其它位置仍禁 DPRK 资源词。 */
@@ -4714,7 +4773,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v51'",
+      "const CACHE = 'why-i-like-korea-v52'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -7199,7 +7258,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v51', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v52', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');

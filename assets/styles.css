@@ -896,6 +896,7 @@ button.pick-link { width: 100%; background: transparent; font-family: inherit; t
   color: #C5221F; font-weight: 700;
 }
 .pick-note { font-size: 12px; color: var(--ink-faint); margin-top: 16px; line-height: 1.7; }
+.pick-release-date { margin-top: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: .02em; color: var(--ink-faint); }
 /* MelOn 官方宣传语：引用原句 + 小字标注来源，不作广告渲染 */
 .pick-slogan { font-size: 12px; color: var(--ink-faint); margin-top: 8px; line-height: 1.7; }
 /* 2026-11-25：Minty 卡下方挂站内专题页入口（只在中文页，不走 i18n 字典，重建语言页不会覆盖） */
