@@ -358,8 +358,8 @@ const KPOP_YT_ID = {
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
 const MUSIC_DATE = { dokdo:'2025-11-08', troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', kara:'2009-07-30', akmu:'2017-07-20', rgp:'2015-03-13', youngtak:'2026-09-15', aivideo:'2026-04-28', jangminho:'2026-11-24', kissoflifegreedy:'2026-11-25', hangroove:'2026-04-08', jangdanrabbit:'2025-08-14', dreamcatcherjazzbar:'2020-02-18', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunwa:'1999-10-02', nflyingrooftop:'2019-01-02', kcm:'2010-06', minty:'2019', sospecial:'2018',
   ussoboy:'2017-11-16', misskorea:'2017-09-20', catallena:'2014-03-12', fiestar:'2013-11-01', music1:'2013-10-30',
-  study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', psy:'2012-07-15', daybyday:'2012-07-03', jjarappappa:'2012',
-  ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004', waxsubway:'2002-07-04',
+  study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', psy:'2012-07-15', daybyday:'2012-07-03', jjarappappa:'1985',
+  ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2005-06-11', waxsubway:'2002-07-04',
   aileenono:'2013-07-12', apinknono:'2013-07-05', losingmymind:'2010-08-04', twopmtiktok:'2010-01-12',
   notasingleday:'2006-10-13', imcoming:'2006-09-21', parkhyemyeok:'2009-03-24',
   chaeyeon:'2019-08-20', jyphoney:'2001-06-07', hongjinyoung:'2014-11-06', drhong:'2023-07-05', uzikoppa:'2023-06-10', sistar:'2015-06-22', bjedg:'2019-08-27', tiramisu:'2015-04-29', somtang:'2014-02-05', wiggle:'2015-01-05', chong:'2008-11-13', sixbomb:'2016-02-19', delulu:'2026-01-26', luxury:'2006-02-28', kwill:'2012-10-11', sonpdambi:'2012-11-12' };
@@ -385,8 +385,8 @@ const RELEASE_DATE = {
   minty:{date:'2019-09-28',kind:'music'}, sospecial:{date:'2018-01-26',kind:'music'}, ussoboy:{date:'2017-11-16',kind:'music'}, misskorea:{date:'2017-09-20',kind:'music'},
   catallena:{date:'2014-03-12',kind:'music'}, fiestar:{date:'2013-11-01',kind:'music'}, music1:{date:'2013-10-30',kind:'music'}, study:{date:'2013-07-11',kind:'music'},
   crayonpop:{date:'2013-06-20',kind:'music'}, jeonwondiary:{date:'2013-04-29',kind:'music'}, fourminute:{date:'2013-04-26',kind:'music'}, psy:{date:'2012-07-15',kind:'music'},
-  daybyday:{date:'2012-07-03',kind:'music'}, jjarappappa:{date:'2012',kind:'music'}, ugogirl:{date:'2008-07-14',kind:'music'}, nobody:{date:'2008-09-22',kind:'music'},
-  bulkot:{date:'2004-03-26',kind:'music'}, milksong:{date:'2004',kind:'music'}, waxsubway:{date:'2002-07-04',kind:'music'}, aileenono:{date:'2013-07-12',kind:'music'},
+  daybyday:{date:'2012-07-03',kind:'music'}, jjarappappa:{date:'1985',kind:'music'}, ugogirl:{date:'2008-07-14',kind:'music'}, nobody:{date:'2008-09-22',kind:'music'},
+  bulkot:{date:'2004-03-26',kind:'music'}, milksong:{date:'2005-06-11',kind:'music'}, waxsubway:{date:'2002-07-04',kind:'music'}, aileenono:{date:'2013-07-12',kind:'music'},
   apinknono:{date:'2013-07-05',kind:'music'}, losingmymind:{date:'2010-08-04',kind:'music'}, twopmtiktok:{date:'2010-01-12',kind:'music'}, notasingleday:{date:'2006-10-13',kind:'music'},
   imcoming:{date:'2006-09-21',kind:'music'}, parkhyemyeok:{date:'2009-03-24',kind:'music'}, chaeyeon:{date:'2019-08-20',kind:'music'}, jyphoney:{date:'2001-06-07',kind:'music'},
   hongjinyoung:{date:'2014-11-06',kind:'music'}, drhong:{date:'2023-07-05',kind:'music'}, uzikoppa:{date:'2023-06-10',kind:'music'}, sistar:{date:'2015-06-22',kind:'music'},
@@ -465,13 +465,13 @@ const SORT_RULES = {
       'sistar', 'tiramisu', 'rgp', 'wiggle', 'hongjinyoung', 'catallena', 'somtang',
       'fiestar', 'music1', 'bestie', 'aileenono', 'study', 'apinknono',
       'crayonpop', 'jeonwondiary', 'fourminute', 'harigwiyomi', 'sonpdambi', 'kwill', 'psy',
-      'daybyday', 'jjarappappa', 'troublemaker', 'losingmymind', 'kcm', 'twopmtiktok',
+      'daybyday', 'troublemaker', 'losingmymind', 'kcm', 'twopmtiktok',
       'narshapiripapa', 'kara', 'parkhyemyeok', 'chong', 'nobody', 'ugogirl', 'notasingleday',
-      'imcoming', 'luxury', 'bulkot', 'milksong', 'waxsubway', 'jyphoney',
-      'leejunghyunwa'],
+      'imcoming', 'luxury', 'milksong', 'bulkot', 'waxsubway', 'jyphoney',
+      'leejunghyunwa', 'jjarappappa'],
     end: '<article class="pick-card platform-duo-card">',
     year: { namgyuri:2026, bbongpop:2025, dokdo:2025, bestie:2013, kissoflifegreedy:2026, jangminho:2026, jisoo:2026, youngtak:2026, aivideo:2026, hangroove:2026, girlcrush:2023, drhong:2023, minnie:2023, seoeve:2024, zicoanysong:2020, nflyingrooftop:2019, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, jflaoshape:2017, universe:2016,
-            catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, losingmymind:2010, kcm:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2004, waxsubway:2002, leejunghyunwa:1999, yenacatchcatch:2026, lalalsquareeyes:2023, iublueming:2019, kdapopstars:2018, harigwiyomi:2013, narshapiripapa:2010, parkhyemyeok:2009, asmrzgoodnight:2024, jangdanrabbit:2025, dreamcatcherjazzbar:2020,
+            catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:1985, troublemaker:2011, losingmymind:2010, kcm:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2005, waxsubway:2002, leejunghyunwa:1999, yenacatchcatch:2026, lalalsquareeyes:2023, iublueming:2019, kdapopstars:2018, harigwiyomi:2013, narshapiripapa:2010, parkhyemyeok:2009, asmrzgoodnight:2024, jangdanrabbit:2025, dreamcatcherjazzbar:2020,
             chaeyeon:2019, jyphoney:2001, hongjinyoung:2014, uzikoppa:2023, sistar:2015, bjedg:2019, tiramisu:2015, kara:2009, akmu:2017, rgp:2015, somtang:2014, wiggle:2015, chong:2008, sixbomb:2016, delulu:2026, luxury:2006, kwill:2012, sonpdambi:2012 },
     date: MUSIC_DATE },
   pc: { grid: 'picks-pc-games', end: 'picks-mobile-games',
@@ -4773,7 +4773,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v53'",
+      "const CACHE = 'why-i-like-korea-v54'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -7258,7 +7258,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v53', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v54', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
