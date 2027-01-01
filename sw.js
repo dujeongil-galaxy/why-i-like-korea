@@ -24,9 +24,10 @@
    2027-01-01: v48 — 首页新增背景音乐《云华歌行》（assets/bgm.js + yunhua-gexing-bgm.mp3，手机端悬浮按钮可关），HTML 变更 bump 清旧页。
    2027-01-01: v49 — AI 视频卡（조선힙스터《도포자락 Flow》）挪进常规音乐区（永卓与한그루브之间），四语页面与字典同步变更，bump 清旧页。
    2027-01-01: v50 — 1theK 与 MelOn 两张平台卡合并成一张左右结构合卡（左看右听），HTML/CSS 变更 bump 清旧页。
+   2027-01-01: v51 — 独岛卡（含 37 行中韩对照歌词）挪进常规音乐区，按 2025-11-08 排在 bbongpop 与 jangdanrabbit 之间，四语页面同步变位，bump 清旧页。
    2026-12-24: v39 — NIKKE 手游卡补挂游戏原声《I FEEL SO ALIVE》（中文 QQ 音乐 / 外文 YouTube），并恢复被友链同步剥离的四语 data-i18n，bump 清旧页。
    */
-const CACHE = 'why-i-like-korea-v50';
+const CACHE = 'why-i-like-korea-v51';
 const PRECACHE = [
   './', './en/', './ja/', './ko/',
   './assets/styles.css', './assets/app.js', './assets/i18n.js', './assets/pinyin.js',

@@ -356,7 +356,7 @@ const KPOP_YT_ID = {
 };
 
 /* 新增两首歌的发行日期（精确到日，防「只比年份」把同年顺序排错）。 */
-const MUSIC_DATE = { troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', kara:'2009-07-30', akmu:'2017-07-20', rgp:'2015-03-13', youngtak:'2026-09-15', aivideo:'2026-04-28', jangminho:'2026-11-24', kissoflifegreedy:'2026-11-25', hangroove:'2026-04-08', jangdanrabbit:'2025-08-14', dreamcatcherjazzbar:'2020-02-18', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunwa:'1999-10-02', nflyingrooftop:'2019-01-02', kcm:'2010-06', minty:'2019', sospecial:'2018',
+const MUSIC_DATE = { dokdo:'2025-11-08', troublemaker:'2011-12-01', universe:'2016-08-29', jisoo:'2026-10-29', kara:'2009-07-30', akmu:'2017-07-20', rgp:'2015-03-13', youngtak:'2026-09-15', aivideo:'2026-04-28', jangminho:'2026-11-24', kissoflifegreedy:'2026-11-25', hangroove:'2026-04-08', jangdanrabbit:'2025-08-14', dreamcatcherjazzbar:'2020-02-18', girlcrush:'2023-02-05', minnie:'2023-01-26', seoeve:'2024', zicoanysong:'2020-01-13', jflaoshape:'2017-01-13', leejunghyunwa:'1999-10-02', nflyingrooftop:'2019-01-02', kcm:'2010-06', minty:'2019', sospecial:'2018',
   ussoboy:'2017-11-16', misskorea:'2017-09-20', catallena:'2014-03-12', fiestar:'2013-11-01', music1:'2013-10-30',
   study:'2013-07-11', crayonpop:'2013-06-20', jeonwondiary:'2013-04-29', fourminute:'2013-04-26', psy:'2012-07-15', daybyday:'2012-07-03', jjarappappa:'2012',
   ugogirl:'2008-07-14', nobody:'2008-09-22', bulkot:'2004-03-26', milksong:'2004', waxsubway:'2002-07-04',
@@ -425,7 +425,7 @@ const SORT_RULES = {
   music: { grid: 'picks-kpop',
     order: [
       'namgyuri', 'kissoflifegreedy', 'jangminho', 'jisoo', 'youngtak', 'aivideo', 'hangroove',
-      'yenacatchcatch', 'delulu', 'bbongpop', 'jangdanrabbit', 'seoeve', 'asmrzgoodnight',
+      'yenacatchcatch', 'delulu', 'bbongpop', 'dokdo', 'jangdanrabbit', 'seoeve', 'asmrzgoodnight',
       'drhong', 'uzikoppa', 'girlcrush', 'minnie', 'lalalsquareeyes', 'dreamcatcherjazzbar', 'zicoanysong',
       'bjedg', 'chaeyeon', 'nflyingrooftop', 'minty', 'iublueming', 'sospecial',
       'kdapopstars', 'ussoboy', 'misskorea', 'akmu', 'jflaoshape', 'universe', 'sixbomb',
@@ -436,8 +436,8 @@ const SORT_RULES = {
       'narshapiripapa', 'kara', 'parkhyemyeok', 'chong', 'nobody', 'ugogirl', 'notasingleday',
       'imcoming', 'luxury', 'bulkot', 'milksong', 'waxsubway', 'jyphoney',
       'leejunghyunwa'],
-    end: '<article class="pick-card dokdo-card">',
-    year: { namgyuri:2026, bbongpop:2025, bestie:2013, kissoflifegreedy:2026, jangminho:2026, jisoo:2026, youngtak:2026, aivideo:2026, hangroove:2026, girlcrush:2023, drhong:2023, minnie:2023, seoeve:2024, zicoanysong:2020, nflyingrooftop:2019, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, jflaoshape:2017, universe:2016,
+    end: '<article class="pick-card platform-duo-card">',
+    year: { namgyuri:2026, bbongpop:2025, dokdo:2025, bestie:2013, kissoflifegreedy:2026, jangminho:2026, jisoo:2026, youngtak:2026, aivideo:2026, hangroove:2026, girlcrush:2023, drhong:2023, minnie:2023, seoeve:2024, zicoanysong:2020, nflyingrooftop:2019, minty:2019, sospecial:2018, ussoboy:2017, misskorea:2017, jflaoshape:2017, universe:2016,
             catallena:2014, fiestar:2013, music1:2013, aileenono:2013, study:2013, apinknono:2013, crayonpop:2013, jeonwondiary:2013, fourminute:2013, psy:2012, daybyday:2012, jjarappappa:2012, troublemaker:2011, losingmymind:2010, kcm:2010, twopmtiktok:2010, nobody:2008, ugogirl:2008, notasingleday:2006, imcoming:2006, bulkot:2004, milksong:2004, waxsubway:2002, leejunghyunwa:1999, yenacatchcatch:2026, lalalsquareeyes:2023, iublueming:2019, kdapopstars:2018, harigwiyomi:2013, narshapiripapa:2010, parkhyemyeok:2009, asmrzgoodnight:2024, jangdanrabbit:2025, dreamcatcherjazzbar:2020,
             chaeyeon:2019, jyphoney:2001, hongjinyoung:2014, uzikoppa:2023, sistar:2015, bjedg:2019, tiramisu:2015, kara:2009, akmu:2017, rgp:2015, somtang:2014, wiggle:2015, chong:2008, sixbomb:2016, delulu:2026, luxury:2006, kwill:2012, sonpdambi:2012 },
     date: MUSIC_DATE },
@@ -1153,15 +1153,16 @@ function verify(state) {
     /* 2026-12-01 站长：歌词默认不展开，PC / 手机都要用户主动点击才展开。 */
     if (/<details class="lyrics-block"[^>]*\bopen\b/.test(dokdoCard))
       errors.push('zh: 独岛歌词必须默认折叠（不得带 open）');
-    /* 2026-12-01 站长最终定稿：带歌词的独岛卡回到最初位置——音乐 grid 结束后、
-       1theK 卡之前（初版歌词块所在处），不参与年份降序排列。 */
+    /* 2027-01-01 站长截图指令：独岛卡甩进常规音乐区（按 2025-11-08 排在 bbongpop 与 jangdanrabbit 之间），
+       37 行中韩对照歌词整块保留、默认折叠，仍参与年份降序排列。 */
     if (!dokdoCard.includes('>韩国音乐 · 2025<')) errors.push('zh: 独岛卡年份应为 2025（视频 2025-11-08）');
     const gridAt = source.indexOf('id="picks-kpop"');
     const dokAt = source.indexOf('class="pick-card dokdo-card"', gridAt);
-    const milkAt = source.indexOf('data-i18n="picks.milksong.label"', gridAt);
+    const bbongAt = source.indexOf('data-i18n="picks.bbongpop.label"', gridAt);
+    const jangAt = source.indexOf('data-i18n="picks.jangdanrabbit.label"', gridAt);
     const oneThekAt = source.indexOf('data-i18n="picks.1thek.label"', gridAt);
-    if (!(gridAt < milkAt && milkAt < dokAt && dokAt < oneThekAt))
-      errors.push('zh: 独岛卡应在音乐 grid 结束后、1theK 之前（初始位置）');
+    if (!(gridAt < bbongAt && bbongAt < dokAt && dokAt < jangAt && jangAt < oneThekAt))
+      errors.push('zh: 独岛卡应在常规音乐区内，按 2025-11-08 排在 bbongpop 与 jangdanrabbit 之间');
     const lineCount = (dokdoCard.match(/class="lyrics-line"/g) || []).length;
     if (lineCount !== 37) errors.push('zh: 中韩对照歌词应为 Gemini 版 37 行，实际 ' + lineCount);
     /* 2026-12-03 站长：歌词整体换成 Gemini 整理版并重新翻译，旧字幕版 66 行全部移除。
@@ -4713,7 +4714,7 @@ function verify(state) {
      注册脚本在 assets/ 下，构建脚本自动给外文页加 ../；SW 从脚本自身 URL 推导站点根路径。 */
   {
     const SW_TOKENS = [
-      "const CACHE = 'why-i-like-korea-v50'",
+      "const CACHE = 'why-i-like-korea-v51'",
       "self.addEventListener('install'",
       'cache.addAll(PRECACHE)',
       "self.addEventListener('activate'",
@@ -6050,7 +6051,7 @@ const faults = [
   } },
   { name: 'music cards not in release-date order', mutate: s => {
     const gi = s.source.indexOf('id="picks-kpop"');
-    const gEnd = s.source.indexOf('class="pick-card dokdo-card"', gi);
+    const gEnd = s.source.indexOf('class="pick-card platform-duo-card"', gi);
     const arts = [...s.source.slice(gi, gEnd).matchAll(/        <article class="pick-card">[\s\S]*?        <\/article>/g)].map(m => m[0]);
     if (arts.length >= 2) {
       const rev = arts.slice().reverse();
@@ -7198,7 +7199,7 @@ const faults = [
   /* 2026-12-09 图片优化 + 旧报入口回潮注入 */
   { name: 'images regrow past 9MB (compression reverted)', mutate: s => { s.imageTotalBytes = 11 * 1024 * 1024; } },
   { name: 'SW cache bumped back to v11 (stale pages)', mutate: s => {
-    s.sw = s.sw.replace('why-i-like-korea-v50', 'why-i-like-korea-v11');
+    s.sw = s.sw.replace('why-i-like-korea-v51', 'why-i-like-korea-v11');
   } },
   { name: 'BOL4 report entry removed from Chinese card', mutate: s => {
     s.source = s.source.replace('href="report/bolbbalgan4/"', 'href="#"');
