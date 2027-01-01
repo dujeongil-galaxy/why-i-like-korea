@@ -1362,3 +1362,9 @@
 - **现象**：远端 `cea5ff8`（`chore(friendlinks): 友链区块同步根站真源`，提交信息标「自动生成，请勿手改」）从根站 `friendlinks.json` 同步四语友链区块时，把 `#friend-links` 内所有 `data-i18n` / `data-i18n-aria-label` 属性与 `<span>` 包裹剥掉，29 条链接、5 个分类和 174 个字典键一条没变，却让 `verify-i18n.mjs` 报 123 项（en 友链站名/描述未翻译、中文文案残留；ja 标题未翻译），pre-push 钩子拒推后续提交。
 - **规则**：友链真源同步后必须先跑 `node scripts/verify-i18n.mjs`；若只是剥了 i18n 属性、链接与分类未变，用 `git checkout <同步提交>^ -- index.html en/index.html ja/index.html ko/index.html` 恢复属性即可（内容零丢失），不要手改友链文案。
 - **根治（根站 `ad8d758`）**：根站 `friendlinks.json` 新增 `i18nProfiles`（登记本站字典路径、四语页面映射与 76 处 `data-i18n` 键位），`gen-friendlinks.mjs` 修 `detectI18n()` 的 600 字上限 bug 并按目标语言从本站字典渲染译文，`sync-friendlinks.mjs` 透传 `profile / dict / lang`。本地逐字回归确认四语区块与同步前一致、`patchHtml` 判 `unchanged`，以后真源同步不会再剥键位。 全仓排查发现 crab-pain 同类历史遗留（8cfee1b 剥掉 7 处键位），已随根站 `6919756` 一并纳入 i18nProfiles 并恢复四页（crab-pain `db4f5a7`）。
+
+## 177. 编辑 CRLF 的 sw.js 时正则  停在  前，插行会造成混合行尾、git 整文件判红
+
+- **现象**： 复核《짜라빠빠》/《牛奶歌》发行日并 bump sw.js v53→v54 时，用 Python  取行尾再插入  + 注释行。Python 的  在 CRLF 文本里停在  之前， 落在  前，插入后产生 1 个裸 LF（CRLF 86 / LF 87）； 下  把整个 sw.js 86 行全判成删改（+87/-86），实际内容只改了 2 行。
+- **规则**：CRLF 文件插行不要用正则  定位，改用二进制按  切行、按行内容找索引、 后 ，并断言 ；改完  应只有 2 行变动。
+- **同期日期口径**：《짜라빠빠》站内「2012」其实是 2012-12-11 鬼畜舞蹈视频公开日（QQ 音乐 MV 为 YJ Family 童声翻唱版），原曲 정광태 1985 年；《牛奶歌》韩文正名 **우유쏭**（非 우유송），最早收录 2005-06-11 特别专辑《상상의 마법 7공주 율동나라》。按全站「原始首发日」口径改后，音乐区必须同步移位并更新 、、 与四语字典，否则排序校验判红。
