@@ -28,9 +28,10 @@
    2027-01-01: v52 — 全站 118 张卡片补上首发日期行（视频/音乐/游戏精确到日，链游平台到年份），四语同步，bump 清旧页。
    2027-01-01: v53 — 全站日期复核：修正 BESTie 日期误填（2026-11-20→2013-10-17），SEO EVE/Minty/So Special/KCM/GTA 국군 补到精确日，四语同步，bump 清旧页。
    2027-01-01: v54 — 复核《짜라빠빠》（原曲 1985）与《牛奶歌》（우유쏭，2005-06-11），四语文案/日期/音乐区排序同步，bump 清旧页。
+   2027-01-01: v55 — 《짜라빠빠》与《牛奶歌》消歧义（原版 vs 站内翻唱版），四语备注原版发行日期，bump 清旧页。
    2026-12-24: v39 — NIKKE 手游卡补挂游戏原声《I FEEL SO ALIVE》（中文 QQ 音乐 / 外文 YouTube），并恢复被友链同步剥离的四语 data-i18n，bump 清旧页。
    */
-const CACHE = 'why-i-like-korea-v54';
+const CACHE = 'why-i-like-korea-v55';
 const PRECACHE = [
   './', './en/', './ja/', './ko/',
   './assets/styles.css', './assets/app.js', './assets/i18n.js', './assets/pinyin.js',
