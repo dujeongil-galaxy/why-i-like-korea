@@ -1,3 +1,11 @@
+## 2027-01-01 · 8915ac6 · 独岛卡挪进常规音乐区（37 行歌词原样保留）
+
+- 站长截图指令「甩普通音乐区吧，歌词不要删，特别注意」：把 `dokdo-card`（Dokdo Korea — 독도는 한국의 혼문）从 `#picks-kpop` grid 外独立卡整体搬进常规音乐网格，按发行日 2025-11-08 排在 bbongpop（2025-12-16）与 jangdanrabbit（2025-08-14）之间；四语页面同步变位。
+- **歌词零改动**：整卡按字节原样搬移，`<details class="lyrics-block">` 8006 字节 / 37 行中韩对照歌词、Gemini 来源说明、默认折叠、末尾豆包差评块逐行 diff 为 0；AI 徽标、YouTube 原视频链接、360px 缩图 CSS 均不动。
+- 校验同步（`verify-i18n.mjs`）：`SORT_RULES.music.order` 在 `bbongpop` 与 `jangdanrabbit` 之间插入 `dokdo`，`year.dokdo: 2025`、`MUSIC_DATE.dokdo: '2025-11-08'`；分区 `end` 标记从独岛卡改为平台合卡（`platform-duo-card`，因独岛卡已进网格，不能再当排序截断线）；独岛卡位置断言改为「在常规音乐区内、bbongpop 与 jangdanrabbit 之间」；「music cards not in release-date order」故障注入的截断标记同步改 `platform-duo-card`。
+- `sw.js` `CACHE` v50 → v51（HTML 变更 bump 清旧页），verify 的 SW token 与故障注入字符串同步。
+- 校验：`verify-i18n.mjs` VERIFY OK（1163 nodes / 152 attrs，含 37 行歌词、Gemini 文案、折叠默认、豆包差评与全部故障注入）、`verify-friendlinks.mjs` OK、`verify-friend-cards.mjs` OK · 8 pages、`verify-readme-i18n.mjs` VERIFY OK（5/5 故障注入）全绿后才提交。
+
 ## 2027-01-01 · 4481d79 · 1theK 与 MelOn 合并为左右结构平台合卡
 
 - 站长截图反馈两张 K-POP 平台卡上下摞着「太乱了」：合并成一张 `platform-duo-card` 合卡（`picks.1thek.label` 做卡标签），卡内 `.platform-duo` 两栏——左 1theK「看」入口、右 MelOn「听」入口，各栏封面（platform-cover，360px 上限不变）+ 标题 + 描述 + 为什么推荐 + 按钮 + 备注。1theK 附页 `#1thek-note` 移到合卡之后（点「附页」按钮就地展开），仍锁在端游之前。
