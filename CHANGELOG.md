@@ -1,3 +1,11 @@
+## 2027-01-01 · b08793e · 全站 118 张卡补首发日期行（四语同步）
+
+- 站长先要求核实独岛视频上线时间：YouTube 官方页韩/英两版 `publishDate` / `dateText` 均为 **2025-11-08**（`AheUe-8-sDY`，无首播/直播标记），与站内 `MUSIC_DATE.dokdo` 一致，随后同意「做全站，无论视频、音乐还是游戏」，并补充「链游平台给到上线于哪一年即可」。
+- 口径：原始首发日，查不到精确到日的退到年月/年份。覆盖 **118 张卡**：看韩剧/电影 22、听 K-pop 内容卡 74、端游 13、手游 4、链游平台 4（仅「上线于 YYYY 年」）、加速器区 SNL Korea 视频 1（仅年份）；1theK/MelOn 平台合卡与加速器工具卡不加日期。
+- 联网核证：YouTube 官方页、Steam 商店 API、官方公告与维基/百科。典型如 Dokdo Korea 2025-11-08、剑星 2024-04-26（PS5 首发，非 Steam 2025-06-11）、永恒轮回 2020-10-14（抢先体验）、PUBG 2017-03-23、NIKKE 2022-11-04、棕色尘埃2 2023-06-22、모두의마블 2013-06-11、寄生虫 2019-05-30，均按原始首发日标注。
+- 实现：每张卡末尾新增 `<p class="pick-release-date" data-i18n="picks.<slug>.releaseDate">`（中文「发布于 YYYY-MM-DD」/「上线于 YYYY 年」，en/ja/ko 按剧集·电影·音乐·游戏·平台分措辞，354 个三语字典键）；`assets/styles.css` 加 `.pick-release-date` 小字等宽样式；`verify-i18n.mjs` 新增 `RELEASE_DATE` 118 项表与四语日期行/数量断言；`sw.js` v51 → v52（verify 三处 token 同步）。
+- 校验全绿后提交：`verify-i18n.mjs` VERIFY OK（1281 nodes / 152 attrs，含全部故障注入）、`verify-friendlinks.mjs` OK、`verify-friend-cards.mjs` OK · 8 pages、`verify-readme-i18n.mjs` VERIFY OK（5/5 故障注入）。
+
 ## 2027-01-01 · 8915ac6 · 独岛卡挪进常规音乐区（37 行歌词原样保留）
 
 - 站长截图指令「甩普通音乐区吧，歌词不要删，特别注意」：把 `dokdo-card`（Dokdo Korea — 독도는 한국의 혼문）从 `#picks-kpop` grid 外独立卡整体搬进常规音乐网格，按发行日 2025-11-08 排在 bbongpop（2025-12-16）与 jangdanrabbit（2025-08-14）之间；四语页面同步变位。
